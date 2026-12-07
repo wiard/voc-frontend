@@ -105,16 +105,24 @@ body.plato-page {
   transition: background-color 140ms;
 }
 
-.plato-jumps a:first-child {
+.plato-jumps a[href="#archetypen"] {
   border-color: #83e9db;
   color: var(--plato-navy);
   background: #83e9db;
+}
+
+.plato-jumps .plato-studio-link {
+  border-color: #e85d55;
+  color: #172b4d;
+  background: #ff9188;
 }
 
 .plato-jumps a:hover {
   color: var(--plato-navy);
   background: #fff;
 }
+
+.plato-jumps .plato-studio-link:hover { background: #ffc0b8; }
 
 .plato-mosaic {
   display: grid;
