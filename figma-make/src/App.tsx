@@ -195,7 +195,10 @@ export default function App() {
           </a>
           <section className="mt-7 flex items-center justify-between gap-5">
             <div>
-              <h1 className="max-w-[15ch] text-[clamp(2.5rem,6.5vw,5.6rem)] font-black leading-[1.04] tracking-[-.065em]">Denk vrij. Ontdek meer. <span className="marker">Bepaal zelf.</span></h1>
+              <h1 className="max-w-[15ch] text-[clamp(2.5rem,6.5vw,5.6rem)] font-black leading-[1.04] tracking-[-.065em]">
+                Denk vrij en <br />
+                <span className="marker">bepaal zelf</span>
+              </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-[#40516B] sm:text-xl">Een nieuwe kijk op Nederland. Met kennis, technologie en onafhankelijk denken.</p>
             </div>
             <div className="brand-badge home-hero-badge hidden aspect-square w-36 shrink-0 place-items-center rounded-full text-5xl font-black tracking-[-.08em] text-white sm:grid lg:w-52 lg:text-7xl" aria-hidden="true">
