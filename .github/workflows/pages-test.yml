@@ -26,8 +26,8 @@ jobs:
     env:
       VOC_BASE_PATH: /
       APPROVED_SOURCE: 4ab8e46493b438d2db42335f266db987f28708a6
-      APPROVED_LANDING_STYLESHEET: assets/home-DxVA3b5U.css
-      APPROVED_KNOWLEDGE_STYLESHEET: assets/src-m-kkltSj.css
+      APPROVED_LANDING_STYLESHEET: assets/home-CbF3T2uM.css
+      APPROVED_KNOWLEDGE_STYLESHEET: assets/src-Blb7_vb0.css
       APPROVED_MATRIX_STYLESHEET: assets/matrix-HcFGoJZl.css
     steps:
       - name: Checkout approved website source
@@ -109,7 +109,9 @@ jobs:
           cp "$release/index.html" dist/index.html
           cp "$release/kenniskaarten.html" dist/kenniskaarten.html
           cp "$release/uit-de-matrix.html" dist/uit-de-matrix.html
+          node "$release/apply-legacy-logo.mjs" dist
           (cd dist && sha256sum --strict --check "$release/SHA256SUMS")
+          (cd dist && sha256sum --strict --check "$release/LEGACY-SHA256SUMS")
       - name: Upload only the tested static artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
