@@ -56,9 +56,24 @@ het bronmateriaal in `bronbeperking`. De kaart toont de transcriptie, de
 bronvermelding en de oorspronkelijke screenshot afzonderlijk.
 
 Gebruik `pnpm run stephan review <intern-ID>` om een screenshotconcept te
-controleren. Na afzonderlijke goedkeuring eindigt de directe kaartlink op
-`#screenshot-<intern-ID>`. De productiebuild kopieert de originele PNG naar
-een afzonderlijk bestand met diezelfde vingerafdruk in de naam.
+controleren. De productiebuild kopieert de originele PNG naar een afzonderlijk
+bestand met diezelfde vingerafdruk in de naam. Bestaande overzichtslinks met
+`#screenshot-<intern-ID>` blijven werken.
+
+## Permanente PLATO Kaarten
+
+De koppeling tussen bron-ID en kaartnummer staat in
+`src/knowledge-cards/data/permanente-kaarten.json`. Bestaande nummers blijven
+gereserveerd. De tien fictieve kaarten vallen buiten deze registratie. De
+eerste acht registraties gebruiken de eerder vastgelegde goedkeuring uit
+`stephan-approved.json` (commit `8378dfe`).
+
+De publicatiestatus kan `concept`, `gecontroleerd`, `goedgekeurd` of
+`gepubliceerd` zijn. De productiebuild maakt alleen voor `gepubliceerd` een
+statische HTML-pagina en PNG van 1200 × 630 pixels. De SHA-256-vingerafdruk
+moet overeenkomen met het door `validateApprovedStephanRecord` genormaliseerde
+goedkeuringsrecord. Nieuwe of inhoudelijk gewijzigde kaarten vereisen een
+apart akkoord voordat de redactie registratie of vingerafdruk wijzigt.
 
 ## Controle
 

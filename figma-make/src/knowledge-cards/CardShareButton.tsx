@@ -37,10 +37,12 @@ function wasCancelled(error: unknown) {
   return (error instanceof DOMException || error instanceof Error) && error.name === "AbortError";
 }
 
-async function shareOrCopy(title: string, cardId: string) {
-  const url = new URL(window.location.href);
-  url.search = "";
-  url.hash = encodeURIComponent(cardId);
+async function shareOrCopy(title: string, cardId: string, permanentUrl?: string) {
+  const url = new URL(permanentUrl ?? window.location.href);
+  if (!permanentUrl) {
+    url.search = "";
+    url.hash = encodeURIComponent(cardId);
+  }
   const data = { title, url: url.href };
 
   if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
@@ -67,7 +69,7 @@ async function registerShare(key: string) {
   else increment();
 }
 
-export default function CardShareButton({ cardId, title }: { cardId: string; title: string }) {
+export default function CardShareButton({ cardId, title, permanentUrl }: { cardId: string; title: string; permanentUrl?: string }) {
   const key = `voc:knowledge-card:shares:${cardId}`;
   const count = useSyncExternalStore(subscribe, () => readShareCount(key));
   const sharing = useSyncExternalStore(subscribe, () => activeShares.has(key));
@@ -84,7 +86,7 @@ export default function CardShareButton({ cardId, title }: { cardId: string; tit
     notify();
 
     try {
-      const confirmation = await shareOrCopy(title, cardId);
+      const confirmation = await shareOrCopy(title, cardId, permanentUrl);
       try {
         await registerShare(key);
         setFeedback(confirmation);

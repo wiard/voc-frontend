@@ -3,6 +3,7 @@ import { VocBrandName } from "../VocBrandName";
 import { themes, type Theme } from "../themes";
 import CardShareButton from "./CardShareButton";
 import { filterKnowledgeCards, matchesSource, type KnowledgeCard, type SourceFilter } from "./model";
+import { permanentCardFor, permanentCardPath, permanentCardUrl } from "./permanent-cards";
 import { stephanProfile } from "./stephan-profile";
 
 const themeNames = themes.map(([name]) => name);
@@ -19,6 +20,7 @@ function sourceFromUrl() {
 
 function Card({ card }: { card: KnowledgeCard }) {
   const { source } = card;
+  const permanent = permanentCardFor(card.id);
   const titleId = `${card.id}-title`;
 
   return (
@@ -28,6 +30,7 @@ function Card({ card }: { card: KnowledgeCard }) {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="rounded-full bg-[#B8E6CB] px-3 py-1 text-xs font-extrabold text-[#172B50]">{card.theme}</p>
             {source.kind === "fictional" && <p className="rounded-full border border-[#d4d1ca] bg-[#f5f2e9] px-3 py-1 text-xs font-bold">Fictief</p>}
+            {permanent && <p className="text-xs font-bold">PLATO-{permanent.nummer}</p>}
           </div>
           <h2 id={titleId} className="mt-4 text-2xl font-black leading-tight tracking-[-.035em] [overflow-wrap:anywhere]">{card.title}</h2>
           <p className="mt-2 text-base leading-relaxed text-[#40516B] [overflow-wrap:anywhere]">
@@ -62,13 +65,13 @@ function Card({ card }: { card: KnowledgeCard }) {
                 </>
               )}
               {source.sourceNote && <p className="mt-1">{source.sourceNote}</p>}
-              <a className="mt-1 block font-semibold underline underline-offset-4" href={`#${card.id}`}>Directe kaartlink</a>
+              <a className="mt-1 block font-semibold underline underline-offset-4" href={permanent ? `${import.meta.env.BASE_URL}${permanentCardPath(permanent.nummer).slice(1)}` : `#${card.id}`}>Directe kaartlink</a>
             </div>
           </div>
         )}
       </div>
       <div className="px-5 pb-5 sm:px-6 sm:pb-6">
-        <CardShareButton cardId={card.id} title={card.title} />
+        <CardShareButton cardId={card.id} title={card.title} permanentUrl={permanent && permanentCardUrl(permanent.nummer)} />
       </div>
       <details className="group border-t border-[#dedede] grayscale">
         <summary

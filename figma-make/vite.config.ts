@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import siteConfiguration from "./.figma/make/site.json";
+import { permanentPlatoCards } from "./src/knowledge-cards/permanent-card-build";
 import { screenshotAssetPath, validateApprovedStephanRecord } from "./src/knowledge-cards/stephan-import";
 
 // Vite config — https://vitejs.dev/config/
@@ -32,6 +33,7 @@ export default defineConfig(({ mode }) => {
       react(),
       tailwindcss(),
       emitStephanSourceImages(),
+      permanentPlatoCards(__dirname),
       figmaSiteConfiguration(siteConfiguration),
       figmaErrorOverlayReplay(),
       figmaReactRefreshBoundaryFallback(),

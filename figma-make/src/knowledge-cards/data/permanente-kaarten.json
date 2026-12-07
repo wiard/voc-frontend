@@ -1,0 +1,42 @@
+{
+  "x-2097935307249234335": {
+    "nummer": "0001",
+    "publicatiestatus": "gepubliceerd",
+    "goedgekeurdeVersieSha256": "c3afadd37ae03447438bfeebb6738010d68b7c784c301d82ef1bea3b6aa49012"
+  },
+  "x-2128198693828346153": {
+    "nummer": "0002",
+    "publicatiestatus": "gepubliceerd",
+    "goedgekeurdeVersieSha256": "2f3990891ae5d6eb1c4237023a3c7decec95a2f52a8af6ec0bb2b04363e42bff"
+  },
+  "x-2128200107103301927": {
+    "nummer": "0003",
+    "publicatiestatus": "gepubliceerd",
+    "goedgekeurdeVersieSha256": "45986943953a8324f5b468587409b8b7f6d31be396b8bc0515da8e6ac67ce8b4"
+  },
+  "x-2128180683927425285": {
+    "nummer": "0004",
+    "publicatiestatus": "gepubliceerd",
+    "goedgekeurdeVersieSha256": "fd9ee187d41c06c7f0461fee9d5925abe65d215c2e6584459387ff9065b4902d"
+  },
+  "screenshot-4a329a5fe0a6f1ff9d4b52534bf65b94cb5c3a99117eb7e7473a6b283e40cb57": {
+    "nummer": "0005",
+    "publicatiestatus": "gepubliceerd",
+    "goedgekeurdeVersieSha256": "22e6cd0cff8a063354fd4def8bdfea580a671677381f51cae17bb65155f074ea"
+  },
+  "screenshot-26571cd64886011c52eea169f278d4c5fd94dcd5aa4e39f8472288c2d8a3883a": {
+    "nummer": "0006",
+    "publicatiestatus": "gepubliceerd",
+    "goedgekeurdeVersieSha256": "5eb6211d1fe8fbf2f0401ac4a485cb42cb647cd8d59e7ac883b98d3104522d97"
+  },
+  "screenshot-ab070e0ca8999bba559e458dfccd81c0fc75ac7f10ad445711d525f79dcc220f": {
+    "nummer": "0007",
+    "publicatiestatus": "gepubliceerd",
+    "goedgekeurdeVersieSha256": "54830b87b9a58fe2c336bce6a28848bc282e73b543d3ccc0301da0d16d7ac924"
+  },
+  "screenshot-19c32018fdda9b37a11946beb225dd8f2c41be897684c8742a966506a9233683": {
+    "nummer": "0008",
+    "publicatiestatus": "gepubliceerd",
+    "goedgekeurdeVersieSha256": "7a507873e985c767c84b06f1dedfb0f571ca3a3580d0116461b056ae5e497c08"
+  }
+}
