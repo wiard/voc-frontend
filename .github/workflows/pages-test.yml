@@ -106,6 +106,7 @@ jobs:
           test ! -e dist/uit-de-matrix.html
           test ! -e dist/plato-pixels.html
           test ! -e dist/plato-avatar-studio.html
+          test ! -e dist/plato
           cp dist/index.html dist/vorige-homepage.html
           for asset in "$release"/assets/*; do
             target="dist/assets/${asset##*/}"
@@ -117,6 +118,7 @@ jobs:
           cp "$release/uit-de-matrix.html" dist/uit-de-matrix.html
           cp "$release/plato-pixels.html" dist/plato-pixels.html
           cp "$release/plato-avatar-studio.html" dist/plato-avatar-studio.html
+          cp -R "$release/plato" dist/plato
           node "$release/apply-legacy-logo.mjs" dist
           (cd dist && sha256sum --strict --check "$release/SHA256SUMS")
           (cd dist && sha256sum --strict --check "$release/LEGACY-SHA256SUMS")
