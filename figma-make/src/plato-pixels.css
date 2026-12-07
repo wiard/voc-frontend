@@ -1,0 +1,333 @@
+body.plato-page {
+  --plato-navy: #172b4d;
+  --plato-paper: #faf9f6;
+  --plato-turquoise: #42c6b5;
+  color: var(--plato-navy);
+  background: var(--plato-paper);
+  filter: none;
+}
+
+.plato-header {
+  border-bottom: 1px solid #172b4d20;
+  background: #fff;
+}
+
+.plato-container {
+  width: min(1200px, calc(100% - 2 * clamp(16px, 4vw, 40px)));
+  margin-inline: auto;
+}
+
+.plato-header-inner {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.plato-back {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  font-size: .9rem;
+  font-weight: 750;
+}
+
+.plato-back:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.plato-main {
+  padding-block: clamp(18px, 4vw, 40px) 72px;
+}
+
+.plato-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .66fr);
+  gap: clamp(24px, 5vw, 64px);
+  align-items: center;
+  overflow: hidden;
+  padding: clamp(20px, 5vw, 64px);
+  border-radius: clamp(22px, 3vw, 36px);
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 86% 22%, #6b459d72, transparent 62%),
+    radial-gradient(ellipse at 95% 100%, #288e8470, transparent 58%),
+    var(--plato-navy);
+}
+
+.plato-hero h1 {
+  font-size: clamp(3rem, 8.5vw, 7.8rem);
+  font-weight: 900;
+  letter-spacing: -.08em;
+  line-height: .87;
+}
+
+.plato-hero h1 span {
+  display: block;
+  color: #72dfcf;
+}
+
+.plato-subtitle {
+  margin-top: clamp(18px, 3vw, 32px);
+  font-size: clamp(1.26rem, 3.2vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: 1.15;
+}
+
+.plato-explainer {
+  max-width: 39ch;
+  margin-top: 12px;
+  color: #e0e9fa;
+  line-height: 1.6;
+}
+
+.plato-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.plato-jumps a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .55em;
+  padding: .55em 1em;
+  border: 1px solid #ffffff70;
+  border-radius: 999px;
+  font-size: .875rem;
+  font-weight: 800;
+  transition: background-color 140ms;
+}
+
+.plato-jumps a:first-child {
+  border-color: #83e9db;
+  color: var(--plato-navy);
+  background: #83e9db;
+}
+
+.plato-jumps a:hover {
+  color: var(--plato-navy);
+  background: #fff;
+}
+
+.plato-mosaic {
+  display: grid;
+  width: min(100%, 370px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(7px, 1.3vw, 15px);
+  justify-self: end;
+  padding: 2px;
+}
+
+.plato-page [data-color="turquoise"] { --plato-tint: #b6ecdf; }
+.plato-page [data-color="purple"] { --plato-tint: #e6d9fc; }
+.plato-page [data-color="coral"] { --plato-tint: #ffd1c9; }
+.plato-page [data-color="blue"] { --plato-tint: #d7e9fd; }
+
+.plato-mosaic > div {
+  padding: clamp(5px, 1vw, 11px);
+  border-radius: 15%;
+  background: var(--plato-tint);
+  box-shadow: 0 8px 18px #09183150;
+}
+
+.plato-pixel-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+}
+
+.plato-mosaic img {
+  border-radius: 10%;
+}
+
+.plato-notice {
+  margin-top: 14px;
+  padding: .85rem 1rem;
+  border-left: 4px solid #e85d55;
+  border-radius: 0 12px 12px 0;
+  background: #ffece7;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+.plato-section {
+  margin-top: clamp(42px, 6vw, 76px);
+  scroll-margin-top: 24px;
+}
+
+.plato-section h2 {
+  font-size: clamp(1.8rem, 4vw, 3.1rem);
+  font-weight: 900;
+  letter-spacing: -.055em;
+  line-height: 1;
+}
+
+.plato-section > p {
+  margin-top: .65rem;
+  color: #40516b;
+  line-height: 1.55;
+}
+
+.plato-grid {
+  display: grid;
+  gap: clamp(8px, 1.3vw, 16px);
+  margin-top: 18px;
+  list-style: none;
+}
+
+.plato-grid > li {
+  min-width: 0;
+}
+
+.plato-archetypes {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.plato-collection {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+
+.plato-avatar {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  overflow: hidden;
+  border: 1px solid #172b4d27;
+  border-radius: clamp(10px, 2vw, 22px);
+  color: inherit;
+  background: var(--plato-tint, #fff);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.plato-avatar:is(:hover, :focus-visible) {
+  border-color: var(--plato-navy);
+  box-shadow: 0 10px 24px #172b4d22;
+  transform: translateY(-3px);
+}
+
+.plato-avatar img {
+  border-radius: inherit;
+}
+
+.plato-avatar-caption {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  padding: 0 3px 4px;
+  font-size: clamp(.85rem, 2vw, 1.18rem);
+  line-height: 1.13;
+}
+
+.plato-collection .plato-avatar-caption {
+  padding-inline: 0;
+  font-size: clamp(.65rem, 1.25vw, .84rem);
+}
+
+.plato-avatar-caption strong {
+  font-weight: 800;
+}
+
+.plato-dialog {
+  width: min(calc(100% - 24px), 420px);
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  overflow: auto;
+  border: 0;
+  border-radius: 23px;
+  color: var(--plato-navy);
+  background: var(--plato-paper);
+  box-shadow: 0 24px 80px #07132677;
+}
+
+.plato-dialog::backdrop {
+  background: #111d34b9;
+}
+
+.plato-dialog-panel {
+  padding: clamp(12px, 4vw, 26px);
+  background: var(--plato-tint, var(--plato-paper));
+}
+
+.plato-dialog-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.plato-dialog-header h2 {
+  font-size: clamp(1.45rem, 5vw, 2rem);
+  font-weight: 900;
+  letter-spacing: -.05em;
+  line-height: 1.08;
+}
+
+.plato-dialog-header p {
+  margin-top: .25rem;
+  line-height: 1.4;
+}
+
+.plato-dialog-close {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid #172b4d45;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 1.65rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.plato-dialog-close:hover {
+  color: #fff;
+  background: var(--plato-navy);
+}
+
+.plato-dialog img {
+  width: min(100%, 336px);
+  margin-inline: auto;
+  border-radius: 13px;
+}
+
+@media (width <= 760px) {
+  .plato-collection { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (width <= 600px) {
+  .plato-hero { grid-template-columns: minmax(0, 1fr); }
+  .plato-mosaic {
+    width: 100%;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .plato-archetypes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (width <= 440px) {
+  .plato-collection { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .plato-dialog img { width: min(100%, 240px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plato-avatar, .plato-jumps a { transition: none; }
+  .plato-avatar:is(:hover, :focus-visible) { transform: none; }
+}

@@ -10,6 +10,7 @@ type MatrixCard = {
   title: string;
   subtitle: string;
   status: "Beschikbaar" | "In ontwikkeling" | "Toekomstidee";
+  href?: string;
   sections: readonly { title: string; text: string }[];
   links?: readonly { label: string; href: string }[];
 };
@@ -37,11 +38,8 @@ const cards: readonly MatrixCard[] = [
     title: "PLATO Cards",
     subtitle: "Jouw digitale identiteit.",
     status: "In ontwikkeling",
-    sections: [
-      { title: "Een eigen avatar", text: "Het ontwerp gaat uit van unieke digitale avatars. Met zo’n avatar zou je binnen het PLATO-netwerk een herkenbaar profiel kunnen maken en zelf kunnen kiezen wat je daarbij deelt." },
-      { title: "Een mogelijke toepassing op Solana", text: "Een toekomstige versie zou iedere avatar kunnen koppelen aan een NFT op Solana. Zo’n NFT kan een unieke kaart registreren. Hoe je de avatar gebruikt, overdraagt of herstelt, hoort bij het verdere ontwerp." },
-    ],
-    links: [{ label: "Bekijk de VOC-kenniskaarten", href: `${home}kenniskaarten.html` }],
+    href: `${home}plato-pixels.html`,
+    sections: [],
   },
   {
     id: "plato-coin",
@@ -110,6 +108,24 @@ function Artwork({ topic }: { topic: Topic }) {
   );
 }
 
+function CardContent({ card }: { card: MatrixCard }) {
+  return (
+    <>
+      <span className="matrix-card-top">
+        <span className="matrix-status" id={`${card.id}-status`}>{card.status}</span>
+        <Artwork topic={card.id} />
+      </span>
+      <span className="matrix-card-bottom">
+        <span>
+          <span className="matrix-card-title" id={`${card.id}-title`}>{card.title}</span>
+          <span className="matrix-card-subtitle" id={`${card.id}-subtitle`}>{card.subtitle}</span>
+        </span>
+        <span className="matrix-card-arrow" aria-hidden="true">↗</span>
+      </span>
+    </>
+  );
+}
+
 function MatrixPage() {
   const [selected, setSelected] = useState<MatrixCard | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -139,31 +155,25 @@ function MatrixPage() {
         <section className="matrix-collection" aria-labelledby="matrix-deck-title">
           <h2 id="matrix-deck-title">Kies een kaart</h2>
           <ul className="matrix-deck">
-            {cards.map((card) => (
-              <li key={card.id}>
-                <button
-                  type="button"
-                  className="matrix-card"
-                  data-topic={card.id}
-                  aria-haspopup="dialog"
-                  aria-labelledby={`${card.id}-title`}
-                  aria-describedby={`${card.id}-subtitle ${card.id}-status`}
-                  onClick={() => setSelected(card)}
-                >
-                  <span className="matrix-card-top">
-                    <span className="matrix-status" id={`${card.id}-status`}>{card.status}</span>
-                    <Artwork topic={card.id} />
-                  </span>
-                  <span className="matrix-card-bottom">
-                    <span>
-                      <span className="matrix-card-title" id={`${card.id}-title`}>{card.title}</span>
-                      <span className="matrix-card-subtitle" id={`${card.id}-subtitle`}>{card.subtitle}</span>
-                    </span>
-                    <span className="matrix-card-arrow" aria-hidden="true">↗</span>
-                  </span>
-                </button>
-              </li>
-            ))}
+            {cards.map((card) => {
+              const attributes = {
+                className: "matrix-card",
+                "data-topic": card.id,
+                "aria-labelledby": `${card.id}-title`,
+                "aria-describedby": `${card.id}-subtitle ${card.id}-status`,
+              };
+              return (
+                <li key={card.id}>
+                  {card.href ? (
+                    <a {...attributes} href={card.href}><CardContent card={card} /></a>
+                  ) : (
+                    <button {...attributes} type="button" aria-haspopup="dialog" onClick={() => setSelected(card)}>
+                      <CardContent card={card} />
+                    </button>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </section>
       </main>
