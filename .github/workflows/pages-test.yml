@@ -26,7 +26,7 @@ jobs:
     env:
       VOC_BASE_PATH: /
       APPROVED_SOURCE: 4ab8e46493b438d2db42335f266db987f28708a6
-      APPROVED_LANDING_STYLESHEET: assets/home-CbF3T2uM.css
+      APPROVED_LANDING_STYLESHEET: assets/home-1gg__-wn.css
       APPROVED_KNOWLEDGE_STYLESHEET: assets/src-Blb7_vb0.css
       APPROVED_MATRIX_STYLESHEET: assets/matrix-HcFGoJZl.css
       APPROVED_PLATO_STYLESHEET: assets/platoPixels-M41dY2q9.css
