@@ -143,10 +143,6 @@
     box-shadow: inset 0 -4px #737373;
   }
 
-  .brand-orbit {
-    background: radial-gradient(circle at 36% 40%, #727272, #222 72%);
-  }
-
   .button-secondary {
     display: inline-flex;
     align-items: center;

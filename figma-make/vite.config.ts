@@ -22,6 +22,7 @@ export default defineConfig(({ mode }) => {
         input: {
           home: path.resolve(__dirname, "index.html"),
           kenniskaarten: path.resolve(__dirname, "kenniskaarten.html"),
+          matrix: path.resolve(__dirname, "uit-de-matrix.html"),
         },
       },
     },
@@ -156,7 +157,7 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
     transformIndexHtml: {
       order: "pre",
       handler(html, { filename }) {
-        if (path.basename(filename) === "kenniskaarten.html") return html;
+        if (["kenniskaarten.html", "uit-de-matrix.html"].includes(path.basename(filename))) return html;
 
         let result = html;
         result = replaceHtmlCommentSlot(result, "figma:lang", language);

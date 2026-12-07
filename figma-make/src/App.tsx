@@ -188,10 +188,9 @@ export default function App() {
       <main>
         <div className="hero-wash">
         <div className="mx-auto max-w-[1200px] px-5 pt-7 pb-14 sm:px-8 sm:pt-11">
-          <a href="#effectverkenner" className="relative isolate flex min-h-14 items-center gap-3 overflow-hidden rounded-full border border-[#D9E0E8] bg-white px-4 py-3 shadow-[0_4px_16px_#172b5010] sm:gap-4 sm:px-7">
+          <a href={`${import.meta.env.BASE_URL}uit-de-matrix.html`} className="relative isolate flex min-h-14 items-center gap-3 overflow-hidden rounded-full border border-[#D9E0E8] bg-white px-4 py-3 shadow-[0_4px_16px_#172b5010] sm:gap-4 sm:px-7">
             <Spark className="size-5 shrink-0 text-[#A13F36]" />
-            <span className="font-black tracking-[.09em]">DE AI-VERKENNER</span>
-            <span className="hidden border-l border-[#a5a9ad] pl-4 text-sm text-[#434e62] sm:inline">Wat gebeurt er als…?</span>
+            <span className="font-black tracking-[.09em] uppercase">Kom uit de Matrix</span>
             <span aria-hidden="true" className="matrix-digits ml-auto h-8 w-10 shrink-0 overflow-hidden rounded font-mono text-xs leading-none tracking-widest text-[#B8E6CB] min-[360px]:w-14 sm:absolute sm:inset-y-0 sm:right-0 sm:-z-10 sm:h-auto sm:w-[36%] sm:rounded-none sm:pr-5 sm:text-right sm:text-sm sm:tracking-[.38em]">
               010 101 001 01<br />101 010 110 00<br />001 101 011 01<br />110 001 010 11
             </span>
@@ -201,14 +200,8 @@ export default function App() {
               <h1 className="max-w-[15ch] text-[clamp(2.5rem,6.5vw,5.6rem)] font-black leading-[1.04] tracking-[-.065em]">Denk vrij. Ontdek meer. <span className="marker">Bepaal zelf.</span></h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-[#40516B] sm:text-xl">Een nieuwe kijk op Nederland. Met kennis, technologie en onafhankelijk denken.</p>
             </div>
-            <div className="brand-orbit hidden aspect-square w-36 shrink-0 place-items-center rounded-full sm:grid lg:w-52" aria-hidden="true">
-              <svg viewBox="0 0 120 120" className="w-[76%] text-white" fill="none">
-                <ellipse cx="60" cy="60" rx="51" ry="21" transform="rotate(-35 60 60)" stroke="currentColor" strokeWidth="1.5" />
-                <ellipse cx="60" cy="60" rx="51" ry="21" transform="rotate(35 60 60)" stroke="currentColor" strokeWidth="1.5" />
-                <path d="M60 32c2 17 11 26 28 28-17 2-26 11-28 28-2-17-11-26-28-28 17-2 26-11 28-28Z" fill="currentColor" />
-                <path d="M60 39c2 13 8 19 21 21-13 2-19 8-21 21-2-13-8-19-21-21 13-2 19-8 21-21Z" fill="#172B50" />
-                <circle cx="92" cy="34" r="5" fill="white" />
-              </svg>
+            <div className="brand-badge hidden aspect-square w-36 shrink-0 place-items-center rounded-full text-5xl font-black tracking-[-.08em] text-white sm:grid lg:w-52 lg:text-7xl" aria-hidden="true">
+              VOC
             </div>
           </section>
           <div className="mt-7 grid gap-3 sm:grid-cols-2">
