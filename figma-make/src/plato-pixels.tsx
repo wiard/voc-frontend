@@ -75,7 +75,7 @@ function PlatoPixelsPage() {
           <div className="plato-hero-copy">
             <h1 id="plato-title">PLATO <span>PIXELS</span></h1>
             <p className="plato-subtitle">Denk vrij. Kies zelf.</p>
-            <p className="plato-explainer">Een collectie originele pixelportretten. Ontdek 48 avatars en acht benoemde archetypen, allemaal opgebouwd uit 24 bij 24 pixels.</p>
+            <p className="plato-explainer">PLATO Avatars zijn digitale personages. Ontdek 48 originele pixelportretten en acht benoemde archetypen, allemaal opgebouwd uit 24 bij 24 pixels.</p>
             <div className="plato-jumps">
               <a href="#archetypen">Acht archetypen <span aria-hidden="true">↓</span></a>
               <a href="#collectie">Volledige collectie <span aria-hidden="true">↓</span></a>

@@ -170,16 +170,16 @@ export default function KnowledgeCards({ cards }: { cards: readonly KnowledgeCar
       <main>
         <section className="hero-wash border-b border-[#dedede] bg-[#f5f2e9] grayscale">
           <div className="mx-auto max-w-[1200px] px-5 py-7 sm:px-8 sm:py-14">
-            <h1 className="text-[clamp(2rem,7.5vw,4.75rem)] font-black leading-[1.04] tracking-[-.065em]">Kenniskaarten</h1>
+            <h1 className="text-[clamp(2rem,7.5vw,4.75rem)] font-black leading-[1.04] tracking-[-.065em]">PLATO Kaarten</h1>
             <p className="mt-3 max-w-[55ch] text-base leading-relaxed text-[#40516B] sm:mt-4 sm:text-lg">
               {source === "stephan"
-                ? `Kenniskaarten bij X-berichten van Stephan (${stephanProfile.handle}). Beweringen uit de berichten kunnen onbevestigd zijn.`
-                : "Kaarten met het label Fictief zijn verzonnen voorbeelden."}
+                ? `PLATO Kaarten bij X-berichten van Stephan (${stephanProfile.handle}). Beweringen uit de berichten kunnen onbevestigd zijn.`
+                : "Deel ideeën en kennis. Kaarten met het label Fictief zijn verzonnen voorbeelden."}
             </p>
           </div>
         </section>
 
-        <section aria-label="Kenniskaarten zoeken en filteren" className="mx-auto max-w-[1200px] px-5 pt-5 pb-16 sm:px-8 sm:pt-9">
+        <section aria-label="PLATO Kaarten zoeken en filteren" className="mx-auto max-w-[1200px] px-5 pt-5 pb-16 sm:px-8 sm:pt-9">
           <div className="grid min-w-0 gap-4 rounded-[1.4rem] border border-[#dedede] bg-white p-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)] sm:gap-5 sm:p-5">
             <div className="min-w-0 text-sm font-extrabold">
               <label htmlFor="knowledge-search">Zoeken</label>
@@ -231,7 +231,7 @@ export default function KnowledgeCards({ cards }: { cards: readonly KnowledgeCar
           ) : (
             <p className="rounded-[1.4rem] border border-[#dedede] bg-white p-6 text-[#4f4f4f]">
               {awaitingFirstStephanCard
-                ? "De eerste kenniskaarten van Stephan worden voorbereid."
+                ? "De eerste PLATO Kaarten van Stephan worden voorbereid."
                 : "Geen kaarten gevonden. Pas je zoekopdracht of filters aan."}
             </p>
           )}

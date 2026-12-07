@@ -218,7 +218,7 @@ export default function App() {
               </div>
             </div>
             <a href={`${import.meta.env.BASE_URL}kenniskaarten.html?bron=stephan`} className="button-primary home-stephan-cta max-w-full justify-center">
-              <span>Ontdek zijn kenniskaarten</span> <Arrow className="size-4 shrink-0" />
+              <span>Ontdek Stephans PLATO Kaarten</span> <Arrow className="size-4 shrink-0" />
             </a>
           </section>
           <section id="themas" className="mt-10 scroll-mt-6">
@@ -357,7 +357,7 @@ export default function App() {
                 href={`${import.meta.env.BASE_URL}kenniskaarten.html`}
                 className="button-secondary mt-6 border-white text-white hover:text-[#10264b]"
               >
-                Bekijk kenniskaarten <Arrow className="size-5" />
+                Bekijk PLATO Kaarten <Arrow className="size-5" />
               </a>
             </div>
             <a

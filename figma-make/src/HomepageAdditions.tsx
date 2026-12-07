@@ -24,7 +24,7 @@ const communityCards = [
     title: "Samen ondernemen",
     color: "coral",
     intro: "Onderzoek welk idee je samen kunt testen.",
-    action: "Kies met een buurtgenoot een concreet probleem. Spreek af voor wie je iets maakt, wie wat doet en hoe je de eerste versie wilt testen.",
+    action: "Kies met een buurtgenoot een concreet probleem. Spreek af voor wie je iets maakt, wie wat doet en hoe je de eerste versie wilt testen. Het voorgestelde PLATO Netwerk is bedoeld om mensen met een gedeelde vraag of idee te verbinden.",
   },
   {
     title: "Activiteiten in de buurt",
@@ -79,7 +79,7 @@ const planBOptions = [
   },
   {
     title: "PLAN B-netwerk",
-    description: "In het voorgestelde netwerk spreken deelnemers die zich vrijwillig aanmelden af wie zij kunnen bereiken als extra hulp nodig is.",
+    description: "PLAN B is een voorstel voor een vrijwillig hulp- en waarschuwingsnetwerk. Deelnemers spreken af wie ze kunnen bereiken als extra hulp nodig is.",
   },
 ];
 

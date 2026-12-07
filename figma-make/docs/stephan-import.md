@@ -24,7 +24,7 @@
    pnpm run preview --host 127.0.0.1 --port 4173 --strictPort
    ```
 
-   Open `http://127.0.0.1:4173/kenniskaarten.html?bron=stephan` of kies **Ontdek zijn kenniskaarten** op de homepage. Publicatie op GitHub Pages is een aparte handeling waarvoor toestemming nodig is.
+   Open `http://127.0.0.1:4173/kenniskaarten.html?bron=stephan` of kies **Ontdek Stephans PLATO Kaarten** op de homepage. Publicatie op GitHub Pages is een aparte handeling waarvoor toestemming nodig is.
 
 ## Bestandsformaat
 
