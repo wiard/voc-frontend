@@ -3,7 +3,6 @@ name: VOC Pages test publication
 # Only a deliberate change to this workflow publishes the pinned archive and approved landing page.
 # Documentation and application pushes do not automatically update the test site.
 # The confirmed custom domain must match exactly; the target check fails closed.
-# This release verifies the homepage headline through the approved artifact manifest.
 on:
   push:
     branches: [codex/voc-pages-test]
