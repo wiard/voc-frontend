@@ -97,6 +97,7 @@ jobs:
         run: |
           release="$GITHUB_WORKSPACE/figma-release/releases/figma-make-20261207"
           (cd "$release" && sha256sum --strict --check SHA256SUMS)
+          test -f "$release/$APPROVED_LANDING_SCRIPT"
           grep -Fq "src=\"/$APPROVED_LANDING_SCRIPT\"" "$release/index.html"
           grep -Fq "href=\"/$APPROVED_LANDING_STYLESHEET\"" "$release/index.html"
           grep -Fq "href=\"/$APPROVED_KNOWLEDGE_STYLESHEET\"" "$release/kenniskaarten.html"
