@@ -71,9 +71,9 @@ const topics = [
   { name: "Mobiliteit", score: 64, delta: "+7%" },
 ];
 
-function LinkCard({ title, text, icon, href, red, featured = false }: { title: string; text: string; icon: string; href: string; red: boolean; featured?: boolean }) {
+function LinkCard({ title, text, icon, href, red, featured }: { title: string; text: string; icon: string; href: string; red: boolean; featured?: "gold" | "mint" }) {
   return (
-    <a href={href} className={`link-card group flex items-center gap-4 rounded-[1.4rem] border p-4 transition sm:p-5 ${red ? "card-coral" : "card-blue"} ${featured ? "card-featured" : ""}`}>
+    <a href={href} data-accent={featured} className={`link-card group flex items-center gap-4 rounded-[1.4rem] border p-4 transition sm:p-5 ${red ? "card-coral" : "card-blue"} ${featured ? "card-featured" : ""}`}>
       <span className="card-icon grid size-12 shrink-0 place-items-center rounded-[.9rem] sm:size-14">
         <svg viewBox="0 0 24 24" className="size-7" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={icon} /></svg>
       </span>
@@ -103,7 +103,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#fafafa] text-[#171717]">
+    <div className="min-h-screen">
       <header className="relative z-50 border-b border-[#dedede] bg-white">
         <div className="mx-auto flex h-20 max-w-[1240px] items-center justify-between px-5 lg:h-24 lg:px-8">
           <a href="#" className="flex items-center gap-3" aria-label="VOC, naar begin">
@@ -188,10 +188,10 @@ export default function App() {
       <main>
         <div className="hero-wash">
         <div className="mx-auto max-w-[1200px] px-5 pt-7 pb-14 sm:px-8 sm:pt-11">
-          <a href={`${import.meta.env.BASE_URL}uit-de-matrix.html`} className="relative isolate flex min-h-14 items-center gap-3 overflow-hidden rounded-full border border-[#D9E0E8] bg-white px-4 py-3 shadow-[0_4px_16px_#172b5010] sm:gap-4 sm:px-7">
-            <Spark className="size-5 shrink-0 text-[#A13F36]" />
+          <a href={`${import.meta.env.BASE_URL}uit-de-matrix.html`} className="home-matrix-link relative isolate flex min-h-14 items-center gap-3 overflow-hidden rounded-full border border-[#D9E0E8] bg-white px-4 py-3 shadow-[0_4px_16px_#172b5010] sm:gap-4 sm:px-7">
+            <Spark className="home-matrix-icon size-5 shrink-0" />
             <span className="font-black tracking-[.09em] uppercase">Kom uit de Matrix</span>
-            <span aria-hidden="true" className="matrix-digits ml-auto h-8 w-10 shrink-0 overflow-hidden rounded font-mono text-xs leading-none tracking-widest text-[#B8E6CB] min-[360px]:w-14 sm:absolute sm:inset-y-0 sm:right-0 sm:-z-10 sm:h-auto sm:w-[36%] sm:rounded-none sm:pr-5 sm:text-right sm:text-sm sm:tracking-[.38em]">
+            <span aria-hidden="true" className="matrix-digits ml-auto h-8 w-10 shrink-0 overflow-hidden rounded font-mono text-xs leading-none tracking-widest min-[360px]:w-14 sm:absolute sm:inset-y-0 sm:right-0 sm:-z-10 sm:h-auto sm:w-[36%] sm:rounded-none sm:pr-5 sm:text-right sm:text-sm sm:tracking-[.38em]">
               010 101 001 01<br />101 010 110 00<br />001 101 011 01<br />110 001 010 11
             </span>
           </a>
@@ -200,15 +200,15 @@ export default function App() {
               <h1 className="max-w-[15ch] text-[clamp(2.5rem,6.5vw,5.6rem)] font-black leading-[1.04] tracking-[-.065em]">Denk vrij. Ontdek meer. <span className="marker">Bepaal zelf.</span></h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-[#40516B] sm:text-xl">Een nieuwe kijk op Nederland. Met kennis, technologie en onafhankelijk denken.</p>
             </div>
-            <div className="brand-badge hidden aspect-square w-36 shrink-0 place-items-center rounded-full text-5xl font-black tracking-[-.08em] text-white sm:grid lg:w-52 lg:text-7xl" aria-hidden="true">
+            <div className="brand-badge home-hero-badge hidden aspect-square w-36 shrink-0 place-items-center rounded-full text-5xl font-black tracking-[-.08em] text-white sm:grid lg:w-52 lg:text-7xl" aria-hidden="true">
               VOC
             </div>
           </section>
           <div className="mt-7 grid gap-3 sm:grid-cols-2">
-            <LinkCard title="Waarom controle macht beter maakt" text="Uitgelicht · Bestuur" icon="M5 3h14v18H5Zm3 5h8m-8 4h8m-8 4h5" href="#transparantie" red={false} featured />
-            <LinkCard title="AI adviseert. Mensen besluiten." text="Uitgelicht · Werkwijze" icon="M12 22V11m0 5C5 16 3 12 3 8c6 0 9 3 9 8Zm0-5c0-5 3-8 9-8 0 5-3 8-9 8Z" href="#werkwijze" red featured />
+            <LinkCard title="Waarom controle macht beter maakt" text="Uitgelicht · Bestuur" icon="M5 3h14v18H5Zm3 5h8m-8 4h8m-8 4h5" href="#transparantie" red={false} featured="gold" />
+            <LinkCard title="AI adviseert. Mensen besluiten." text="Uitgelicht · Werkwijze" icon="M12 22V11m0 5C5 16 3 12 3 8c6 0 9 3 9 8Zm0-5c0-5 3-8 9-8 0 5-3 8-9 8Z" href="#werkwijze" red featured="mint" />
           </div>
-          <section id="stephan" aria-labelledby="stephan-title" className="mt-7 grid items-center gap-4 rounded-[1.4rem] border border-[#dedede] bg-white p-4 sm:grid-cols-[1fr_auto] sm:gap-6 sm:p-5">
+          <section id="stephan" aria-labelledby="stephan-title" className="mt-7 grid items-center gap-4 rounded-[1.4rem] border p-4 sm:grid-cols-[1fr_auto] sm:gap-6 sm:p-5">
             <div className="flex min-w-0 items-center gap-4">
               {stephanProfile.logo && (
                 <img src={stephanProfile.logo} alt={stephanProfile.logoDescription} width={1179} height={1158} className="size-16 shrink-0 rounded-xl object-cover min-[360px]:size-20 sm:size-24" />
@@ -219,8 +219,8 @@ export default function App() {
                 <h2 id="stephan-title" className="mt-1 text-[clamp(1.3rem,4vw,2rem)] leading-tight font-black tracking-[-.035em]">De ideeën van Stephan</h2>
               </div>
             </div>
-            <a href={`${import.meta.env.BASE_URL}kenniskaarten.html?bron=stephan`} className="button-primary max-w-full justify-center text-sm">
-              Ontdek zijn kenniskaarten <Arrow className="size-4 shrink-0" />
+            <a href={`${import.meta.env.BASE_URL}kenniskaarten.html?bron=stephan`} className="button-primary home-stephan-cta max-w-full justify-center">
+              <span>Ontdek zijn kenniskaarten</span> <Arrow className="size-4 shrink-0" />
             </a>
           </section>
           <section id="themas" className="mt-10 scroll-mt-6">
@@ -624,7 +624,7 @@ export default function App() {
         <div className="mx-auto max-w-[1240px]">
           <div className="flex flex-col justify-between gap-10 border-b border-white/15 pb-10 md:flex-row">
             <a href="#" className="flex items-center gap-3">
-              <span className="grid h-12 w-12 place-items-center rounded-full bg-[#B8E6CB] font-black tracking-[-.08em] text-[#172B50]">
+              <span className="brand-badge home-footer-badge grid h-12 w-12 place-items-center rounded-full font-black tracking-[-.08em] text-white">
                 VOC
               </span>
               <span className="text-[.68rem] font-extrabold uppercase leading-[1.25] tracking-[.12em]">

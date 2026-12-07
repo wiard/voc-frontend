@@ -1,0 +1,114 @@
+body.voc-home {
+  --voc-navy: #172b4d;
+  --voc-blue: #2878e3;
+  --voc-coral: #e85d55;
+  --voc-turquoise: #42c6b5;
+  --voc-paper: #faf9f6;
+  --voc-ink: #191919;
+  --voc-gold: #e8b85a;
+  color: var(--voc-ink);
+  background: var(--voc-paper);
+  filter: none;
+}
+
+.voc-home .hero-wash {
+  background: radial-gradient(ellipse at 86% 16%, #e8b85a15, transparent 48%);
+}
+
+.voc-home .brand-badge {
+  color: #fff;
+  background: var(--voc-navy);
+  box-shadow: inset 0 -4px #0e1e37;
+}
+
+.voc-home .home-hero-badge {
+  border: 3px solid var(--voc-turquoise);
+  box-shadow: 0 12px 24px #172b4d1f;
+}
+
+.voc-home .home-footer-badge {
+  border: 1px solid #ffffff5c;
+}
+
+.voc-home .marker {
+  color: var(--voc-navy);
+}
+
+.voc-home .marker::after,
+.voc-home .nav-link::after {
+  background: var(--voc-coral);
+}
+
+.voc-home .home-matrix-link:hover {
+  border-color: var(--voc-turquoise);
+}
+
+.voc-home .home-matrix-icon {
+  color: color-mix(in srgb, var(--voc-turquoise) 45%, var(--voc-navy));
+}
+
+.voc-home .matrix-digits {
+  color: color-mix(in srgb, var(--voc-turquoise) 58%, white);
+  background:
+    radial-gradient(ellipse at 82% 25%, #42c6b56b, transparent 55%),
+    linear-gradient(110deg, var(--voc-navy), #09172d);
+  text-shadow: 0 0 8px #42c6b5bf;
+}
+
+@media (width >= 640px) {
+  .voc-home .matrix-digits {
+    background:
+      radial-gradient(circle at 58% 27%, #42c6b5bb 0 1px, transparent 2px),
+      radial-gradient(circle at 69% 72%, #42c6b5a8 0 1px, transparent 2px),
+      radial-gradient(ellipse at 81% 24%, #42c6b552, transparent 52%),
+      linear-gradient(90deg, transparent, var(--voc-navy) 46%, #09172d);
+  }
+}
+
+.voc-home .card-featured[data-accent="gold"] {
+  --tint: color-mix(in srgb, var(--voc-gold) 34%, white);
+  --ink: #68401b;
+  background: color-mix(in srgb, var(--voc-gold) 17%, white);
+}
+
+.voc-home .card-featured[data-accent="mint"] {
+  --tint: color-mix(in srgb, var(--voc-turquoise) 29%, white);
+  --ink: #20584f;
+  background: color-mix(in srgb, var(--voc-turquoise) 14%, white);
+}
+
+.voc-home #stephan {
+  border-color: color-mix(in srgb, var(--voc-blue) 19%, white);
+  background: #f0f5fc;
+}
+
+.voc-home .home-stephan-cta {
+  padding-inline: clamp(.875rem, 2.4vw, 1.5rem);
+  color: #fff;
+  background: var(--voc-blue);
+  font-size: 1.1875rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.voc-home .home-stephan-cta span {
+  min-width: 0;
+  text-wrap: balance;
+}
+
+.voc-home .home-stephan-cta:hover {
+  background: color-mix(in srgb, var(--voc-blue) 85%, var(--voc-navy));
+}
+
+.voc-home .brand-red {
+  color: var(--voc-ink);
+  background: var(--voc-coral);
+}
+
+.voc-home .brand-red:hover {
+  background: color-mix(in srgb, var(--voc-coral) 88%, white);
+}
+
+.voc-home :is(#effectverkenner, #kennis, #beginselen, footer) {
+  background-color: var(--voc-navy);
+}
