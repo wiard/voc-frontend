@@ -33,6 +33,7 @@
 - Gebruik `JJJJ-MM-DD` voor `publicatiedatum`. Kopieer `tekst` letterlijk. De samenvatting telt maximaal 50 woorden; `inzichten` bevat precies drie ingevulde teksten.
 - Kies als thema Vrijheid, Bestuur, Financiën, Onderwijs, Cultuur, Veiligheid, Internationaal of Samenleving.
 - Vul `samenvattingDoor` optioneel in met `ai` of `mens`. Bij `ai` krijgt de kaart het label **AI-samenvatting**. De kaart toont de oorspronkelijke tekst apart bij de uitklapbare inzichten. Het importprogramma genereert zelf geen tekst.
+- Gebruik het optionele veld `bronbeperking` om een onzekerheid over de herkomst bij de bronvermelding te tonen.
 - Bewaar een CSV-bestand als UTF-8. Zowel komma als puntkomma is bruikbaar. Plaats aaneengesloten tekst met het scheidingsteken of regeleinden tussen dubbele aanhalingstekens en verdubbel aanhalingstekens binnen een cel. Gebruik deze kopregel, met het gekozen scheidingsteken:
 
   ```text
@@ -40,6 +41,24 @@
   ```
 
 Concepten staan in `data/stephan/concepten.json`, buiten de productiebuild. De goedgekeurde kaarten en goedkeuringsmomenten staan in `src/knowledge-cards/data/stephan-approved.json`. Een ongeldig veld of dubbel X-ID breekt het hele importbestand af. De oorspronkelijke fictieve kaarten blijven deel van hun eigen bron.
+
+## Een screenshot als bron importeren
+
+Gebruik JSON voor screenshots. Vul de gebruikelijke inhoudsvelden in en zet
+`bron` op `screenshot`. Gebruik de SHA-256-vingerafdruk van het oorspronkelijke
+PNG-bestand als `id`. Vul bij `afbeelding` dezelfde PNG in als
+`data:image/png;base64,…`. De importer vergelijkt de vingerafdruk met de PNG
+en weigert dubbele afbeeldingen.
+
+Laat `url` en `publicatiedatum` weg. Zet bij `tekst` de leesbare
+transcriptie. Markeer afgeknotte passages en noteer eventuele onzekerheid over
+het bronmateriaal in `bronbeperking`. De kaart toont de transcriptie, de
+bronvermelding en de oorspronkelijke screenshot afzonderlijk.
+
+Gebruik `pnpm run stephan review <intern-ID>` om een screenshotconcept te
+controleren. Na afzonderlijke goedkeuring eindigt de directe kaartlink op
+`#screenshot-<intern-ID>`. De productiebuild kopieert de originele PNG naar
+een afzonderlijk bestand met diezelfde vingerafdruk in de naam.
 
 ## Controle
 

@@ -10,6 +10,17 @@ export type XPost = {
   url: string;
   publishedAt: string;
   text: string;
+  sourceNote?: string;
+};
+export type ScreenshotPost = {
+  kind: "screenshot";
+  profile: "stephan";
+  id: string;
+  author: string;
+  account: string;
+  text: string;
+  image: string;
+  sourceNote?: string;
 };
 
 export type SourceFilter = "" | "stephan" | "fictief";
@@ -22,7 +33,7 @@ export type KnowledgeContent = {
   theme: Theme;
 };
 
-type KnowledgeDraft = KnowledgeContent & { source: FictionalPost | XPost };
+type KnowledgeDraft = KnowledgeContent & { source: FictionalPost | XPost | ScreenshotPost };
 export type KnowledgeCard = KnowledgeDraft & { id: string };
 
 export function normalizeSummary(text: string, id: string) {
@@ -58,7 +69,7 @@ export function filterKnowledgeCards(
     if (terms.length === 0) return true;
 
     const fields = [card.title, card.theme, card.summary, ...card.insights, card.source.text];
-    if (card.source.kind === "x") fields.push(card.source.author, `@${card.source.account}`);
+    if (card.source.kind !== "fictional") fields.push(card.source.author, `@${card.source.account}`);
     const searchable = normalizeSearch(fields.join(" "));
     return terms.every((term) => searchable.includes(term));
   });

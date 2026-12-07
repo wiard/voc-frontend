@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { mkdir, open, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,8 +13,8 @@ const help = `Lokaal beheer van X-berichten van Stephan
 
 pnpm run stephan import <bestand.json|bestand.csv>
 pnpm run stephan list
-pnpm run stephan review <X-ID>
-pnpm run stephan approve <X-ID> [X-ID ...]
+pnpm run stephan review <bericht-ID>
+pnpm run stephan approve <bericht-ID> [bericht-ID ...]
 
 Import maakt concepten. Gebruik approve pas na inhoudelijke controle.
 De aparte goedkeuringsstap maakt kaarten beschikbaar voor een lokale build.
@@ -142,12 +142,21 @@ async function importPosts(filename) {
   if (extension !== ".json" && extension !== ".csv") throw new TypeError("Kies een .json- of .csv-bestand.");
   const text = (await readFile(filename, "utf8")).replace(/^\uFEFF/u, "");
   const incoming = records(extension === ".csv" ? parseCsv(text) : JSON.parse(text), validateStephanRecord);
+  for (const post of incoming.filter(({ bron }) => bron === "screenshot")) {
+    const encoded = post.afbeelding.slice("data:image/png;base64,".length);
+    const png = Buffer.from(encoded, "base64");
+    const signature = Buffer.from("89504e470d0a1a0a", "hex");
+    if (png.toString("base64") !== encoded || !png.subarray(0, 8).equals(signature) ||
+        createHash("sha256").update(png).digest("hex") !== post.id) {
+      throw new Error(`Het interne ID of de PNG-gegevens komen niet overeen voor screenshot ${post.id}.`);
+    }
+  }
 
   await withStoreLock(async () => {
     const { drafts, approved } = await loadStore();
     const known = new Set([...drafts.map(({ id }) => id), ...approved.map(({ bericht }) => bericht.id)]);
     for (const post of incoming) {
-      if (known.has(post.id)) throw new Error(`Dubbel X-ID ${post.id}. De import is afgebroken.`);
+      if (known.has(post.id)) throw new Error(`Dubbel ${post.bron === "screenshot" ? "screenshot-ID" : "X-ID"} ${post.id}. De import is afgebroken.`);
       known.add(post.id);
     }
     if (incoming.length) await writeJson(inboxPath, [...drafts, ...incoming]);
@@ -185,8 +194,14 @@ async function inspectStore(id) {
   }
   const post = posts.get(id);
   if (!post) throw new Error(`Geen bericht gevonden voor X-ID ${id}.`);
-  console.log(`${post.id}  ${post.publicatiedatum}  ${post.auteur}  ${post.thema}\n${post.url}\n${post.titel}`);
-  console.log(`\nOorspronkelijk X-bericht\n${post.tekst}\n`);
+  console.log(`${post.id}  ${post.auteur}  ${post.thema}\n${post.titel}`);
+  if (post.bronbeperking) console.log(post.bronbeperking);
+  if (post.bron === "screenshot") {
+    console.log("Bron: screenshot van X-bericht van Stephan.");
+    console.log(`\nTranscriptie van de screenshot\n${post.tekst}\n`);
+  } else {
+    console.log(`${post.publicatiedatum}\n${post.url}\n\nOorspronkelijk X-bericht\n${post.tekst}\n`);
+  }
   console.log(`${post.samenvattingDoor === "ai" ? "AI-samenvatting" : "Samenvatting"}\n${post.samenvatting}\n`);
   post.inzichten.forEach((insight, index) => console.log(`${index + 1}. ${insight}`));
 }

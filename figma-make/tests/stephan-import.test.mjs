@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -55,7 +56,7 @@ function rejected(result, message) {
 
 test("JSON blijft concept tot akkoord en bewaart de oorspronkelijke tekst letterlijk", async (t) => {
   const files = await fixture(t);
-  const input = post();
+  const input = post({ bronbeperking: "Koppeling met de oude VOC-kaart nog te bevestigen." });
   await files.json("post.json", [input]);
   assert.match(successful(files.run("import", "post.json")), /1 conceptbericht/);
   assert.deepEqual(await files.read(catalog), []);
@@ -65,6 +66,7 @@ test("JSON blijft concept tot akkoord en bewaart de oorspronkelijke tekst letter
   successful(files.run("approve", input.id));
   const [approved] = await files.read(catalog);
   assert.equal(approved.bericht.tekst, input.tekst);
+  assert.equal(approved.bericht.bronbeperking, input.bronbeperking);
   assert.equal(approved.bericht.url, `https://x.com/springfield1952/status/${input.id}`);
   assert.equal(new Date(approved.goedgekeurdOp).toISOString(), approved.goedgekeurdOp);
   assert.match(successful(files.run("list")), /goedgekeurd/);
@@ -114,4 +116,31 @@ test("ongeldige velden en dubbele IDs breken de hele import af", async (t) => {
   rejected(files.run("approve", initial.id, other.id), /Geen concept gevonden/);
   assert.deepEqual((await files.read(inbox)).map(({ id }) => id), [initial.id]);
   assert.deepEqual(await files.read(catalog), []);
+});
+
+test("een screenshot bewaart het origineel onder een stabiel ID zonder X-metadata", async (t) => {
+  const files = await fixture(t);
+  const image = await readFile(join(root, "public/favicon.png"));
+  const id = createHash("sha256").update(image).digest("hex");
+  const { url, publicatiedatum, ...content } = post({ id });
+  const input = {
+    ...content,
+    bron: "screenshot",
+    afbeelding: `data:image/png;base64,${image.toString("base64")}`,
+    bronbeperking: "Een deel van de regel is afgesneden.",
+  };
+  await files.json("wrong-id.json", [{ ...input, id: "a".repeat(64) }]);
+  rejected(files.run("import", "wrong-id.json"), /komen niet overeen/);
+  await files.json("wrong-date.json", [{ ...input, url, publicatiedatum }]);
+  rejected(files.run("import", "wrong-date.json"), /heeft geen X-berichtlink of publicatiedatum/);
+  await files.json("shot.json", [input]);
+  assert.match(successful(files.run("import", "shot.json")), /1 conceptbericht/);
+  assert.deepEqual(await files.read(inbox), [input]);
+  assert.deepEqual(await files.read(catalog), []);
+  const review = successful(files.run("review", id));
+  assert.match(review, /Bron: screenshot van X-bericht van Stephan\./u);
+  assert.match(review, /Transcriptie van de screenshot/u);
+  rejected(files.run("import", "shot.json"), /Dubbel screenshot-ID/u);
+  successful(files.run("approve", id));
+  assert.deepEqual((await files.read(catalog))[0].bericht, input);
 });

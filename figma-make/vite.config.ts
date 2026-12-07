@@ -1,10 +1,12 @@
 import { defineConfig, type HtmlTagDescriptor, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
 import siteConfiguration from "./.figma/make/site.json";
+import { screenshotAssetPath, validateApprovedStephanRecord } from "./src/knowledge-cards/stephan-import";
 
 // Vite config — https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
@@ -26,6 +28,7 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       tailwindcss(),
+      emitStephanSourceImages(),
       figmaSiteConfiguration(siteConfiguration),
       figmaErrorOverlayReplay(),
       figmaReactRefreshBoundaryFallback(),
@@ -41,6 +44,9 @@ export default defineConfig(({ mode }) => {
       host: process.env.FIGMA_DEV_SERVER_HOST || "0.0.0.0",
       port: parseInt(process.env.PORT || "8443"),
       strictPort: true,
+      fs: {
+        deny: [".env", ".env.*", "*.{crt,pem,key,p12,pfx,cer,der}", ".npmrc", ".yarnrc.yml", "**/.git/**", "**/data/stephan/**"],
+      },
       watch: {
         ignored: ["**/.figma/**"],
       },
@@ -51,6 +57,29 @@ export default defineConfig(({ mode }) => {
     },
   };
 });
+
+function emitStephanSourceImages(): Plugin {
+  const catalog = path.resolve(__dirname, "src/knowledge-cards/data/stephan-approved.json");
+  return {
+    name: "voc-stephan-source-images",
+    apply: "build",
+    enforce: "pre",
+    transform(code, id) {
+      if (id !== catalog) return;
+      const posts = (JSON.parse(code) as unknown[]).map(validateApprovedStephanRecord);
+      for (const { bericht } of posts) {
+        if (bericht.bron !== "screenshot") continue;
+        const png = Buffer.from(bericht.afbeelding.slice("data:image/png;base64,".length), "base64");
+        if (createHash("sha256").update(png).digest("hex") !== bericht.id) {
+          throw new Error(`De PNG-bron van screenshot ${bericht.id} komt niet overeen met het goedgekeurde bericht.`);
+        }
+        bericht.afbeelding = screenshotAssetPath(bericht.id);
+        this.emitFile({ type: "asset", fileName: bericht.afbeelding.slice(1), source: png });
+      }
+      return JSON.stringify(posts);
+    },
+  };
+}
 
 type FigmaSiteConfiguration = {
   title?: string;

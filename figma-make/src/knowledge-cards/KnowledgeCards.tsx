@@ -30,7 +30,7 @@ function Card({ card }: { card: KnowledgeCard }) {
           </div>
           <h2 id={titleId} className="mt-4 text-2xl font-black leading-tight tracking-[-.035em] [overflow-wrap:anywhere]">{card.title}</h2>
           <p className="mt-2 text-base leading-relaxed text-[#40516B] [overflow-wrap:anywhere]">
-            {source.kind === "x" && (
+            {source.kind !== "fictional" && (
               <span className="mb-1 block text-sm font-bold">{card.summaryOrigin === "ai" ? "AI-samenvatting" : "Samenvatting"}</span>
             )}
             {card.summary}
@@ -47,10 +47,21 @@ function Card({ card }: { card: KnowledgeCard }) {
             )}
             <div className="min-w-0 [overflow-wrap:anywhere]">
               <p><span className="font-extrabold text-[#171717]">{stephanProfile.name}</span> @{source.account}</p>
-              <time className="block" dateTime={source.publishedAt}>{publicationDate.format(new Date(`${source.publishedAt}T00:00:00Z`))}</time>
-              <a className="mt-1 inline-block font-semibold underline underline-offset-4" href={source.url} target="_blank" rel="noreferrer">
-                Bekijk het originele X-bericht
-              </a>
+              {source.kind === "x" ? (
+                <>
+                  <time className="block" dateTime={source.publishedAt}>{publicationDate.format(new Date(`${source.publishedAt}T00:00:00Z`))}</time>
+                  <a className="mt-1 inline-block font-semibold underline underline-offset-4" href={source.url} target="_blank" rel="noreferrer">
+                    Bekijk het originele X-bericht
+                  </a>
+                </>
+              ) : (
+                <>
+                  <p className="mt-1 font-semibold">Bron: screenshot van X-bericht van Stephan.</p>
+                  <p className="mt-1">Directe X-link en publicatiedatum ontbreken in de bron.</p>
+                </>
+              )}
+              {source.sourceNote && <p className="mt-1">{source.sourceNote}</p>}
+              <a className="mt-1 block font-semibold underline underline-offset-4" href={`#${card.id}`}>Directe kaartlink</a>
             </div>
           </div>
         )}
@@ -72,11 +83,24 @@ function Card({ card }: { card: KnowledgeCard }) {
             {card.insights.map((insight) => <li key={insight} className="pl-1">{insight}</li>)}
           </ol>
           <div className="rounded-2xl bg-[#f5f2e9] p-4 text-sm leading-relaxed text-[#40516B]">
-            <p className="font-extrabold text-[#172B50]">{source.kind === "fictional" ? "Fictief bericht" : "Oorspronkelijk X-bericht"}</p>
+            <p className="font-extrabold text-[#172B50]">
+              {source.kind === "fictional" ? "Fictief bericht" : source.kind === "screenshot" ? "Transcriptie van de screenshot" : "Oorspronkelijk X-bericht"}
+            </p>
             <blockquote className="mt-1 [overflow-wrap:anywhere] whitespace-pre-wrap">{source.text}</blockquote>
           </div>
         </div>
       </details>
+      {source.kind === "screenshot" && (
+        <details className="border-t border-[#dedede] px-5 py-3.5 text-sm sm:px-6">
+          <summary className="cursor-pointer font-extrabold">Bekijk de originele screenshot</summary>
+          <img
+            className="mt-3 h-auto w-full rounded-lg"
+            loading="lazy"
+            src={source.image.startsWith("/") ? `${import.meta.env.BASE_URL}${source.image.slice(1)}` : source.image}
+            alt={`Originele screenshot van het X-bericht bij ${card.title}`}
+          />
+        </details>
+      )}
     </article>
   );
 }
@@ -145,7 +169,7 @@ export default function KnowledgeCards({ cards }: { cards: readonly KnowledgeCar
             <h1 className="text-[clamp(2rem,7.5vw,4.75rem)] font-black leading-[1.04] tracking-[-.065em]">Kenniskaarten</h1>
             <p className="mt-3 max-w-[55ch] text-base leading-relaxed text-[#40516B] sm:mt-4 sm:text-lg">
               {source === "stephan"
-                ? `Inhoudelijk goedgekeurde kenniskaarten van Stephan (${stephanProfile.handle}).`
+                ? `Kenniskaarten bij X-berichten van Stephan (${stephanProfile.handle}). Beweringen uit de berichten kunnen onbevestigd zijn.`
                 : "Kaarten met het label Fictief zijn verzonnen voorbeelden."}
             </p>
           </div>
