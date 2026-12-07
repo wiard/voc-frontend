@@ -26,7 +26,7 @@ jobs:
     env:
       VOC_BASE_PATH: /
       APPROVED_SOURCE: 4ab8e46493b438d2db42335f266db987f28708a6
-      APPROVED_LANDING_STYLESHEET: assets/index-DlMAqK1k.css
+      APPROVED_LANDING_STYLESHEET: assets/src-BBsCGrog.css
     steps:
       - name: Checkout approved website source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -93,7 +93,9 @@ jobs:
           release="$GITHUB_WORKSPACE/figma-release/releases/figma-make-20261207"
           (cd "$release" && sha256sum --strict --check SHA256SUMS)
           grep -Fq "href=\"/$APPROVED_LANDING_STYLESHEET\"" "$release/index.html"
+          grep -Fq "href=\"/$APPROVED_LANDING_STYLESHEET\"" "$release/kenniskaarten.html"
           test ! -e dist/vorige-homepage.html
+          test ! -e dist/kenniskaarten.html
           cp dist/index.html dist/vorige-homepage.html
           for asset in "$release"/assets/*; do
             target="dist/assets/${asset##*/}"
@@ -101,6 +103,7 @@ jobs:
             cp "$asset" "$target"
           done
           cp "$release/index.html" dist/index.html
+          cp "$release/kenniskaarten.html" dist/kenniskaarten.html
           (cd dist && sha256sum --strict --check "$release/SHA256SUMS")
       - name: Upload only the tested static artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
