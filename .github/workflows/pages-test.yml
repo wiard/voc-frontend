@@ -1,6 +1,6 @@
 name: VOC Pages test publication
 
-# Only a deliberate change to this workflow publishes the pinned, approved source.
+# Only a deliberate change to this workflow publishes the pinned archive and approved landing page.
 # Documentation and application pushes do not automatically update the test site.
 # The confirmed custom domain must match exactly; the target check fails closed.
 on:
@@ -80,6 +80,26 @@ jobs:
           PLAYWRIGHT_USE_EXISTING_BUILD: "1"
       - name: Verify public artifact
         run: pnpm check:dist
+      - name: Checkout the approved Figma landing artifact
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          path: figma-release
+          sparse-checkout: releases/figma-make-20261207
+          persist-credentials: false
+      - name: Replace the homepage and preserve the existing public collection
+        run: |
+          release="$GITHUB_WORKSPACE/figma-release/releases/figma-make-20261207"
+          (cd "$release" && sha256sum --strict --check SHA256SUMS)
+          test ! -e dist/vorige-homepage.html
+          cp dist/index.html dist/vorige-homepage.html
+          for asset in "$release"/assets/*; do
+            target="dist/assets/${asset##*/}"
+            test ! -e "$target"
+            cp "$asset" "$target"
+          done
+          cp "$release/index.html" dist/index.html
+          (cd dist && sha256sum --strict --check "$release/SHA256SUMS")
       - name: Upload only the tested static artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
