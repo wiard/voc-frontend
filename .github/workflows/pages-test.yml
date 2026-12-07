@@ -26,6 +26,7 @@ jobs:
     env:
       VOC_BASE_PATH: /
       APPROVED_SOURCE: 4ab8e46493b438d2db42335f266db987f28708a6
+      APPROVED_LANDING_STYLESHEET: assets/index-DlMAqK1k.css
     steps:
       - name: Checkout approved website source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -91,6 +92,7 @@ jobs:
         run: |
           release="$GITHUB_WORKSPACE/figma-release/releases/figma-make-20261207"
           (cd "$release" && sha256sum --strict --check SHA256SUMS)
+          grep -Fq "href=\"/$APPROVED_LANDING_STYLESHEET\"" "$release/index.html"
           test ! -e dist/vorige-homepage.html
           cp dist/index.html dist/vorige-homepage.html
           for asset in "$release"/assets/*; do
