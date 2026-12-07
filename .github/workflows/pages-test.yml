@@ -26,6 +26,7 @@ jobs:
     env:
       VOC_BASE_PATH: /
       APPROVED_SOURCE: 4ab8e46493b438d2db42335f266db987f28708a6
+      APPROVED_LANDING_SCRIPT: assets/home-DVv_gzI5.js
       APPROVED_LANDING_STYLESHEET: assets/home-1gg__-wn.css
       APPROVED_KNOWLEDGE_STYLESHEET: assets/src-Blb7_vb0.css
       APPROVED_MATRIX_STYLESHEET: assets/matrix-HcFGoJZl.css
@@ -96,6 +97,7 @@ jobs:
         run: |
           release="$GITHUB_WORKSPACE/figma-release/releases/figma-make-20261207"
           (cd "$release" && sha256sum --strict --check SHA256SUMS)
+          grep -Fq "src=\"/$APPROVED_LANDING_SCRIPT\"" "$release/index.html"
           grep -Fq "href=\"/$APPROVED_LANDING_STYLESHEET\"" "$release/index.html"
           grep -Fq "href=\"/$APPROVED_KNOWLEDGE_STYLESHEET\"" "$release/kenniskaarten.html"
           grep -Fq "href=\"/$APPROVED_MATRIX_STYLESHEET\"" "$release/uit-de-matrix.html"
