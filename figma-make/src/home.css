@@ -22,12 +22,7 @@ body.voc-home {
 }
 
 .voc-home .home-hero-badge {
-  border: 3px solid var(--voc-turquoise);
   box-shadow: 0 12px 24px #172b4d1f;
-}
-
-.voc-home .home-footer-badge {
-  border: 1px solid #ffffff5c;
 }
 
 .voc-home .marker {

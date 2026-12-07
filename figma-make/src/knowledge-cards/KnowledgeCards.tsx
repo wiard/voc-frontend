@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { VocBrandName } from "../VocBrandName";
 import { themes, type Theme } from "../themes";
 import CardShareButton from "./CardShareButton";
 import { filterKnowledgeCards, matchesSource, type KnowledgeCard, type SourceFilter } from "./model";
@@ -154,12 +155,15 @@ export default function KnowledgeCards({ cards }: { cards: readonly KnowledgeCar
   return (
     <div className="min-h-screen bg-[#fafafa] text-[#171717]">
       <header className="border-b border-[#dedede] bg-white">
-        <div className="mx-auto flex min-h-16 max-w-[1200px] items-center justify-between gap-4 px-5 sm:min-h-20 sm:px-8">
-          <a href={home} aria-label="VOC, naar de homepage" className="flex items-center gap-3">
+        <div className="mx-auto flex min-h-16 max-w-[1200px] items-center justify-between gap-2 px-4 sm:min-h-20 sm:gap-4 sm:px-8">
+          <a href={home} aria-label="VOC, naar de homepage" className="flex items-center gap-2 sm:gap-3">
             <span className="brand-badge grid size-12 shrink-0 place-items-center rounded-full text-lg font-black tracking-[-.08em] text-white">VOC</span>
-            <span className="hidden text-[.68rem] font-extrabold uppercase leading-tight tracking-[.12em] sm:block">Verenigd<br />Onafhankelijk Collectief</span>
+            <VocBrandName />
           </a>
-          <a href={home} className="nav-link inline-flex min-h-11 items-center gap-2 font-bold"><span aria-hidden="true">←</span> Terug naar VOC</a>
+          <a href={home} className="nav-link inline-flex min-h-11 items-center gap-1 text-right text-sm font-bold sm:gap-2">
+            <span aria-hidden="true">←</span>
+            <span>Terug <span className="whitespace-nowrap">naar VOC</span></span>
+          </a>
         </div>
       </header>
 

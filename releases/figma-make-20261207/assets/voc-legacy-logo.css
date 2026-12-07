@@ -1,0 +1,55 @@
+.beeldmerk {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: .75rem;
+}
+
+.beeldmerk-letters,
+.voc-legacy-badge {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  border: 2px solid #42c6b5;
+  border-radius: 50%;
+  color: #fff;
+  background: #172b4d;
+  box-shadow: inset 0 -4px #0e1e37;
+}
+
+.beeldmerk-letters {
+  display: inline-grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -.04em;
+}
+
+.beeldmerk-naam,
+.voc-legacy-name {
+  display: inline-block;
+  flex-shrink: 0;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.beeldmerk-naam {
+  font-size: .73rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+}
+
+@media (width < 480px) {
+  .kop-binnen {
+    column-gap: .5rem;
+  }
+
+  .beeldmerk {
+    gap: .6rem;
+  }
+
+  .kop .menu-knop {
+    padding-inline: .4rem;
+  }
+}

@@ -139,8 +139,19 @@
   }
 
   .brand-badge {
-    background: #171717;
+    border: 2px solid #42c6b5;
+    background: #172b4d;
     box-shadow: inset 0 -4px #737373;
+  }
+
+  .voc-brand-name {
+    display: inline-block;
+    flex-shrink: 0;
+    font-size: .68rem;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: .12em;
+    white-space: nowrap;
   }
 
   .button-secondary {

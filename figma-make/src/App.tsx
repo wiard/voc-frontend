@@ -1,4 +1,5 @@
 import { FormEvent, useState } from "react";
+import { VocBrandName, vocMeaning } from "./VocBrandName";
 import { stephanProfile } from "./knowledge-cards/stephan-profile";
 import { themes } from "./themes";
 
@@ -107,14 +108,10 @@ export default function App() {
       <header className="relative z-50 border-b border-[#dedede] bg-white">
         <div className="mx-auto flex h-20 max-w-[1240px] items-center justify-between px-5 lg:h-24 lg:px-8">
           <a href="#" className="flex items-center gap-3" aria-label="VOC, naar begin">
-            <span className="brand-badge grid size-14 place-items-center rounded-full text-xl font-black tracking-[-.08em] text-white">
+            <span className="brand-badge grid size-14 shrink-0 place-items-center rounded-full text-xl font-black tracking-[-.08em] text-white">
               VOC
             </span>
-            <span className="hidden text-[.68rem] font-extrabold uppercase leading-[1.25] tracking-[.12em] sm:block">
-              Verenigd
-              <br />
-              Onafhankelijk Collectief
-            </span>
+            <VocBrandName />
           </a>
 
           <nav className="hidden items-center gap-8 font-bold lg:flex" aria-label="Hoofdnavigatie">
@@ -624,14 +621,10 @@ export default function App() {
         <div className="mx-auto max-w-[1240px]">
           <div className="flex flex-col justify-between gap-10 border-b border-white/15 pb-10 md:flex-row">
             <a href="#" className="flex items-center gap-3">
-              <span className="brand-badge home-footer-badge grid h-12 w-12 place-items-center rounded-full font-black tracking-[-.08em] text-white">
+              <span className="brand-badge grid size-12 shrink-0 place-items-center rounded-full font-black tracking-[-.08em] text-white">
                 VOC
               </span>
-              <span className="text-[.68rem] font-extrabold uppercase leading-[1.25] tracking-[.12em]">
-                Verenigd
-                <br />
-                Onafhankelijk Collectief
-              </span>
+              <VocBrandName />
             </a>
             <div className="grid grid-cols-2 gap-x-12 gap-y-3 text-sm font-bold sm:grid-cols-4">
               <a href="#beginselen">Beginselen</a>
@@ -641,7 +634,7 @@ export default function App() {
             </div>
           </div>
           <div className="flex flex-col justify-between gap-3 pt-6 text-xs text-white/45 sm:flex-row">
-            <p>© 2025 VOC — Verenigd Onafhankelijk Collectief</p>
+            <p>© 2025 VOC — {vocMeaning}</p>
             <div className="flex gap-5">
               <a href="#">Privacy</a>
               <a href="#">Toegankelijkheid</a>
