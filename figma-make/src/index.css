@@ -1,0 +1,218 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background: #fafafa;
+    font-family: "Inter", sans-serif;
+  }
+
+  body:not(.knowledge-cards-page) {
+    filter: grayscale(1);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Inter", sans-serif;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: #dedede;
+    color: #171717;
+  }
+
+  :focus-visible {
+    outline: 3px solid #222;
+    outline-offset: 4px;
+    box-shadow: 0 0 0 2px #fffefa;
+  }
+}
+
+@layer components {
+  .marker {
+    position: relative;
+    isolation: isolate;
+    display: inline-block;
+    width: fit-content;
+  }
+
+  .marker::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: auto -1% -.09em;
+    height: .14em;
+    border-radius: 65% 48% 40% 35%;
+    background: #d6d6d6;
+    transform: rotate(-1.8deg);
+  }
+  .button-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    width: fit-content;
+    border-radius: 999px;
+    background-color: #171717;
+    color: white;
+    padding: 0.95rem 1.5rem;
+    font-weight: 800;
+    transition:
+      transform 180ms ease,
+      background 180ms ease;
+  }
+
+  .button-primary:hover {
+    transform: translateY(-2px);
+    background: #333;
+  }
+
+  .hero-wash {
+    background: radial-gradient(ellipse at 87% 15%, #00000009, transparent 40%);
+  }
+
+  .matrix-digits {
+    background: #171717;
+  }
+
+  @media (min-width: 640px) {
+    .matrix-digits {
+      background: linear-gradient(90deg, white, #454545 55%, #171717 85%);
+    }
+  }
+
+  .link-card {
+    --tint: #e9e9e9;
+    --ink: #333;
+    border-color: #17171724;
+    background: color-mix(in srgb, var(--tint) 50%, white);
+  }
+
+  .card-coral {
+    --tint: #dedede;
+    --ink: #242424;
+  }
+
+  .theme-grid .link-card:nth-child(4n + 3) {
+    --tint: #d6d6d6;
+    --ink: #242424;
+  }
+
+  .theme-grid .link-card:nth-child(4n + 4) {
+    --tint: #f2f2f2;
+    --ink: #414141;
+  }
+
+  .card-icon {
+    background: var(--tint);
+    color: var(--ink);
+  }
+
+  .card-featured {
+    background: color-mix(in srgb, var(--tint) 38%, white);
+    box-shadow: 0 6px 18px #172B5010;
+  }
+
+  .link-card:hover {
+    border-color: var(--ink);
+    box-shadow: 0 6px 18px #172B5016;
+  }
+
+  .brand-red {
+    background: #171717;
+    color: white;
+  }
+
+  .brand-red:hover {
+    background: #333;
+  }
+
+  .brand-badge {
+    background: #171717;
+    box-shadow: inset 0 -4px #737373;
+  }
+
+  .brand-orbit {
+    background: radial-gradient(circle at 36% 40%, #727272, #222 72%);
+  }
+
+  .button-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    width: fit-content;
+    border: 2px solid #142d5a;
+    border-radius: 999px;
+    padding: 0.82rem 1.5rem;
+    font-weight: 800;
+    transition:
+      transform 180ms ease,
+      background 180ms ease;
+  }
+
+  .button-secondary:hover {
+    transform: translateY(-2px);
+    background: white;
+  }
+
+  .eyebrow {
+    font-size: 0.76rem;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .nav-link {
+    position: relative;
+    font-size: 0.9rem;
+  }
+
+  .nav-link::after {
+    position: absolute;
+    right: 0;
+    bottom: -0.5rem;
+    left: 0;
+    height: 2px;
+    content: "";
+    background: #E76F61;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 180ms ease;
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+@media (width < 375px) {
+  #transparantie h2 {
+    font-size: clamp(2rem, calc((100vw - 2.5rem) / 7.25), 3rem);
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

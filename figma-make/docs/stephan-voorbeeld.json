@@ -1,0 +1,18 @@
+[
+  {
+    "id": "VERVANG_DOOR_X_ID",
+    "url": "https://x.com/springfield1952/status/VERVANG_DOOR_X_ID",
+    "publicatiedatum": "JJJJ-MM-DD",
+    "auteur": "Stephan",
+    "tekst": "Plak hier de oorspronkelijke tekst van het X-bericht, inclusief eventuele regeleinden.",
+    "thema": "Bestuur",
+    "titel": "Vervang door de titel van de kenniskaart",
+    "samenvatting": "Vervang door een samenvatting van maximaal 50 woorden.",
+    "samenvattingDoor": "mens",
+    "inzichten": [
+      "Vervang door het eerste inzicht.",
+      "Vervang door het tweede inzicht.",
+      "Vervang door het derde inzicht."
+    ]
+  }
+]
