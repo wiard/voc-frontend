@@ -26,7 +26,9 @@ jobs:
     env:
       VOC_BASE_PATH: /
       APPROVED_SOURCE: 4ab8e46493b438d2db42335f266db987f28708a6
-      APPROVED_LANDING_STYLESHEET: assets/src-m-kkltSj.css
+      APPROVED_LANDING_STYLESHEET: assets/src-BTccNb6M.css
+      APPROVED_KNOWLEDGE_STYLESHEET: assets/src-m-kkltSj.css
+      APPROVED_MATRIX_STYLESHEET: assets/matrix-HcFGoJZl.css
     steps:
       - name: Checkout approved website source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -88,14 +90,16 @@ jobs:
           path: figma-release
           sparse-checkout: releases/figma-make-20261207
           persist-credentials: false
-      - name: Replace the homepage and preserve the existing public collection
+      - name: Install the approved Figma pages and preserve the public collection
         run: |
           release="$GITHUB_WORKSPACE/figma-release/releases/figma-make-20261207"
           (cd "$release" && sha256sum --strict --check SHA256SUMS)
           grep -Fq "href=\"/$APPROVED_LANDING_STYLESHEET\"" "$release/index.html"
-          grep -Fq "href=\"/$APPROVED_LANDING_STYLESHEET\"" "$release/kenniskaarten.html"
+          grep -Fq "href=\"/$APPROVED_KNOWLEDGE_STYLESHEET\"" "$release/kenniskaarten.html"
+          grep -Fq "href=\"/$APPROVED_MATRIX_STYLESHEET\"" "$release/uit-de-matrix.html"
           test ! -e dist/vorige-homepage.html
           test ! -e dist/kenniskaarten.html
+          test ! -e dist/uit-de-matrix.html
           cp dist/index.html dist/vorige-homepage.html
           for asset in "$release"/assets/*; do
             target="dist/assets/${asset##*/}"
@@ -104,6 +108,7 @@ jobs:
           done
           cp "$release/index.html" dist/index.html
           cp "$release/kenniskaarten.html" dist/kenniskaarten.html
+          cp "$release/uit-de-matrix.html" dist/uit-de-matrix.html
           (cd dist && sha256sum --strict --check "$release/SHA256SUMS")
       - name: Upload only the tested static artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
