@@ -17,7 +17,11 @@ function sourceLink([label, href]: readonly [string, string]) {
 
 export function withResearchArchive(html: string, fileName: string) {
   const page = researchArchives[fileName];
-  if (!page || html.includes("data-voc-onderzoeksarchief")) return html;
+  if (!page) return html;
+
+  const archiveHeader = /(<header class="kop"><div class="blad kop-binnen">\s*<a class="beeldmerk" href=")index\.html(">[\s\S]*?<\/a>)\s*<button class="menu-knop"[^>]*>[^<]*<\/button>\s*<nav class="hoofdmenu"[^>]*>[\s\S]*?<\/nav>(\s*<\/div><\/header>)/u;
+  html = html.replace(archiveHeader, "$1https://vocpartij.nl/$2$3");
+  if (html.includes("data-voc-onderzoeksarchief")) return html;
 
   const introduction = /<div class="blad paginakop">\s*(?:<p class="opschrift">[^<]*<\/p>\s*)?<h1>([^<]+)<\/h1>/u;
   if (!introduction.test(html) || !/<body>/u.test(html)) {
