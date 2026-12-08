@@ -12,7 +12,7 @@ import { platoCardId } from "./plato-bookmarks";
 import { stephanProfile } from "./stephan-profile";
 
 const themeNames = themes.map(([name]) => name);
-const home = `${import.meta.env.BASE_URL}#kennis`;
+const home = import.meta.env.BASE_URL;
 const publicationDate = new Intl.DateTimeFormat("nl-NL", { dateStyle: "long", timeZone: "UTC" });
 
 function parseSource(value: string | null): SourceFilter {
