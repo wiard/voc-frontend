@@ -26,7 +26,7 @@ jobs:
     env:
       VOC_BASE_PATH: /
       APPROVED_SOURCE: 4ab8e46493b438d2db42335f266db987f28708a6
-      APPROVED_LANDING_STYLESHEET: assets/home-qxHKLhEX.css
+      APPROVED_LANDING_STYLESHEET: assets/home-C9p9wiqk.css
       APPROVED_KNOWLEDGE_STYLESHEET: assets/src-Blb7_vb0.css
       APPROVED_MATRIX_STYLESHEET: assets/matrix-DV0yabWZ.css
       APPROVED_PLATO_STYLESHEET: assets/plato-pixels-BRW_a_OL.css
@@ -112,6 +112,7 @@ jobs:
           test ! -e dist/plato-avatar-studio.html
           test ! -e dist/mijn-plato
           test ! -e dist/plato
+          test ! -e dist/plan-b
           cp dist/index.html dist/vorige-homepage.html
           for asset in "$release"/assets/*; do
             target="dist/assets/${asset##*/}"
@@ -126,6 +127,7 @@ jobs:
           cp "$release/plato-avatar-studio.html" dist/plato-avatar-studio.html
           cp -R "$release/mijn-plato" dist/mijn-plato
           cp -R "$release/plato" dist/plato
+          cp -R "$release/plan-b" dist/plan-b
           node "$release/apply-legacy-logo.mjs" dist
           (cd dist && sha256sum --strict --check "$release/SHA256SUMS")
           (cd dist && sha256sum --strict --check "$release/LEGACY-SHA256SUMS")
