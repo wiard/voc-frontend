@@ -1,9 +1,10 @@
 .plan-b-page {
   --plan-b-green: #8af6b0;
-  --plan-b-paper: #f0faf3;
+  --plan-b-paper: #f3fbf5;
   --plan-b-muted: #b7c8bf;
-  --plan-b-edge: #2c463d;
-  --plan-b-panel: #111b19;
+  --plan-b-edge: #365447;
+  --plan-b-panel: #0c1511;
+  --plan-b-deep: #020805;
   color: var(--plan-b-paper);
   background: var(--voc-page-background, #080b10);
   filter: none;
@@ -24,7 +25,7 @@
   isolation: isolate;
   overflow: clip;
   border-bottom: 1px solid #285341;
-  background: #020805;
+  background: var(--plan-b-deep);
 }
 
 .plan-b-light {
@@ -40,7 +41,7 @@
   width: 100%;
   height: 100%;
   mask-image: radial-gradient(ellipse at 82% 43%, #000 4%, #000a 38%, transparent 75%);
-  opacity: .63;
+  opacity: .51;
 }
 
 .plan-b-light::after {
@@ -135,7 +136,7 @@
   padding: clamp(16px, 2.5vw, 24px);
   border-inline-start: 3px solid #e8b85a;
   border-radius: 0 13px 13px 0;
-  background: #1c1a13;
+  background: #10110b;
 }
 
 .plan-b-rule h2 {
@@ -236,7 +237,7 @@
   scroll-margin-block-start: 24px;
   border: 1px solid #583630;
   border-radius: 18px;
-  background: #171316;
+  background: var(--plan-b-deep);
 }
 
 .plan-b-demo .plan-b-emergency {
@@ -244,7 +245,7 @@
   padding: 8px 12px;
   border-inline-start: 3px solid #e85d55;
   color: #ffe4df;
-  background: #321f21;
+  background: #251619;
 }
 
 .plan-b-demo .plan-b-disclosure + .plan-b-disclosure { margin-top: 7px; }
@@ -290,7 +291,7 @@
 .plan-b-flow li {
   padding: 14px 16px;
   border-inline-start: 2px solid #559776;
-  background: #102019;
+  background: var(--plan-b-panel);
 }
 
 .plan-b-flow a,
@@ -331,4 +332,115 @@
 @media (width >= 700px) {
   .plan-b-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .plan-b-plato-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.plan-b-network {
+  margin-top: 16px;
+  overflow: clip;
+  scroll-margin-block-start: 24px;
+  border: 1px solid var(--plan-b-edge);
+  border-radius: clamp(17px, 3vw, 26px);
+  background: var(--plan-b-deep);
+}
+
+.plan-b-network-header {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: clamp(18px, 4vw, 42px);
+  border-bottom: 1px solid var(--plan-b-edge);
+  background: radial-gradient(ellipse at 86% 20%, #153e2b, transparent 70%);
+}
+
+.plan-b-network-digits {
+  position: absolute;
+  z-index: -1;
+  inset: -12px 0 auto auto;
+  mask-image: linear-gradient(90deg, transparent, #000 65%);
+  opacity: .25;
+  color: #70efa8;
+  font: 700 clamp(.85rem, 3.2vw, 2rem)/1.4 ui-monospace, monospace;
+  letter-spacing: .2em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.plan-b-network-header h3 {
+  max-width: 22ch;
+  color: #fff;
+  font-size: clamp(1.65rem, 4.3vw, 3.4rem);
+  font-weight: 900;
+  line-height: .99;
+  letter-spacing: -.05em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.plan-b-network-header p {
+  margin-top: 12px;
+  color: var(--plan-b-green);
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+  font-weight: 720;
+  line-height: 1.35;
+}
+
+.plan-b-network-body {
+  display: grid;
+  gap: clamp(18px, 3vw, 30px);
+  padding: clamp(16px, 4vw, 36px);
+}
+
+.plan-b-network-evidence {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.plan-b-network-evidence > div {
+  padding: 11px 13px;
+  border: 1px solid var(--plan-b-edge);
+  border-radius: 10px;
+  background: var(--plan-b-panel);
+}
+
+.plan-b-network-evidence dt { color: var(--plan-b-green); font-weight: 800; }
+.plan-b-network-evidence dd { margin: 5px 0 0; }
+
+.plan-b-network-evidence dd,
+.plan-b-network-connection p {
+  color: var(--plan-b-muted);
+  font-size: .95rem;
+  line-height: 1.55;
+}
+
+.plan-b-network-evidence a {
+  color: var(--plan-b-green);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.plan-b-network-body h4 {
+  margin-bottom: 8px;
+  color: #fff;
+  font-size: clamp(1.08rem, 2.3vw, 1.5rem);
+  font-weight: 850;
+  line-height: 1.18;
+  letter-spacing: -.025em;
+}
+
+.plan-b-network-questions .plan-b-disclosure + .plan-b-disclosure { margin-top: 6px; }
+
+.plan-b-network-connection {
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid #559776;
+}
+
+.plan-b-network-connection .plan-b-network-rule {
+  margin-top: 10px;
+  color: #e8b85a;
+  font-weight: 850;
+}
+
+@media (width >= 820px) {
+  .plan-b-network-evidence { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
