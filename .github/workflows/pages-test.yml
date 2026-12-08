@@ -76,7 +76,12 @@ jobs:
       - name: Build approved website
         run: pnpm build
       - name: Install matching CI browser
-        run: pnpm exec playwright install --with-deps chromium
+        run: |
+          # Avoid stalled regional mirrors on GitHub's Ubuntu runners.
+          if test -f /etc/apt/apt-mirrors.txt; then
+            printf '%s\n' 'https://archive.ubuntu.com/ubuntu/' | sudo tee /etc/apt/apt-mirrors.txt > /dev/null
+          fi
+          pnpm exec playwright install --with-deps chromium
       - name: Browser regression tests
         run: pnpm test
         env:
