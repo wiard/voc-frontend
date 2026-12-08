@@ -2,6 +2,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { KnowledgeCard } from "./model.ts";
 import { permanentCardUrl } from "./permanent-cards";
+import { PlanBCardSection } from "./PlanBCardSection";
 import { screenshotAssetPath } from "./stephan-import.ts";
 
 const publicationDate = new Intl.DateTimeFormat("nl-NL", { dateStyle: "long", timeZone: "UTC" });
@@ -36,6 +37,7 @@ export function renderPermanentCard(card: KnowledgeCard, number: string, base: s
         <link rel="canonical" href={canonical} />
         <link rel="icon" href={`${base}favicon.png`} />
         <link rel="stylesheet" href={`${base}plato/card.css`} />
+        <link rel="stylesheet" href={`${base}plato/plan-b-card.css`} />
         <meta property="og:title" content={card.title} />
         <meta property="og:description" content={description} />
         <meta property="og:image" content={image} />
@@ -103,6 +105,7 @@ export function renderPermanentCard(card: KnowledgeCard, number: string, base: s
                   </details>
                 )}
               </section>
+              <PlanBCardSection number={number} base={base} />
             </div>
           </article>
         </main>

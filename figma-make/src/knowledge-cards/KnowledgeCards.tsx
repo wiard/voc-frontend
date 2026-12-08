@@ -3,6 +3,8 @@ import { VocBrandName } from "../VocBrandName";
 import { themes, type Theme } from "../themes";
 import CardShareButton from "./CardShareButton";
 import PlatoBookmarkButton from "./PlatoBookmarkButton";
+import { PlanBCardSection } from "./PlanBCardSection";
+import "./plan-b-card.css";
 import { filterKnowledgeCards, matchesSource, type KnowledgeCard, type SourceFilter } from "./model";
 import { permanentCardFor, permanentCardPath, permanentCardUrl } from "./permanent-cards";
 import { platoCardId } from "./plato-bookmarks";
@@ -108,6 +110,7 @@ function Card({ card }: { card: KnowledgeCard }) {
           />
         </details>
       )}
+      {permanent && <PlanBCardSection number={permanent.nummer} base={import.meta.env.BASE_URL} collapsible />}
     </article>
   );
 }

@@ -263,3 +263,72 @@
   html:has(body.plan-b-page) { scroll-behavior: auto; }
   .plan-b-hero-link { transition: none; }
 }
+
+.plan-b-page :is(.plan-b-topic, #plato-kaarten) { scroll-margin-block-start: 24px; }
+
+.plan-b-plato { margin-bottom: clamp(32px, 6vw, 68px); }
+
+.plan-b-plato > h2 {
+  margin-bottom: 12px;
+  font-size: clamp(1.52rem, 3.9vw, 2.55rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -.045em;
+}
+
+.plan-b-flow,
+.plan-b-plato-cards {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.plan-b-flow { margin: 0 0 26px; }
+.plan-b-plato-cards { margin: 0; }
+
+.plan-b-flow li {
+  padding: 14px 16px;
+  border-inline-start: 2px solid #559776;
+  background: #102019;
+}
+
+.plan-b-flow a,
+.plan-b-initiatives a {
+  color: var(--plan-b-green);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.plan-b-flow p {
+  margin-top: 6px;
+  color: var(--plan-b-muted);
+  font-size: .95rem;
+  line-height: 1.55;
+}
+
+.plan-b-plato-cards a {
+  display: grid;
+  height: 100%;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 13px 15px;
+  border: 1px solid var(--plan-b-edge);
+  border-radius: 12px;
+  background: var(--plan-b-panel);
+}
+
+.plan-b-plato-cards a:hover { border-color: #559776; background: #182b23; }
+.plan-b-plato-cards a > span:first-child { grid-column: 1 / -1; color: var(--plan-b-muted); font-size: .8rem; }
+.plan-b-plato-cards strong { overflow-wrap: anywhere; }
+.plan-b-plato-cards a > span:last-child { color: var(--plan-b-green); }
+.plan-b-initiatives { margin-top: 10px; }
+.plan-b-initiatives span { color: var(--plan-b-muted); }
+
+@media (width >= 700px) {
+  .plan-b-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .plan-b-plato-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

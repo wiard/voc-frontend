@@ -10,6 +10,7 @@ import { installSiteAssets, withSiteAssets } from "./scripts/install-site-assets
 import dossiers from "./src/knowledge-cards/data/stephan-approved.json";
 import { permanentPlatoCards } from "./src/knowledge-cards/permanent-card-build";
 import { permanentCardFor } from "./src/knowledge-cards/permanent-cards";
+import { planBGuidance } from "./src/knowledge-cards/plan-b-guidance";
 import { screenshotAssetPath, validateApprovedStephanRecord } from "./src/knowledge-cards/stephan-import";
 
 // Vite config — https://vitejs.dev/config/
@@ -23,7 +24,10 @@ export default defineConfig(({ mode }) => {
 
   return {
     base: process.env.FIGMA_PUBLIC_URL ? `${process.env.FIGMA_PUBLIC_URL}/` : "/",
-    define: { __VOC_HOMEPAGE_DOSSIERS__: JSON.stringify(homepageDossiers) },
+    define: {
+      __VOC_HOMEPAGE_DOSSIERS__: JSON.stringify(homepageDossiers),
+      __VOC_PLAN_B_DOSSIERS__: JSON.stringify(homepageDossiers.filter(({ number }) => planBGuidance[number])),
+    },
     build: {
       sourcemap: emitSourcemaps ? "inline" : false,
       minify: !emitSourcemaps,

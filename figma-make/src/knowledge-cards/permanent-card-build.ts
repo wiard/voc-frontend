@@ -48,6 +48,7 @@ export function permanentPlatoCards(root: string): Plugin {
       }
 
       this.emitFile({ type: "asset", fileName: "plato/card.css", source: readFileSync(join(root, "src/knowledge-cards/permanent-card.css"), "utf8") });
+      this.emitFile({ type: "asset", fileName: "plato/plan-b-card.css", source: readFileSync(join(root, "src/knowledge-cards/plan-b-card.css"), "utf8") });
     },
   };
 }

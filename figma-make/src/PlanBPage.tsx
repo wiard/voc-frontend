@@ -1,13 +1,19 @@
+import { useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { MatrixRain } from "./MatrixRain";
+import { permanentCardPath } from "./knowledge-cards/permanent-cards";
+import { localInitiatives } from "./plan-b-initiatives";
 import "./index.css";
 import "./plan-b-page.css";
 
+declare const __VOC_PLAN_B_DOSSIERS__: readonly { number: string; title: string; theme: string }[];
+
+const base = import.meta.env.BASE_URL;
 const sections = [
-  ["Zie wat er gebeurt", "Onderzoek maatschappelijke ontwikkelingen, machtsstructuren en informatiebronnen."],
-  ["Bereid je voor", "Praktische voorbereiding op noodsituaties, digitale veiligheid, communicatie en financiële weerbaarheid."],
-  ["Vind elkaar", "Vrijwillige samenwerking tussen zelfstandige burgers, met transparante afspraken en zonder verborgen aansturing."],
-  ["Kom in beweging", "Vreedzame, legale burgerinitiatieven en onderlinge hulp."],
+  ["zie-wat-er-gebeurt", "Zie wat er gebeurt", "Onderzoek maatschappelijke ontwikkelingen, machtsstructuren en informatiebronnen."],
+  ["bereid-je-voor", "Bereid je voor", "Praktische voorbereiding op noodsituaties, digitale veiligheid, communicatie en financiële weerbaarheid."],
+  ["vind-elkaar", "Vind elkaar", "Vrijwillige samenwerking tussen zelfstandige burgers, met transparante afspraken en zonder verborgen aansturing."],
+  ["kom-in-beweging", "Kom in beweging", "Vreedzame, legale burgerinitiatieven en onderlinge hulp."],
 ] as const;
 
 const demoOptions = [
@@ -36,6 +42,39 @@ function ResearchDossier() {
   );
 }
 
+function PlatoOverview() {
+  return (
+    <section className="plan-b-plato" aria-labelledby="plato-kaarten">
+      <ol className="plan-b-flow" aria-label="Van signaal naar hulp">
+        <li>
+          <a href={`${base}kenniskaarten.html?bron=stephan`}>Stephan signaleert</a>
+          <p>Zijn oorspronkelijke berichten zijn het vertrekpunt voor vragen.</p>
+        </li>
+        <li>
+          <a href="#plato-kaarten">PLATO onderzoekt</a>
+          <p>De kaarten houden beweringen, wat de bron laat zien en open vragen uit elkaar.</p>
+        </li>
+        <li>
+          <a href="#vind-elkaar">PLAN B verbindt en helpt</a>
+          <p>Elke kaart biedt een manier om je voor te bereiden en elkaar vrijwillig te helpen.</p>
+        </li>
+      </ol>
+      <h2 id="plato-kaarten">PLATO Kaarten bij PLAN B</h2>
+      <ul className="plan-b-plato-cards">
+        {__VOC_PLAN_B_DOSSIERS__.map(({ number, title, theme }) => (
+          <li key={number}>
+            <a href={`${base}${permanentCardPath(number).slice(1)}`}>
+              <span>PLATO-{number} · {theme}</span>
+              <strong>{title}</strong>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function PlanBDemo() {
   return (
     <section id="demonstratie" className="plan-b-demo" aria-labelledby="plan-b-demo-title">
@@ -53,6 +92,10 @@ function PlanBDemo() {
 }
 
 function PlanBPage() {
+  useEffect(() => {
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+  }, []);
+
   return (
     <main>
       <section className="plan-b-hero" aria-labelledby="plan-b-title">
@@ -78,14 +121,22 @@ function PlanBPage() {
         </section>
 
         <div className="plan-b-topics">
-          {sections.map(([title, description]) => (
-            <section key={title} className="plan-b-topic">
-              <h2>{title}</h2>
+          {sections.map(([id, title, description]) => (
+            <section id={id} key={id} className="plan-b-topic" aria-labelledby={`${id}-titel`}>
+              <h2 id={`${id}-titel`}>{title}</h2>
               <p>{description}</p>
+              {id === "vind-elkaar" && localInitiatives.length > 0 && (
+                <ul className="plan-b-initiatives">
+                  {localInitiatives.map(({ name, municipality, href }) => (
+                    <li key={href}><a href={href}>{name}</a> <span>· {municipality}</span></li>
+                  ))}
+                </ul>
+              )}
             </section>
           ))}
         </div>
 
+        <PlatoOverview />
         <ResearchDossier />
         <PlanBDemo />
       </div>
