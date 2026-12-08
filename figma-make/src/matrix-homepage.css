@@ -10,6 +10,20 @@ body.voc-home.concept-page {
   --concept-width: min(1280px, calc(100% - 2 * clamp(20px, 5vw, 72px)));
 }
 
+.voc-concept #stephan {
+  border-color: #293942;
+  color: var(--concept-paper);
+  background: var(--voc-page-background, #080b10);
+}
+
+.voc-concept #stephan img {
+  border-radius: 50%;
+}
+
+.voc-concept #stephan a:not(.home-stephan-cta) {
+  color: var(--concept-muted);
+}
+
 .concept-width { width: var(--concept-width); margin-inline: auto; }
 .voc-concept :where(a, button):focus-visible { outline-color: var(--concept-green); }
 
