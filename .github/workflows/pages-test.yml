@@ -26,7 +26,7 @@ jobs:
       actions: read
     env:
       VOC_BASE_PATH: /
-      REUSE_TESTED_PAGES: ${{ github.event.before == 'f61c8cd2f019872ab269534fda51cda455f798c6' }}
+      REUSE_TESTED_PAGES: ${{ github.event.before == '080249aa001f1406ff50e35752fa7fcd2eea9a33' }}
       APPROVED_SOURCE: 4ab8e46493b438d2db42335f266db987f28708a6
       APPROVED_LANDING_STYLESHEET: assets/home-CNGRYolu.css
       APPROVED_KNOWLEDGE_STYLESHEET: assets/kenniskaarten-Bdt5bYvI.css
@@ -157,18 +157,21 @@ jobs:
             cp "$GITHUB_WORKSPACE/figma-release/figma-make/public/assets/$asset" "dist/assets/$asset"
           done
           node "$GITHUB_WORKSPACE/figma-release/figma-make/scripts/install-site-assets.ts" dist
-      - name: Reuse the published build and update only the two research archives
+      - name: Reuse the current published website
         if: env.REUSE_TESTED_PAGES == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run download 48149366123 --repo "$GITHUB_REPOSITORY" --name github-pages --dir "$RUNNER_TEMP/voc-tested-pages"
+          gh run download 48150356141 --repo "$GITHUB_REPOSITORY" --name github-pages --dir "$RUNNER_TEMP/voc-tested-pages"
           mkdir dist
           tar -xf "$RUNNER_TEMP/voc-tested-pages/artifact.tar" -C dist
-          archives=$(mktemp -d)
-          cp dist/financien.html dist/bestuur.html "$archives/"
-          node "$GITHUB_WORKSPACE/figma-release/figma-make/scripts/install-site-assets.ts" "$archives"
-          cp "$archives/financien.html" "$archives/bestuur.html" dist/
+      - name: Install only the approved PLATO PUNKS pages and bundles
+        run: |
+          overlay="$GITHUB_WORKSPACE/figma-release/releases/figma-make-20261207/plato-punks-overlay"
+          (cd "$overlay" && sha256sum --strict --check SHA256SUMS)
+          while read -r hash file; do
+            cp "$overlay/$file" "dist/$file"
+          done < "$overlay/SHA256SUMS"
       - name: Upload only the tested static artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
