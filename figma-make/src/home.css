@@ -15,6 +15,22 @@ body.voc-home {
   background: radial-gradient(ellipse at 86% 16%, #e8b85a15, transparent 48%);
 }
 
+@media (width < 640px) {
+  .voc-home .hero-wash h1 {
+    max-width: none;
+    font-size: min(2.5rem, 8vw);
+    white-space: nowrap;
+  }
+
+  .voc-home .hero-wash h1 br {
+    display: none;
+  }
+
+  .voc-home #nieuwsbrief h2 {
+    overflow-wrap: anywhere;
+  }
+}
+
 .voc-home .brand-badge {
   color: #fff;
   background: var(--voc-navy);
