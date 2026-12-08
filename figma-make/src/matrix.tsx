@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { MatrixHero } from "./MatrixHero";
 import "./index.css";
 import "./matrix.css";
 
@@ -74,28 +75,6 @@ const cards: readonly MatrixCard[] = [
   },
 ];
 
-const codeLines = [
-  "0 1 0 0 1 1 0 1 0 1 1 0 1 0 0 1 0 0 1 0 1 1 0 1 0 0 1 1 0 1",
-  "1 0 1 1 0 1 0 0 1 0 1 1 0 1 0 0 1 1 0 1 0 0 1 1 0 1 0 1 1 0",
-  "0 1 0 1 1 0 1 0 0 1 0 0 1 1 0 1 0 1 1 0 0 1 0 1 1 0 0 1 1 0",
-  "1 1 0 1 0 0 1 1 0 1 1 0 1 0 0 1 0 0 1 1 0 1 0 1 1 0 1 0 0 1",
-  "0 1 1 0 1 0 0 1 1 0 1 0 0 1 1 0 0 1 0 1 0 1 1 0 1 0 0 1 0 1",
-  "1 0 0 1 0 1 1 0 1 0 0 1 1 0 1 0 1 1 0 1 0 0 1 1 0 1 0 0 1 1",
-];
-
-function MatrixBackdrop() {
-  return (
-    <div className="matrix-backdrop" aria-hidden="true">
-      <pre className="matrix-binary">{[...codeLines, ...codeLines, ...codeLines].join("\n")}</pre>
-      <div className="matrix-door">
-        <div className="matrix-door-light" />
-        <div className="matrix-door-frame" />
-        <div className="matrix-door-panel" />
-      </div>
-    </div>
-  );
-}
-
 function Artwork({ topic }: { topic: Topic }) {
   return (
     <span className={`matrix-art matrix-art--${topic}`} aria-hidden="true">
@@ -145,13 +124,12 @@ function MatrixPage() {
         </div>
       </header>
       <main className="matrix-main">
-        <section className="matrix-hero" aria-labelledby="matrix-title">
-          <MatrixBackdrop />
+        <MatrixHero labelledBy="matrix-title">
           <div className="matrix-hero-copy">
             <h1 id="matrix-title">Uit de Matrix</h1>
             <p>Vijf kaarten over digitaal geld, identiteit en samenwerken.</p>
           </div>
-        </section>
+        </MatrixHero>
         <section className="matrix-collection" aria-labelledby="matrix-deck-title">
           <h2 id="matrix-deck-title">Kies een kaart</h2>
           <ul className="matrix-deck">

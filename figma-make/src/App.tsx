@@ -1,5 +1,6 @@
 import { FormEvent, useState } from "react";
 import { HomepageAdditions } from "./HomepageAdditions";
+import { MatrixHero } from "./MatrixHero";
 import { PlatoDiscovery } from "./PlatoDiscovery";
 import { VocBrandName, vocMeaning } from "./VocBrandName";
 import { stephanProfile } from "./knowledge-cards/stephan-profile";
@@ -72,13 +73,6 @@ const topics = [
   { name: "Wonen", score: 92, delta: "+18%" },
   { name: "Energie", score: 78, delta: "−12%" },
   { name: "Mobiliteit", score: 64, delta: "+7%" },
-];
-
-const matrixStreams = [
-  "0101100110001011010010", "1100101001011000101011", "0010110111001010100100",
-  "1010100010110011001010", "0111001010100100101101", "1001011000101001110010",
-  "0101001100111000100101", "1011010001110010101001", "0011010101001101100100",
-  "1100010110100110001011", "0110101100110100100011", "1001101001010110100101",
 ];
 
 function LinkCard({ title, text, icon, href, red, featured }: { title: string; text: string; icon: string; href: string; red: boolean; featured?: "gold" | "mint" }) {
@@ -194,21 +188,9 @@ export default function App() {
       <main>
         <div className="hero-wash">
         <div className="mx-auto max-w-[1200px] px-5 pt-7 pb-14 sm:px-8 sm:pt-11">
-          <a href={`${import.meta.env.BASE_URL}uit-de-matrix.html`} className="home-matrix-link">
-            <span className="home-matrix-rain" aria-hidden="true">
-              {[...matrixStreams, ...matrixStreams].map((digits, index) => (
-                <span className="home-matrix-stream" key={index}>
-                  <span>{digits}</span>
-                  <span>{digits}</span>
-                </span>
-              ))}
-            </span>
-            <span className="home-matrix-door" aria-hidden="true">
-              <span className="home-matrix-doorway" />
-              <span className="home-matrix-panel" />
-            </span>
-            <span className="home-matrix-title">Kom uit de <span>Matrix</span></span>
-          </a>
+          <MatrixHero href={`${import.meta.env.BASE_URL}uit-de-matrix.html`}>
+            <span className="matrix-hero-title">Kom uit de <span>Matrix</span></span>
+          </MatrixHero>
           <section className="mt-7 flex items-center justify-between gap-5">
             <div>
               <h1 className="max-w-[15ch] text-[clamp(2.5rem,6.5vw,5.6rem)] font-black leading-[1.04] tracking-[-.065em]">
