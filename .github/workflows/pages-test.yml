@@ -26,7 +26,7 @@ jobs:
       actions: read
     env:
       VOC_BASE_PATH: /
-      REUSE_TESTED_PAGES: ${{ github.event.before == 'f3ad8c9438d0e87d90377da81c11342d746903c6' }}
+      REUSE_TESTED_PAGES: ${{ github.event.before == 'a6a41e98ba0cdb2d43300fb9f471c486c51506bf' }}
       APPROVED_SOURCE: 4ab8e46493b438d2db42335f266db987f28708a6
       APPROVED_LANDING_STYLESHEET: assets/home-CNGRYolu.css
       APPROVED_KNOWLEDGE_STYLESHEET: assets/kenniskaarten-Bdt5bYvI.css
@@ -162,7 +162,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run download 48174787142 --repo "$GITHUB_REPOSITORY" --name github-pages --dir "$RUNNER_TEMP/voc-tested-pages"
+          gh run download 48175740774 --repo "$GITHUB_REPOSITORY" --name github-pages --dir "$RUNNER_TEMP/voc-tested-pages"
           mkdir dist
           tar -xf "$RUNNER_TEMP/voc-tested-pages/artifact.tar" -C dist
       - name: Install the approved PLATO PUNKS pages, bundles and portraits
