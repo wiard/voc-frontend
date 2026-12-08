@@ -26,15 +26,15 @@ jobs:
       actions: read
     env:
       VOC_BASE_PATH: /
-      REUSE_TESTED_PAGES: ${{ github.event.before == '2e0c13ba4a28d987de567713b27ca4eedd703640' }}
+      REUSE_TESTED_PAGES: ${{ github.event.before == '3767608fc11066f138a8823da08c4c40f9490349' }}
       APPROVED_SOURCE: 4ab8e46493b438d2db42335f266db987f28708a6
-      APPROVED_LANDING_STYLESHEET: assets/home-CMqLP9iC.css
+      APPROVED_LANDING_STYLESHEET: assets/home-mBdCd9XC.css
       APPROVED_KNOWLEDGE_STYLESHEET: assets/kenniskaarten-Bdt5bYvI.css
       APPROVED_KNOWLEDGE_SCRIPT: assets/kenniskaarten-CFAgezxu.js
       APPROVED_MATRIX_STYLESHEET: assets/matrix-CtszgkOO.css
       APPROVED_PLATO_STYLESHEET: assets/plato-pixels-DG5dxMVK.css
       APPROVED_STUDIO_STYLESHEET: assets/platoStudio-cwT9ZD-C.css
-      APPROVED_PLAN_B_SCRIPT: assets/planB-DABd5NUM.js
+      APPROVED_PLAN_B_SCRIPT: assets/planB-BGfz9X9K.js
     steps:
       - name: Checkout approved website source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -157,16 +157,17 @@ jobs:
             cp "$GITHUB_WORKSPACE/figma-release/figma-make/public/assets/$asset" "dist/assets/$asset"
           done
           node "$GITHUB_WORKSPACE/figma-release/figma-make/scripts/install-site-assets.ts" dist
-      - name: Reuse the published build with the approved homepage
+      - name: Reuse the published build with the approved homepage and PLAN B updates
         if: env.REUSE_TESTED_PAGES == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           release="$GITHUB_WORKSPACE/figma-release/releases/figma-make-20261207"
-          gh run download 48095334104 --repo "$GITHUB_REPOSITORY" --name github-pages --dir "$RUNNER_TEMP/voc-tested-pages"
+          gh run download 48096252744 --repo "$GITHUB_REPOSITORY" --name github-pages --dir "$RUNNER_TEMP/voc-tested-pages"
           mkdir dist
           tar -xf "$RUNNER_TEMP/voc-tested-pages/artifact.tar" -C dist
-          cp "$release/assets/home-Dl972GQ4.js" "$release/assets/home-CMqLP9iC.css" dist/assets/
+          cp "$release/$APPROVED_LANDING_STYLESHEET" "$release/$APPROVED_PLAN_B_SCRIPT" dist/assets/
+          cp "$release/plan-b/index.html" dist/plan-b/index.html
           sed -n '/data-voc-page-background/p; /data-voc-plan-b/p; /<script defer src="\/assets\/voc-plan-b.js"><\/script>/p' dist/index.html > "$RUNNER_TEMP/voc-head-assets"
           sed "/<head>/r $RUNNER_TEMP/voc-head-assets" "$release/index.html" > dist/index.html
       - name: Upload only the tested static artifact

@@ -52,7 +52,7 @@ function InformalNetworksDossier() {
           </div>
           <div>
             <dt>Wat vaststaat</dt>
-            <dd><cite>By Way of Deception</cite> verscheen in 1990 bij Stoddart. <a href="https://search.worldcat.org/title/22709866">Bekijk de uitgave in WorldCat</a>.</dd>
+            <dd><cite>By Way of Deception</cite> verscheen in 1990 bij Stoddart.</dd>
           </div>
           <div>
             <dt>Onbevestigde beweringen</dt>

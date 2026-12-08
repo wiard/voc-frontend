@@ -369,9 +369,7 @@ body.voc-home.concept-page {
   padding-block: clamp(55px, 7vw, 102px);
   border-block: 1px solid #274552;
   color: var(--concept-paper);
-  background:
-    radial-gradient(ellipse at 14% 20%, #132d40 0%, transparent 72%),
-    #101b2c;
+  background: var(--voc-page-background);
 }
 
 .concept-plato-inner {
