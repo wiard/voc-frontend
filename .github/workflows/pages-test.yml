@@ -129,11 +129,11 @@ jobs:
           node "$release/apply-legacy-logo.mjs" dist
           (cd dist && sha256sum --strict --check "$release/SHA256SUMS")
           (cd dist && sha256sum --strict --check "$release/LEGACY-SHA256SUMS")
-          for asset in voc-plan-b.css voc-plan-b.js; do
+          for asset in voc-page-background.css voc-plan-b.css voc-plan-b.js; do
             test ! -e "dist/assets/$asset"
             cp "$GITHUB_WORKSPACE/figma-release/figma-make/public/assets/$asset" "dist/assets/$asset"
           done
-          node "$GITHUB_WORKSPACE/figma-release/figma-make/scripts/install-plan-b.ts" dist
+          node "$GITHUB_WORKSPACE/figma-release/figma-make/scripts/install-site-assets.ts" dist
       - name: Upload only the tested static artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:

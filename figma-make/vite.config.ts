@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import siteConfiguration from "./.figma/make/site.json";
-import { installPlanB, withPlanB } from "./scripts/install-plan-b.ts";
+import { installSiteAssets, withSiteAssets } from "./scripts/install-site-assets.ts";
 import dossiers from "./src/knowledge-cards/data/stephan-approved.json";
 import { permanentPlatoCards } from "./src/knowledge-cards/permanent-card-build";
 import { permanentCardFor } from "./src/knowledge-cards/permanent-cards";
@@ -44,7 +44,7 @@ export default defineConfig(({ mode }) => {
       tailwindcss(),
       emitStephanSourceImages(),
       permanentPlatoCards(__dirname),
-      sitewidePlanB(),
+      siteAssets(),
       figmaSiteConfiguration(siteConfiguration),
       figmaErrorOverlayReplay(),
       figmaReactRefreshBoundaryFallback(),
@@ -74,19 +74,19 @@ export default defineConfig(({ mode }) => {
   };
 });
 
-function sitewidePlanB(): Plugin {
+function siteAssets(): Plugin {
   let base = "/";
   return {
-    name: "voc-sitewide-plan-b",
+    name: "voc-site-assets",
     configResolved(config) { base = config.base; },
     transformIndexHtml: {
       order: "post",
       handler(html, { server }) {
-        return server ? withPlanB(html, base) : html;
+        return server ? withSiteAssets(html, base) : html;
       },
     },
     async writeBundle({ dir }) {
-      if (dir) await installPlanB(dir, base);
+      if (dir) await installSiteAssets(dir, base);
     },
   };
 }

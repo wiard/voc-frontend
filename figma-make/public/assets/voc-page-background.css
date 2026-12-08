@@ -1,0 +1,29 @@
+:root {
+  --voc-page-background: #080b10;
+  --voc-reading-surface: #fafafa;
+}
+
+:root:has(> head [data-voc-page-background]),
+:root:has(> head [data-voc-page-background]) body {
+  background-color: var(--voc-page-background);
+}
+
+/* Preserve contrast without changing existing text colors or panel styles. */
+.matrix-page .matrix-collection,
+.plato-page:not(.mijn-plato-page) main.plato-container,
+main.plato-shell,
+body:has(> main#inhoud) > .kop {
+  background-color: var(--voc-reading-surface);
+}
+
+.knowledge-cards-page #root > div {
+  background-color: transparent;
+}
+
+.knowledge-cards-page main > section[aria-label="PLATO Kaarten zoeken en filteren"],
+.voc-home:not(.concept-page) #root,
+body:not([class]):has(#root > div) #root,
+body:has(> main#inhoud) > :is(main, footer) {
+  background: linear-gradient(var(--voc-reading-surface), var(--voc-reading-surface))
+    center / min(calc(100% - 20px), 86rem) 100% no-repeat;
+}
