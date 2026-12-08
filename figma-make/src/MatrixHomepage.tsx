@@ -2,7 +2,7 @@ import { createRoot } from "react-dom/client";
 import { MatrixRain } from "./MatrixRain";
 import { stephanProfile } from "./knowledge-cards/stephan-profile";
 import { permanentCardPath } from "./knowledge-cards/permanent-cards";
-import { avatarImage } from "./plato-avatars";
+import { avatarImage, recentAvatars } from "./plato-avatars";
 import "./index.css";
 import "./home.css";
 import "./matrix-homepage.css";
@@ -130,7 +130,7 @@ function PublicQuestions() {
 }
 
 function Plato() {
-  const images = ["avatar-0001", "avatar-0005", "denker", "vrijdenker"];
+  const images = ["avatar-0001", "avatar-0005", recentAvatars[Math.floor(recentAvatars.length / 3)]?.id ?? "denker", recentAvatars.at(-1)?.id ?? "vrijdenker"];
   return (
     <section className="concept-plato" id="plato" aria-labelledby="ontdek-plato">
       <div className="concept-plato-inner concept-width">

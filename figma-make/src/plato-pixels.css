@@ -206,6 +206,26 @@ body.plato-page :where(a, button, select):focus-visible {
   list-style: none;
 }
 
+.plato-number-search {
+  margin-block: 1.25rem 1rem;
+}
+
+.plato-number-search label { display: block; margin-bottom: .35rem; font-weight: 750; }
+.plato-number-search > div, .plato-pagination { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.plato-number-search input, .plato-number-search button, .plato-pagination button {
+  min-height: 44px;
+  padding: .5rem .85rem;
+  border: 1px solid var(--plato-control-edge);
+  border-radius: .65rem;
+  color: var(--plato-paper);
+  background: var(--plato-panel);
+}
+.plato-number-search input { width: min(100%, 16rem); }
+.plato-number-search p { margin-top: .5rem; color: var(--plato-muted); }
+.plato-pagination { margin-top: 1rem; }
+.plato-pagination button:disabled { opacity: .48; }
+.plato-pagination button:not(:disabled):hover, .plato-number-search button:hover { background: var(--plato-hover); }
+
 .plato-grid > li {
   min-width: 0;
 }

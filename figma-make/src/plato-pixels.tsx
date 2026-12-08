@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { archetypes, avatarImage, collection, type Avatar } from "./plato-avatars";
+import { allAvatars, archetypes, avatarImage, collectionAvatars, type Avatar } from "./plato-avatars";
+import { PunkNumberSearch, PunkPagination, usePunkPages } from "./PlatoCollectionControls";
 import "./index.css";
 import "./plato-pixels.css";
 
@@ -34,6 +35,7 @@ function AvatarCard({ avatar, onOpen }: { avatar: Avatar; onOpen: (avatar: Avata
 function PlatoPixelsPage() {
   const [selected, setSelected] = useState<Avatar | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  const results = usePunkPages(collectionAvatars, allAvatars);
 
   useLayoutEffect(() => {
     if (selected && !dialog.current?.open) dialog.current?.showModal();
@@ -55,12 +57,12 @@ function PlatoPixelsPage() {
             <p className="plato-explainer">Een collectie onafhankelijke digitale karakters binnen het PLATO-platform.</p>
             <div className="plato-jumps">
               <a className="plato-studio-link" href={`${base}plato-avatar-studio.html`}>Ontwerp je eigen PLATO PUNK <span aria-hidden="true">↗</span></a>
-              <a href="#collectie">56 Punks <span aria-hidden="true">↓</span></a>
-              <a href="#archetypen">Acht archetypen <span aria-hidden="true">↓</span></a>
+              <a href="#collectie">{allAvatars.length.toLocaleString("nl-NL")} Punks <span aria-hidden="true">↓</span></a>
+              <a href="#archetypen" onClick={() => results.changeQuery("")}>Acht archetypen <span aria-hidden="true">↓</span></a>
             </div>
           </div>
           <div className="plato-mosaic" aria-hidden="true">
-            {[collection[0], collection[4], collection[8], archetypes[7]].map((avatar) => (
+            {[collectionAvatars[0], collectionAvatars[4], collectionAvatars[8], archetypes[7]].map((avatar) => (
               <div key={avatar.id} data-color={avatar.color}>
                 <img className="plato-pixel-image" src={avatarImage(avatar.id)} width={24} height={24} alt="" />
               </div>
@@ -71,18 +73,24 @@ function PlatoPixelsPage() {
         <p className="plato-notice">De PLATO PUNKS-conceptcollectie is gemaakt met de PLATO PIXELS-techniek. Toekomstige toepassingen op Solana zijn nog in ontwikkeling.</p>
 
         <section id="collectie" className="plato-section" aria-labelledby="collection-title">
-          <h2 id="collection-title">Volledige collectie</h2>
-          <p>Bekijk alle 56 Punks. De acht archetypen sluiten de collectie af.</p>
+          <h2 id="collection-title" tabIndex={-1}>Volledige collectie</h2>
+          <p>Ontdek {allAvatars.length.toLocaleString("nl-NL")} Punks, inclusief de acht archetypen.</p>
+          <PunkNumberSearch results={results} id="collectie-nummer" />
           <ul className="plato-grid plato-collection">
-            {collection.map((avatar) => <AvatarCard key={avatar.id} avatar={avatar} onOpen={setSelected} />)}
+            {results.visible.map((avatar) => <AvatarCard key={avatar.id} avatar={avatar} onOpen={setSelected} />)}
           </ul>
+          <PunkPagination results={results} target="collection-title" />
         </section>
-        <section id="archetypen" className="plato-section" aria-labelledby="archetypes-title">
-          <h2 id="archetypes-title">Acht archetypen</h2>
-          <ul className="plato-grid plato-collection">
-            {archetypes.map((avatar) => <AvatarCard key={avatar.id} avatar={avatar} onOpen={setSelected} />)}
-          </ul>
-        </section>
+        <div id="archetypen">
+          {!results.query.trim() && (
+            <section className="plato-section" aria-labelledby="archetypes-title">
+              <h2 id="archetypes-title">Acht archetypen</h2>
+              <ul className="plato-grid plato-collection">
+                {archetypes.map((avatar) => <AvatarCard key={avatar.id} avatar={avatar} onOpen={setSelected} />)}
+              </ul>
+            </section>
+          )}
+        </div>
       </main>
       <dialog
         ref={dialog}

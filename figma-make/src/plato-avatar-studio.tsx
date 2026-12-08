@@ -5,6 +5,7 @@ import { pixelSize } from "./plato-layers";
 import { avatarOptions, isAvatarTraits, traitFields, type TraitField } from "./plato-renderer";
 import { isPunkEdits, readAvatarSelection, saveAvatarSelection } from "./plato-avatar-storage";
 import { usePunkPortrait } from "./punk-portrait";
+import { PunkNumberSearch, PunkPagination, usePunkPages } from "./PlatoCollectionControls";
 import "./index.css";
 import "./plato-pixels.css";
 import "./plato-avatar-studio.css";
@@ -23,6 +24,8 @@ function Studio() {
   const [selection, setSelection] = useState(readAvatarSelection);
   const [preview, setPreview] = useState<Avatar | null>(null);
   const [showArchetypes, setShowArchetypes] = useState(false);
+  const avatarList = showArchetypes ? archetypes : allAvatars;
+  const results = usePunkPages(avatarList);
   const [message, setMessage] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
   const galleryHeading = useRef<HTMLHeadingElement>(null);
@@ -110,11 +113,12 @@ function Studio() {
             <h2 id="avatar-kiezen-title" ref={galleryHeading} tabIndex={-1}>Kies je Punk</h2>
             <p>Klik op een portret om het te vergroten. Bevestig je keuze om het aan te passen.</p>
             <div className="studio-collection-switch" role="group" aria-label="Collectie kiezen">
-              <button type="button" aria-pressed={!showArchetypes} onClick={() => setShowArchetypes(false)}>56 Punks</button>
-              <button type="button" aria-pressed={showArchetypes} onClick={() => setShowArchetypes(true)}>8 archetypen</button>
+              <button type="button" aria-pressed={!showArchetypes} onClick={() => { setShowArchetypes(false); results.changeQuery(""); }}>{allAvatars.length.toLocaleString("nl-NL")} Punks</button>
+              <button type="button" aria-pressed={showArchetypes} onClick={() => { setShowArchetypes(true); results.changeQuery(""); }}>8 archetypen</button>
             </div>
-            <ul className="studio-gallery" aria-label={showArchetypes ? "Archetypen" : "56 Punks"}>
-              {(showArchetypes ? archetypes : allAvatars).map((avatar) => (
+            <PunkNumberSearch results={results} id="studio-nummer" />
+            <ul className="studio-gallery" aria-label={showArchetypes ? "Archetypen" : "Punks"}>
+              {results.visible.map((avatar) => (
                 <li key={avatar.id}>
                   <button
                     type="button"
@@ -131,6 +135,7 @@ function Studio() {
                 </li>
               ))}
             </ul>
+            <PunkPagination results={results} target="avatar-kiezen-title" />
           </section>
 
           <section id="mijn-plato" className="studio-profile" aria-labelledby="studio-profile-title">

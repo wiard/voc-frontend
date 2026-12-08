@@ -1,3 +1,5 @@
+import { lastPunk } from "./plato-inventory.json";
+
 export type Avatar = {
   id: string;
   name: string;
@@ -27,7 +29,13 @@ export const collection: readonly Avatar[] = Array.from({ length: 48 }, (_, inde
   return { id: `avatar-${number}`, name: `Punk #${number}` };
 });
 
-export const allAvatars = [...collection, ...archetypes];
+export const recentAvatars: readonly Avatar[] = Array.from({ length: lastPunk - 56 }, (_, index) => {
+  const number = String(index + 57).padStart(4, "0");
+  return { id: `avatar-${number}`, name: `Punk #${number}` };
+});
+
+export const allAvatars = [...collection, ...archetypes, ...recentAvatars];
+export const collectionAvatars = [...collection, ...recentAvatars];
 
 export function avatarImage(id: string) {
   return `${import.meta.env.BASE_URL}assets/plato-pixels-${id}.png`;
