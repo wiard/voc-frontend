@@ -26,9 +26,9 @@ jobs:
       actions: read
     env:
       VOC_BASE_PATH: /
-      REUSE_TESTED_PAGES: ${{ github.event.before == '2062666698d0e8d0caefc9c3b05383cd76f89751' }}
+      REUSE_TESTED_PAGES: ${{ github.event.before == '2e0c13ba4a28d987de567713b27ca4eedd703640' }}
       APPROVED_SOURCE: 4ab8e46493b438d2db42335f266db987f28708a6
-      APPROVED_LANDING_STYLESHEET: assets/home-Dq0ylZps.css
+      APPROVED_LANDING_STYLESHEET: assets/home-CMqLP9iC.css
       APPROVED_KNOWLEDGE_STYLESHEET: assets/kenniskaarten-Bdt5bYvI.css
       APPROVED_KNOWLEDGE_SCRIPT: assets/kenniskaarten-CFAgezxu.js
       APPROVED_MATRIX_STYLESHEET: assets/matrix-CtszgkOO.css
@@ -163,10 +163,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           release="$GITHUB_WORKSPACE/figma-release/releases/figma-make-20261207"
-          gh run download 48089938845 --repo "$GITHUB_REPOSITORY" --name github-pages --dir "$RUNNER_TEMP/voc-tested-pages"
+          gh run download 48095334104 --repo "$GITHUB_REPOSITORY" --name github-pages --dir "$RUNNER_TEMP/voc-tested-pages"
           mkdir dist
           tar -xf "$RUNNER_TEMP/voc-tested-pages/artifact.tar" -C dist
-          cp "$release/assets/home-BMNhroe8.js" "$release/assets/home-Dq0ylZps.css" dist/assets/
+          cp "$release/assets/home-Dl972GQ4.js" "$release/assets/home-CMqLP9iC.css" dist/assets/
           sed -n '/data-voc-page-background/p; /data-voc-plan-b/p; /<script defer src="\/assets\/voc-plan-b.js"><\/script>/p' dist/index.html > "$RUNNER_TEMP/voc-head-assets"
           sed "/<head>/r $RUNNER_TEMP/voc-head-assets" "$release/index.html" > dist/index.html
       - name: Upload only the tested static artifact

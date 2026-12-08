@@ -255,25 +255,6 @@ body.voc-home.concept-page {
 .concept-button--outline { border-color: #72ffa789; color: #fff; background: #081b14a6; }
 .concept-button--outline:hover { border-color: var(--concept-green); background: #163828; }
 
-.concept-button--research { max-width: min(100%, 30rem); }
-
-.concept-button .concept-research-copy {
-  display: grid;
-  min-width: 0;
-  gap: .32rem;
-  font-size: inherit;
-  line-height: 1.28;
-}
-
-.concept-research-copy small {
-  color: #d7eee0;
-  font-size: .85rem;
-  font-weight: 750;
-  line-height: 1.32;
-  letter-spacing: normal;
-  text-transform: none;
-}
-
 .concept-slogan {
   margin-top: 21px;
   color: #afc8bb;
