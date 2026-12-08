@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from "react";
 import "./homepage-additions.css";
 
 const communityCards = [
@@ -68,21 +67,6 @@ const investigationSteps = [
   },
 ];
 
-const planBOptions = [
-  {
-    title: "Ik heb hulp nodig",
-    description: "Bedenk wie je nu kunt bereiken en zeg welke hulp je nodig hebt. Bij direct gevaar bel je 112.",
-  },
-  {
-    title: "Ik kan helpen",
-    description: "Bedenk welke hulp je veilig kunt bieden en op welke momenten je bereikbaar bent. Maak vooraf afspraken met de mensen die je wilt helpen.",
-  },
-  {
-    title: "PLAN B-netwerk",
-    description: "PLAN B is een voorstel voor een vrijwillig hulp- en waarschuwingsnetwerk. Deelnemers spreken af wie ze kunnen bereiken als extra hulp nodig is.",
-  },
-];
-
 function HelpEachOther() {
   return (
     <section id="help-elkaar" className="voc-community" aria-labelledby="voc-community-title">
@@ -142,73 +126,11 @@ function Investigate() {
   );
 }
 
-function PlanBButton({ visible }: { visible: boolean }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-
-  return (
-    <>
-      <button
-        className="voc-plan-b-trigger"
-        type="button"
-        aria-haspopup="dialog"
-        aria-controls="voc-plan-b"
-        hidden={!visible}
-        onClick={() => dialog.current?.showModal()}
-      >
-        <span aria-hidden="true">!</span> PLAN B
-      </button>
-      <dialog
-        ref={dialog}
-        id="voc-plan-b"
-        className="voc-plan-b-dialog"
-        aria-labelledby="voc-plan-b-title"
-        aria-describedby="voc-plan-b-notice voc-plan-b-emergency"
-        onClick={(event) => {
-          if (event.target === event.currentTarget) event.currentTarget.close();
-        }}
-      >
-        <div className="voc-plan-b-content">
-          <div className="voc-plan-b-header">
-            <h2 id="voc-plan-b-title">PLAN B</h2>
-            <button type="button" aria-label="PLAN B sluiten" onClick={() => dialog.current?.close()}>×</button>
-          </div>
-          <p id="voc-plan-b-notice">Dit is een demonstratie. Er worden geen alarmmeldingen verstuurd.</p>
-          <p id="voc-plan-b-emergency" className="voc-plan-b-emergency">Bij direct gevaar: bel <strong>112</strong>.</p>
-          {planBOptions.map((option) => (
-            <details key={option.title} name="voc-plan-b-opties">
-              <summary>
-                <span>{option.title}</span>
-                <span className="voc-disclosure-mark" aria-hidden="true" />
-              </summary>
-              <p>{option.description}</p>
-            </details>
-          ))}
-        </div>
-      </dialog>
-    </>
-  );
-}
-
 export function HomepageAdditions() {
-  const addition = useRef<HTMLDivElement>(null);
-  const [showPlanB, setShowPlanB] = useState(false);
-
-  useEffect(() => {
-    const element = addition.current;
-    if (!element) return;
-
-    const observer = new IntersectionObserver(([entry]) => {
-      setShowPlanB(entry.boundingClientRect.top < (entry.rootBounds?.bottom ?? window.innerHeight));
-    }, { rootMargin: "0px 0px -64px 0px" });
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <div ref={addition} className="voc-home-additions">
+    <div className="voc-home-additions">
       <HelpEachOther />
       <Investigate />
-      <PlanBButton visible={showPlanB} />
     </div>
   );
 }

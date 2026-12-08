@@ -26,7 +26,7 @@ jobs:
     env:
       VOC_BASE_PATH: /
       APPROVED_SOURCE: 4ab8e46493b438d2db42335f266db987f28708a6
-      APPROVED_LANDING_STYLESHEET: assets/home-CBe45p6A.css
+      APPROVED_LANDING_STYLESHEET: assets/home-NaUaYjxH.css
       APPROVED_KNOWLEDGE_STYLESHEET: assets/src-Blb7_vb0.css
       APPROVED_MATRIX_STYLESHEET: assets/matrix-C4tVM6eR.css
       APPROVED_PLATO_STYLESHEET: assets/plato-pixels-BRW_a_OL.css
@@ -90,7 +90,10 @@ jobs:
         with:
           ref: ${{ github.sha }}
           path: figma-release
-          sparse-checkout: releases/figma-make-20261207
+          sparse-checkout: |
+            releases/figma-make-20261207
+            figma-make/public/assets
+            figma-make/scripts
           persist-credentials: false
       - name: Install the approved Figma pages and preserve the public collection
         run: |
@@ -124,6 +127,11 @@ jobs:
           node "$release/apply-legacy-logo.mjs" dist
           (cd dist && sha256sum --strict --check "$release/SHA256SUMS")
           (cd dist && sha256sum --strict --check "$release/LEGACY-SHA256SUMS")
+          for asset in voc-plan-b.css voc-plan-b.js; do
+            test ! -e "dist/assets/$asset"
+            cp "$GITHUB_WORKSPACE/figma-release/figma-make/public/assets/$asset" "dist/assets/$asset"
+          done
+          node "$GITHUB_WORKSPACE/figma-release/figma-make/scripts/install-plan-b.ts" dist
       - name: Upload only the tested static artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:

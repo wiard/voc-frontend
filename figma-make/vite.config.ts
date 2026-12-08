@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import siteConfiguration from "./.figma/make/site.json";
+import { installPlanB, withPlanB } from "./scripts/install-plan-b.ts";
 import { permanentPlatoCards } from "./src/knowledge-cards/permanent-card-build";
 import { screenshotAssetPath, validateApprovedStephanRecord } from "./src/knowledge-cards/stephan-import";
 
@@ -35,6 +36,7 @@ export default defineConfig(({ mode }) => {
       tailwindcss(),
       emitStephanSourceImages(),
       permanentPlatoCards(__dirname),
+      sitewidePlanB(),
       figmaSiteConfiguration(siteConfiguration),
       figmaErrorOverlayReplay(),
       figmaReactRefreshBoundaryFallback(),
@@ -63,6 +65,23 @@ export default defineConfig(({ mode }) => {
     },
   };
 });
+
+function sitewidePlanB(): Plugin {
+  let base = "/";
+  return {
+    name: "voc-sitewide-plan-b",
+    configResolved(config) { base = config.base; },
+    transformIndexHtml: {
+      order: "post",
+      handler(html, { server }) {
+        return server ? withPlanB(html, base) : html;
+      },
+    },
+    async writeBundle({ dir }) {
+      if (dir) await installPlanB(dir, base);
+    },
+  };
+}
 
 function emitStephanSourceImages(): Plugin {
   const catalog = path.resolve(__dirname, "src/knowledge-cards/data/stephan-approved.json");

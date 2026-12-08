@@ -1,0 +1,182 @@
+html:has(#voc-plan-b-widget) {
+  overflow: hidden;
+}
+
+body:has(> #voc-plan-b-widget) {
+  height: calc(100dvh - 84px - env(safe-area-inset-bottom, 0px));
+  overflow: auto;
+  scroll-padding-bottom: 12px;
+}
+
+#voc-plan-b-widget {
+  --voc-plan-b-right: calc(12px + env(safe-area-inset-right, 0px));
+  --voc-plan-b-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  position: fixed;
+  z-index: 45;
+  inset: auto var(--voc-plan-b-right) var(--voc-plan-b-bottom) auto;
+  width: 60px;
+  height: 60px;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  color: #172b4d;
+  background: transparent;
+  font-family: Inter, sans-serif;
+  pointer-events: none;
+}
+
+#voc-plan-b-widget :where(button, dialog, details, summary, span) { box-sizing: border-box; }
+#voc-plan-b-widget button { font-family: inherit; }
+#voc-plan-b-widget :focus-visible { outline: 3px solid #174c9b; outline-offset: 3px; }
+
+.voc-plan-b-trigger {
+  position: fixed;
+  z-index: 45;
+  right: var(--voc-plan-b-right);
+  bottom: var(--voc-plan-b-bottom);
+  display: grid;
+  width: 60px;
+  height: 60px;
+  place-content: center;
+  align-items: center;
+  justify-items: center;
+  gap: 3px;
+  border: 2px solid #ffd3ce;
+  border-radius: 50%;
+  color: white;
+  background: #af332d;
+  box-shadow: 0 4px 0 #742321, 0 6px 23px #55161448;
+  font-size: .64rem;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 170ms ease;
+}
+
+.voc-plan-b-trigger:hover { transform: translateY(-2px); }
+
+.voc-plan-b-trigger span {
+  font-size: 1.32rem;
+  line-height: .85;
+}
+
+.voc-plan-b-dialog {
+  position: fixed;
+  inset: auto var(--voc-plan-b-right) var(--voc-plan-b-bottom) auto;
+  margin: 0;
+  padding: 0;
+  pointer-events: auto;
+  width: min(390px, calc(100% - var(--voc-plan-b-right) - 12px - env(safe-area-inset-left, 0px)));
+  max-height: calc(100dvh - var(--voc-plan-b-bottom) - 12px - env(safe-area-inset-top, 0px));
+  overflow: auto;
+  border: 1px solid #c16962;
+  border-radius: 21px;
+  color: #172b4d;
+  background: #faf9f6;
+  box-shadow: 0 20px 70px #17192577;
+}
+
+.voc-plan-b-dialog::backdrop { background: #0d193c75; }
+
+.voc-plan-b-content { padding: clamp(14px, 4vw, 24px); }
+
+.voc-plan-b-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.voc-plan-b-header h2 {
+  color: #972b26;
+  margin: 0;
+  font: inherit;
+  font-size: 1.75rem;
+  font-weight: 900;
+  letter-spacing: -.05em;
+}
+
+.voc-plan-b-header button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 1px solid #172b4d40;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.voc-plan-b-header button:hover { background: #fdebe8; }
+
+.voc-plan-b-content p { margin: 0; font-size: .9rem; line-height: 1.5; }
+
+.voc-plan-b-content .voc-plan-b-emergency {
+  margin-block: 10px 12px;
+  padding: 8px 10px;
+  border-left: 3px solid #af332d;
+  color: #812721;
+  background: #fdebe8;
+}
+
+.voc-plan-b-content details {
+  margin-top: 6px;
+  border: 1px solid #172b4d25;
+  border-radius: 12px;
+  background: white;
+}
+
+.voc-plan-b-content details > p { padding: 0 12px 12px; }
+
+.voc-plan-b-content summary {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  font-weight: 800;
+  line-height: 1.25;
+  list-style: none;
+  cursor: pointer;
+}
+
+.voc-plan-b-content summary::-webkit-details-marker { display: none; }
+
+.voc-plan-b-mark {
+  position: relative;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.voc-plan-b-mark::before,
+.voc-plan-b-mark::after {
+  position: absolute;
+  width: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  content: "";
+}
+
+.voc-plan-b-mark::after {
+  transform: rotate(90deg);
+  transition: transform 170ms ease;
+}
+
+.voc-plan-b-content details[open] .voc-plan-b-mark::after { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .voc-plan-b-trigger, .voc-plan-b-mark::after { transition: none; }
+  .voc-plan-b-trigger:hover { transform: none; }
+}
