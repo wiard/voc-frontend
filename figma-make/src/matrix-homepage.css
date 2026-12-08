@@ -460,3 +460,8 @@ body.voc-home.concept-page {
   .voc-concept *, .voc-concept *::before, .voc-concept *::after { scroll-behavior: auto !important; }
   .concept-button { transition: none; }
 }
+
+@media (width < 375px) {
+  .concept-mast { column-gap: 6px; }
+  .concept-nav { column-gap: 4px; letter-spacing: 0; }
+}

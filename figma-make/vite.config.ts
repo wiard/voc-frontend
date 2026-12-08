@@ -36,6 +36,7 @@ export default defineConfig(({ mode }) => {
           platoPixels: path.resolve(__dirname, "plato-pixels.html"),
           platoStudio: path.resolve(__dirname, "plato-avatar-studio.html"),
           mijnPlato: path.resolve(__dirname, "mijn-plato/index.html"),
+          planB: path.resolve(__dirname, "plan-b/index.html"),
         },
       },
     },
@@ -191,7 +192,7 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
       handler(html, { filename }) {
         if (["homepage-archief.html", "kenniskaarten.html", "uit-de-matrix.html", "plato-pixels.html", "plato-avatar-studio.html"].includes(path.basename(filename))) return html;
         if (html.includes('class="voc-home concept-page"')) return html;
-        if (path.resolve(filename) === path.resolve(__dirname, "mijn-plato/index.html")) return html;
+        if (["mijn-plato/index.html", "plan-b/index.html"].some((page) => path.resolve(filename) === path.resolve(__dirname, page))) return html;
 
         let result = html;
         result = replaceHtmlCommentSlot(result, "figma:lang", language);

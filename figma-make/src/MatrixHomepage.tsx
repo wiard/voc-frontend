@@ -45,6 +45,7 @@ function FilmHero() {
           <a href="#dossiers">De dossiers</a>
           <a href="#publieke-macht">Geld &amp; macht</a>
           <a href="#plato">PLATO</a>
+          <a href={`${base}plan-b/`}>PLAN B</a>
         </nav>
       </header>
       <div className="concept-opening concept-width">
