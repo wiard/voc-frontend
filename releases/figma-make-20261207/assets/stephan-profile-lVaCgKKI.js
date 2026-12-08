@@ -1,0 +1,1 @@
+import{n as e,r as t,t as n}from"./stephan-import-BHazUd1n.js";var r=Object.assign({"../assets/stephan-profiel.jpeg":`/assets/stephan-profiel-CpJH5Gib.jpeg`}),i={name:e,handle:`@${n}`,url:t,logo:Object.values(r)[0],logoDescription:`Meisje met de Nederlandse vlag en de tekst ‘Bescherm mijn toekomst’`};export{i as t};

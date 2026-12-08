@@ -26,7 +26,7 @@ jobs:
     env:
       VOC_BASE_PATH: /
       APPROVED_SOURCE: 4ab8e46493b438d2db42335f266db987f28708a6
-      APPROVED_LANDING_STYLESHEET: assets/home-NaUaYjxH.css
+      APPROVED_LANDING_STYLESHEET: assets/home-49YT2dtD.css
       APPROVED_KNOWLEDGE_STYLESHEET: assets/src-Blb7_vb0.css
       APPROVED_MATRIX_STYLESHEET: assets/matrix-C4tVM6eR.css
       APPROVED_PLATO_STYLESHEET: assets/plato-pixels-BRW_a_OL.css
@@ -105,6 +105,7 @@ jobs:
           grep -Fq "href=\"/$APPROVED_PLATO_STYLESHEET\"" "$release/plato-pixels.html"
           grep -Fq "href=\"/$APPROVED_STUDIO_STYLESHEET\"" "$release/plato-avatar-studio.html"
           test ! -e dist/vorige-homepage.html
+          test ! -e dist/homepage-archief.html
           test ! -e dist/kenniskaarten.html
           test ! -e dist/uit-de-matrix.html
           test ! -e dist/plato-pixels.html
@@ -118,6 +119,7 @@ jobs:
             cp "$asset" "$target"
           done
           cp "$release/index.html" dist/index.html
+          cp "$release/homepage-archief.html" dist/homepage-archief.html
           cp "$release/kenniskaarten.html" dist/kenniskaarten.html
           cp "$release/uit-de-matrix.html" dist/uit-de-matrix.html
           cp "$release/plato-pixels.html" dist/plato-pixels.html

@@ -7,22 +7,30 @@ import path from "node:path";
 
 import siteConfiguration from "./.figma/make/site.json";
 import { installPlanB, withPlanB } from "./scripts/install-plan-b.ts";
+import dossiers from "./src/knowledge-cards/data/stephan-approved.json";
 import { permanentPlatoCards } from "./src/knowledge-cards/permanent-card-build";
+import { permanentCardFor } from "./src/knowledge-cards/permanent-cards";
 import { screenshotAssetPath, validateApprovedStephanRecord } from "./src/knowledge-cards/stephan-import";
 
 // Vite config — https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
   // .figma/make/deploy-preview passes `--mode development` for cached-preview builds.
   const emitSourcemaps = mode === "development";
+  const homepageDossiers = dossiers.flatMap(({ bericht }) => {
+    const permanent = permanentCardFor(`${bericht.bron ?? "x"}-${bericht.id}`);
+    return permanent ? [{ number: permanent.nummer, title: bericht.titel, theme: bericht.thema }] : [];
+  });
 
   return {
     base: process.env.FIGMA_PUBLIC_URL ? `${process.env.FIGMA_PUBLIC_URL}/` : "/",
+    define: { __VOC_HOMEPAGE_DOSSIERS__: JSON.stringify(homepageDossiers) },
     build: {
       sourcemap: emitSourcemaps ? "inline" : false,
       minify: !emitSourcemaps,
       rolldownOptions: {
         input: {
           home: path.resolve(__dirname, "index.html"),
+          homeArchive: path.resolve(__dirname, "homepage-archief.html"),
           kenniskaarten: path.resolve(__dirname, "kenniskaarten.html"),
           matrix: path.resolve(__dirname, "uit-de-matrix.html"),
           platoPixels: path.resolve(__dirname, "plato-pixels.html"),
@@ -181,7 +189,8 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
     transformIndexHtml: {
       order: "pre",
       handler(html, { filename }) {
-        if (["kenniskaarten.html", "uit-de-matrix.html", "plato-pixels.html", "plato-avatar-studio.html"].includes(path.basename(filename))) return html;
+        if (["homepage-archief.html", "kenniskaarten.html", "uit-de-matrix.html", "plato-pixels.html", "plato-avatar-studio.html"].includes(path.basename(filename))) return html;
+        if (html.includes('class="voc-home concept-page"')) return html;
         if (path.resolve(filename) === path.resolve(__dirname, "mijn-plato/index.html")) return html;
 
         let result = html;
