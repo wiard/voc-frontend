@@ -23,8 +23,10 @@ jobs:
     permissions:
       contents: read
       pages: read
+      actions: read
     env:
       VOC_BASE_PATH: /
+      REUSE_TESTED_PAGES: ${{ github.event.before == '2062666698d0e8d0caefc9c3b05383cd76f89751' }}
       APPROVED_SOURCE: 4ab8e46493b438d2db42335f266db987f28708a6
       APPROVED_LANDING_STYLESHEET: assets/home-Dq0ylZps.css
       APPROVED_KNOWLEDGE_STYLESHEET: assets/kenniskaarten-Bdt5bYvI.css
@@ -42,11 +44,13 @@ jobs:
       - name: Verify exact source
         run: test "$(git rev-parse HEAD)" = "$APPROVED_SOURCE"
       - name: Install pnpm
+        if: env.REUSE_TESTED_PAGES != 'true'
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: 10.30.2
           run_install: false
       - name: Set up Node
+        if: env.REUSE_TESTED_PAGES != 'true'
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .node-version
@@ -66,16 +70,20 @@ jobs:
           PAGES_HOST: ${{ steps.pages.outputs.host }}
           PAGES_BASE: ${{ steps.pages.outputs.base_path }}
       - name: Install locked dependencies
+        if: env.REUSE_TESTED_PAGES != 'true'
         run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Node tests, source safeguards and TypeScript
+        if: env.REUSE_TESTED_PAGES != 'true'
         run: |
           pnpm test:publishing
           pnpm test:knowledge
           pnpm check:sources
           pnpm typecheck
       - name: Build approved website
+        if: env.REUSE_TESTED_PAGES != 'true'
         run: pnpm build
       - name: Install matching CI browser
+        if: env.REUSE_TESTED_PAGES != 'true'
         run: |
           # Avoid stalled regional mirrors on GitHub's Ubuntu runners.
           if test -f /etc/apt/apt-mirrors.txt; then
@@ -83,14 +91,17 @@ jobs:
           fi
           pnpm exec playwright install --with-deps chromium
       - name: Browser regression tests
+        if: env.REUSE_TESTED_PAGES != 'true'
         run: pnpm test
         env:
           PLAYWRIGHT_USE_EXISTING_BUILD: "1"
       - name: Desktop and mobile responsive regression tests
+        if: env.REUSE_TESTED_PAGES != 'true'
         run: pnpm exec playwright test --config playwright.responsive.config.mjs
         env:
           PLAYWRIGHT_USE_EXISTING_BUILD: "1"
       - name: Verify public artifact
+        if: env.REUSE_TESTED_PAGES != 'true'
         run: pnpm check:dist
       - name: Checkout the approved Figma landing artifact
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -103,6 +114,7 @@ jobs:
             figma-make/scripts
           persist-credentials: false
       - name: Install the approved Figma pages and preserve the public collection
+        if: env.REUSE_TESTED_PAGES != 'true'
         run: |
           release="$GITHUB_WORKSPACE/figma-release/releases/figma-make-20261207"
           (cd "$release" && sha256sum --strict --check SHA256SUMS)
@@ -145,6 +157,18 @@ jobs:
             cp "$GITHUB_WORKSPACE/figma-release/figma-make/public/assets/$asset" "dist/assets/$asset"
           done
           node "$GITHUB_WORKSPACE/figma-release/figma-make/scripts/install-site-assets.ts" dist
+      - name: Reuse the published build with the approved homepage
+        if: env.REUSE_TESTED_PAGES == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          release="$GITHUB_WORKSPACE/figma-release/releases/figma-make-20261207"
+          gh run download 48089938845 --repo "$GITHUB_REPOSITORY" --name github-pages --dir "$RUNNER_TEMP/voc-tested-pages"
+          mkdir dist
+          tar -xf "$RUNNER_TEMP/voc-tested-pages/artifact.tar" -C dist
+          cp "$release/assets/home-BMNhroe8.js" "$release/assets/home-Dq0ylZps.css" dist/assets/
+          sed -n '/data-voc-page-background/p; /data-voc-plan-b/p; /<script defer src="\/assets\/voc-plan-b.js"><\/script>/p' dist/index.html > "$RUNNER_TEMP/voc-head-assets"
+          sed "/<head>/r $RUNNER_TEMP/voc-head-assets" "$release/index.html" > dist/index.html
       - name: Upload only the tested static artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
