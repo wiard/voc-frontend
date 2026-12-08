@@ -63,9 +63,9 @@ function Studio() {
     if (!selection) return;
     try {
       saveAvatarSelection(selection);
-      setMessage("Je avatar is bewaard in deze browser.");
+      setMessage("Je Punk is bewaard in deze browser.");
     } catch {
-      setMessage("Je browser kon de avatar niet bewaren. Je kunt je avatar downloaden.");
+      setMessage("Je browser kon de Punk niet bewaren. Je kunt je Punk downloaden.");
     }
   }
 
@@ -84,11 +84,11 @@ function Studio() {
       <main className="plato-container studio-main">
         <section className="studio-hero" aria-labelledby="studio-title">
           <div>
-            <p className="studio-name">PLATO PIXELS Avatar Studio</p>
+            <p className="studio-name">PLATO PUNK STUDIO</p>
             <h1 id="studio-title">Kies wie jij wilt zijn.</h1>
             <p className="studio-subtitle">Jouw identiteit. Jouw keuze.<br />Ontdek de wereld van PLATO.</p>
             <div className="studio-hero-links">
-              <a className="studio-button studio-primary" href="#avatar-kiezen">Kies een avatar <span aria-hidden="true">↓</span></a>
+              <a className="studio-button studio-primary" href="#avatar-kiezen">Kies een Punk <span aria-hidden="true">↓</span></a>
               <a className="studio-button studio-secondary" href="#mijn-plato">Mijn PLATO</a>
             </div>
           </div>
@@ -101,13 +101,13 @@ function Studio() {
 
         <div className="studio-workspace">
           <section id="avatar-kiezen" className="studio-choices" aria-labelledby="avatar-kiezen-title">
-            <h2 id="avatar-kiezen-title" ref={galleryHeading} tabIndex={-1}>Kies je startpunt</h2>
+            <h2 id="avatar-kiezen-title" ref={galleryHeading} tabIndex={-1}>Kies je Punk</h2>
             <p>Klik op een portret om het te vergroten. Bevestig je keuze om het aan te passen.</p>
             <div className="studio-collection-switch" role="group" aria-label="Collectie kiezen">
-              <button type="button" aria-pressed={!showArchetypes} onClick={() => setShowArchetypes(false)}>48 portretten</button>
+              <button type="button" aria-pressed={!showArchetypes} onClick={() => setShowArchetypes(false)}>48 Punks</button>
               <button type="button" aria-pressed={showArchetypes} onClick={() => setShowArchetypes(true)}>8 archetypen</button>
             </div>
-            <ul className="studio-gallery" aria-label={showArchetypes ? "Archetypen" : "Originele portretten"}>
+            <ul className="studio-gallery" aria-label={showArchetypes ? "Archetypen" : "48 Punks"}>
               {(showArchetypes ? archetypes : collection).map((avatar) => (
                 <li key={avatar.id}>
                   <button
@@ -136,7 +136,7 @@ function Studio() {
                   <figcaption>{selection.avatar.name}</figcaption>
                 </figure>
                 <fieldset className="studio-layers">
-                  <legend>Personaliseer je avatar</legend>
+                  <legend>Personaliseer je Punk</legend>
                   {traitFields.map((field) => (
                     <div className="studio-layer-field" key={field}>
                       <label htmlFor={`studio-layer-${field}`}>{fieldLabels[field]}</label>
@@ -153,17 +153,17 @@ function Studio() {
                 </fieldset>
                 {customized && !customizedPng && <p role="status">Je browser kan de bewerkte PNG niet maken.</p>}
                 <div className="studio-profile-actions">
-                  <button className="studio-button studio-primary" type="button" onClick={save}>Bewaar mijn avatar</button>
+                  <button className="studio-button studio-primary" type="button" onClick={save}>Bewaar mijn Punk</button>
                   {downloadImage && (
-                    <a className="studio-button studio-secondary" href={downloadImage} download={`plato-${selection.avatar.id}${customized ? "-bewerkt" : ""}.png`}>Download mijn avatar</a>
+                    <a className="studio-button studio-secondary" href={downloadImage} download={`plato-${selection.avatar.id}${customized ? "-bewerkt" : ""}.png`}>Download mijn Punk</a>
                   )}
-                  <button className="studio-change-choice" type="button" onClick={() => galleryHeading.current?.focus()}>Avatar wijzigen</button>
+                  <button className="studio-change-choice" type="button" onClick={() => galleryHeading.current?.focus()}>Punk wijzigen</button>
                 </div>
-                <p className="studio-storage">Je bewaart de avatar alleen in deze browser op dit apparaat.</p>
+                <p className="studio-storage">Je bewaart je Punk alleen in deze browser op dit apparaat.</p>
                 <p className="studio-feedback" role="status">{message}</p>
               </>
             ) : (
-              <p>Kies een portret om je avatar te personaliseren, te bewaren of als PNG te downloaden.</p>
+              <p>Kies een Punk om te personaliseren, te bewaren of als PNG te downloaden.</p>
             )}
           </section>
         </div>
@@ -192,7 +192,7 @@ function Studio() {
             </div>
             <img className="plato-pixel-image" src={avatarImage(preview.id)} width={pixelSize} height={pixelSize} alt={`Pixelportret – ${preview.name}`} />
             <div className="studio-dialog-actions">
-              <button className="studio-button studio-primary" type="button" onClick={() => chooseAvatar(preview)}>Kies deze avatar</button>
+              <button className="studio-button studio-primary" type="button" onClick={() => chooseAvatar(preview)}>Kies deze Punk</button>
               <button className="studio-button studio-secondary" type="button" onClick={closePreview}>Kies een andere</button>
             </div>
           </div>

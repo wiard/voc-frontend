@@ -8,14 +8,14 @@ const tiles = [
     path: "kenniskaarten.html?bron=stephan",
   },
   {
-    title: "PLATO AVATARS",
-    description: "Maak je eigen digitale personage.",
-    label: "Maak jouw avatar",
+    title: "PLATO PUNKS",
+    description: "Ontwerp je eigen digitale Punk.",
+    label: "Ontwerp je eigen PLATO PUNK",
     path: "plato-avatar-studio.html",
   },
   {
     title: "MIJN PLATO",
-    description: "Jouw avatar en jouw favoriete ideeën, op één plek.",
+    description: "Je Punk en favoriete kaarten op één plek.",
     label: "Open Mijn PLATO",
     path: "mijn-plato/",
   },

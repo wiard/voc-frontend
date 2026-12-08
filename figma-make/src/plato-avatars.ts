@@ -19,7 +19,7 @@ export const archetypes: readonly Avatar[] = [
 
 export const collection: readonly Avatar[] = Array.from({ length: 48 }, (_, index) => {
   const number = String(index + 1).padStart(4, "0");
-  return { id: `avatar-${number}`, name: `Avatar ${number}` };
+  return { id: `avatar-${number}`, name: `Punk #${number}` };
 });
 
 export function avatarImage(id: string) {

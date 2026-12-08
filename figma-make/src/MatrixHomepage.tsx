@@ -13,9 +13,9 @@ const base = import.meta.env.BASE_URL;
 
 const platoLinks = [
   { title: "PLATO Kaarten", description: "Lees, bewaar en deel ideeën.", href: `${base}kenniskaarten.html?bron=stephan` },
-  { title: "PLATO Avatars", description: "Maak je eigen digitale personage.", href: `${base}plato-avatar-studio.html` },
-  { title: "PLATO PUNKS", description: "Bekijk de originele pixelartcollectie.", href: `${base}plato-pixels.html` },
-  { title: "Mijn PLATO", description: "Je avatar en favoriete kaarten op één plek.", href: `${base}mijn-plato/` },
+  { title: "PLATO PUNKS", description: "Ontwerp je eigen digitale Punk.", href: `${base}plato-avatar-studio.html` },
+  { title: "PLATO PIXELS", description: "Ontdek de pixelkunst achter PLATO PUNKS.", href: `${base}plato-pixels.html` },
+  { title: "Mijn PLATO", description: "Je Punk en favoriete kaarten op één plek.", href: `${base}mijn-plato/` },
 ];
 
 const Arrow = ({ className = "" }: { className?: string }) => (

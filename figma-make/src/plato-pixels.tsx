@@ -23,7 +23,7 @@ function AvatarCard({ avatar, onOpen }: { avatar: Avatar; onOpen: (avatar: Avata
           <img className="plato-pixel-image" src={avatarImage(avatar.id)} width={24} height={24} loading="lazy" alt="" />
         </span>
         <span className="plato-avatar-caption">
-          {number ? <strong className="plato-portrait-number">#{number}</strong> : <strong>{avatar.name}</strong>}
+          <strong className={number ? "plato-portrait-number" : undefined}>{avatar.name}</strong>
           <span aria-hidden="true">↗</span>
         </span>
       </button>
@@ -54,7 +54,7 @@ function PlatoPixelsPage() {
             <p className="plato-subtitle">Niemand hetzelfde. Iedereen zichzelf.</p>
             <p className="plato-explainer">Een collectie onafhankelijke digitale karakters binnen het PLATO-platform.</p>
             <div className="plato-jumps">
-              <a className="plato-studio-link" href={`${base}plato-avatar-studio.html`}>Maak jouw PLATO Avatar <span aria-hidden="true">↗</span></a>
+              <a className="plato-studio-link" href={`${base}plato-avatar-studio.html`}>Ontwerp je eigen PLATO PUNK <span aria-hidden="true">↗</span></a>
               <a href="#archetypen">Acht archetypen <span aria-hidden="true">↓</span></a>
               <a href="#collectie">Volledige collectie <span aria-hidden="true">↓</span></a>
             </div>
@@ -80,7 +80,7 @@ function PlatoPixelsPage() {
 
         <section id="collectie" className="plato-section" aria-labelledby="collection-title">
           <h2 id="collection-title">Volledige collectie</h2>
-          <p>Alle 48 genummerde portretten, met variaties in onder meer huid, haar, baard, hoofddeksel en bril.</p>
+          <p>Bekijk de 48 Punks, met variaties in onder meer huid, haar, baard, hoofddeksel en bril.</p>
           <ul className="plato-grid plato-collection">
             {collection.map((avatar) => <AvatarCard key={avatar.id} avatar={avatar} onOpen={setSelected} />)}
           </ul>

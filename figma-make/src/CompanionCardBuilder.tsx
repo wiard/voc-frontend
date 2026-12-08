@@ -142,7 +142,7 @@ export function CompanionCardBuilder() {
 
         <div>
           <CompanionCardPreview avatar={avatar} province={province} contributions={contributions} />
-          <a className="compagnon-studio-link" href={`${import.meta.env.BASE_URL}plato-avatar-studio.html`}>Naar de PLATO Avatar Studio</a>
+          <a className="compagnon-studio-link" href={`${import.meta.env.BASE_URL}plato-avatar-studio.html`}>Naar de PLATO PUNK STUDIO</a>
         </div>
       </div>
     </section>

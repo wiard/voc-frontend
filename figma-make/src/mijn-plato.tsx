@@ -48,7 +48,7 @@ function MyAvatar() {
 
   return (
     <section className="mijn-plato-panel" aria-labelledby="mijn-avatar">
-      <h2 id="mijn-avatar">Mijn PLATO PUNKS-avatar</h2>
+      <h2 id="mijn-avatar">Mijn Punk</h2>
       {selection ? (
         <>
           <figure className="mijn-plato-avatar">
@@ -56,16 +56,16 @@ function MyAvatar() {
             <figcaption>{selection.avatar.name}</figcaption>
           </figure>
           <div className="mijn-plato-actions">
-            <a className="mijn-plato-primary" href={`${studioUrl}#mijn-plato`}>Avatar aanpassen</a>
+            <a className="mijn-plato-primary" href={`${studioUrl}#mijn-plato`}>Punk aanpassen</a>
             {(!traits || customImage) && (
-              <a href={customImage ?? avatarImage(selection.avatar.id)} download={`plato-${selection.avatar.id}${traits ? "-bewerkt" : ""}.png`}>Download avatar</a>
+              <a href={customImage ?? avatarImage(selection.avatar.id)} download={`plato-${selection.avatar.id}${traits ? "-bewerkt" : ""}.png`}>Download Punk</a>
             )}
           </div>
           {traits && !customImage && <p role="status">Je browser kan de bewerkte PNG niet maken.</p>}
         </>
       ) : (
         <div className="mijn-plato-actions">
-          <a className="mijn-plato-primary" href={studioUrl}>Maak jouw eerste PLATO Avatar</a>
+          <a className="mijn-plato-primary" href={studioUrl}>Ontwerp je eerste PLATO PUNK</a>
         </div>
       )}
     </section>
@@ -161,10 +161,10 @@ function MyPlato() {
       <main className="plato-container mijn-plato">
         <header className="mijn-plato-intro">
           <h1>Mijn PLATO</h1>
-          <p>Jouw avatar. Jouw ideeën. Jouw keuze.</p>
+          <p>Jouw Punk. Jouw ideeën. Jouw keuze.</p>
         </header>
         <p className="mijn-plato-privacy">
-          Jouw avatar en opgeslagen kaarten worden alleen in deze browser bewaard. Ze verdwijnen als je je browsergegevens wist.
+          Jouw Punk en opgeslagen kaarten worden alleen in deze browser bewaard. Ze verdwijnen als je je browsergegevens wist.
         </p>
         <div className="mijn-plato-grid">
           <MyAvatar />
