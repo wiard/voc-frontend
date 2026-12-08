@@ -1,6 +1,7 @@
-import { readFile, readdir, writeFile } from "node:fs/promises";
-import { join, resolve } from "node:path";
+import { copyFile, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { archiveStyleSource, archiveStylesheet, withResearchArchive } from "./research-archive.ts";
 
 const planBMarker = "data-voc-plan-b";
 const backgroundMarker = "data-voc-page-background";
@@ -28,10 +29,14 @@ export function withSiteAssets(html: string, base: string) {
 export async function installSiteAssets(directory: string, base = "/") {
   const entries = await readdir(directory, { recursive: true, withFileTypes: true });
   const pages = entries.filter((entry) => entry.isFile() && entry.name.endsWith(".html"));
+  if (pages.some(entry => relative(directory, entry.parentPath) === "" && ["financien.html", "bestuur.html"].includes(entry.name))) {
+    await mkdir(join(directory, "assets"), { recursive: true });
+    await copyFile(archiveStyleSource, join(directory, archiveStylesheet));
+  }
   await Promise.all(pages.map(async (entry) => {
     const file = join(entry.parentPath, entry.name);
     const original = await readFile(file, "utf8");
-    const updated = withSiteAssets(original, base);
+    const updated = withResearchArchive(withSiteAssets(original, base), relative(directory, file));
     if (original !== updated) await writeFile(file, updated);
   }));
   return pages.length;
