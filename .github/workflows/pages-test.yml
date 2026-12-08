@@ -31,6 +31,7 @@ jobs:
       APPROVED_MATRIX_STYLESHEET: assets/matrix-CtszgkOO.css
       APPROVED_PLATO_STYLESHEET: assets/plato-pixels-BRW_a_OL.css
       APPROVED_STUDIO_STYLESHEET: assets/platoStudio-DFyj6hXh.css
+      APPROVED_PLAN_B_SCRIPT: assets/planB-_JenRVE4.js
     steps:
       - name: Checkout approved website source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -104,6 +105,7 @@ jobs:
           grep -Fq "href=\"/$APPROVED_MATRIX_STYLESHEET\"" "$release/uit-de-matrix.html"
           grep -Fq "href=\"/$APPROVED_PLATO_STYLESHEET\"" "$release/plato-pixels.html"
           grep -Fq "href=\"/$APPROVED_STUDIO_STYLESHEET\"" "$release/plato-avatar-studio.html"
+          grep -Fq "src=\"/$APPROVED_PLAN_B_SCRIPT\"" "$release/plan-b/index.html"
           test ! -e dist/vorige-homepage.html
           test ! -e dist/homepage-archief.html
           test ! -e dist/kenniskaarten.html

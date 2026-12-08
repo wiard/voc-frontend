@@ -66,7 +66,7 @@ function PlanBPage() {
             <p className="plan-b-subtitle">Wat als morgen alles anders is?</p>
             <p>Veel mensen voelen dat de wereld verandert, maar weten niet wat ze daarmee moeten.</p>
             <p>PLAN B brengt mensen samen die zelfstandig willen nadenken, zich willen voorbereiden en elkaar willen helpen.</p>
-            <p>Vreedzaam, onafhankelijk en zonder winstbejag.</p>
+            <p>Onafhankelijk en zonder winstbejag.</p>
             <a className="plan-b-hero-link" href="#demonstratie">Bekijk de demonstratie <span aria-hidden="true">↓</span></a>
           </div>
         </div>
