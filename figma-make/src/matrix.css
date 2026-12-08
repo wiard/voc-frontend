@@ -5,8 +5,9 @@ body.matrix-page {
 }
 
 .matrix-header {
-  background: #fff;
-  border-bottom: 1px solid #e3e3da;
+  color: #e4f0e9;
+  background: var(--voc-page-background, #080b10);
+  border-bottom: 1px solid #285341;
 }
 
 .matrix-header-inner,
