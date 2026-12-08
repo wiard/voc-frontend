@@ -9,13 +9,13 @@
   gap: clamp(20px, 4vw, 54px);
   padding: clamp(20px, 5vw, 60px);
   overflow: hidden;
-  border: 1px solid #172b4d21;
+  border: 1px solid var(--plato-edge);
   border-radius: clamp(22px, 3vw, 36px);
-  background: radial-gradient(ellipse at 86% 28%, #42c6b569, transparent 65%), #eaf5f6;
+  background: var(--plato-hero-background);
 }
 
 .studio-name {
-  color: #284570;
+  color: var(--plato-green);
   font-size: .79rem;
   font-weight: 850;
   letter-spacing: .11em;
@@ -34,7 +34,7 @@
 
 .studio-subtitle {
   margin-top: 16px;
-  color: #40516b;
+  color: var(--plato-muted);
   font-size: clamp(1rem, 2vw, 1.24rem);
   line-height: 1.55;
 }
@@ -94,12 +94,12 @@
 .studio-primary:hover { background: #174a99; }
 
 .studio-secondary {
-  border-color: #172b4d50;
-  color: #172b4d;
-  background: #ffffffb3;
+  border-color: var(--plato-control-edge);
+  color: var(--plato-paper);
+  background: var(--plato-panel);
 }
 
-.studio-secondary:hover { background: #d7e9fd; }
+.studio-secondary:hover { background: var(--plato-hover); }
 
 .studio-workspace {
   display: grid;
@@ -122,7 +122,7 @@
 
 .studio-workspace section > p {
   margin-top: 10px;
-  color: #40516b;
+  color: var(--plato-muted);
   line-height: 1.5;
 }
 
@@ -133,9 +133,9 @@
   gap: 4px;
   margin-top: 16px;
   padding: 4px;
-  border: 1px solid #172b4d25;
+  border: 1px solid var(--plato-edge);
   border-radius: 18px;
-  background: #edf2fb;
+  background: var(--plato-panel);
 }
 
 .studio-collection-switch button {
@@ -148,11 +148,11 @@
 }
 
 .studio-collection-switch button[aria-pressed="true"] {
-  color: #fff;
-  background: var(--plato-navy);
+  color: var(--plato-canvas);
+  background: var(--plato-green);
 }
 
-.studio-collection-switch button[aria-pressed="false"]:hover { background: #d7e9fd; }
+.studio-collection-switch button[aria-pressed="false"]:hover { background: var(--plato-hover); }
 
 .studio-gallery {
   display: grid;
@@ -179,9 +179,9 @@
 .studio-profile {
   min-width: 0;
   padding: clamp(16px, 3vw, 27px);
-  border: 1px solid #172b4d22;
+  border: 1px solid var(--plato-edge);
   border-radius: 24px;
-  background: #fff;
+  background: var(--plato-panel);
 }
 
 .studio-profile-avatar {
@@ -191,7 +191,7 @@
   margin-top: 16px;
   padding: 14px;
   border-radius: 16px;
-  background: var(--plato-tint, #e7f2fe);
+  background: var(--plato-canvas);
 }
 
 .studio-profile-avatar img {
@@ -232,10 +232,10 @@
   min-height: 44px;
   margin-top: 4px;
   padding-inline: 8px;
-  border: 1px solid #172b4d50;
+  border: 1px solid var(--plato-control-edge);
   border-radius: 8px;
-  color: var(--plato-navy);
-  background: var(--plato-paper);
+  color: var(--plato-paper);
+  background: var(--plato-canvas);
   font-size: 1rem;
 }
 
@@ -259,7 +259,7 @@
 
 .studio-profile > .studio-storage,
 .studio-profile > .studio-feedback { font-size: .85rem; }
-.studio-profile > .studio-feedback { color: #20584f; font-weight: 750; }
+.studio-profile > .studio-feedback { color: var(--plato-green); font-weight: 750; }
 .studio-profile > .studio-feedback:empty { margin-top: 0; }
 
 .studio-dialog-actions > * { flex: 1 1 132px; }

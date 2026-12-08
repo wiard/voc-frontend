@@ -7,7 +7,7 @@
 .mijn-plato-intro {
   padding: clamp(24px, 5vw, 56px);
   border-radius: clamp(22px, 3vw, 36px);
-  background: radial-gradient(ellipse at 100% 0, #286975, transparent 64%), #172b4d;
+  background: var(--plato-hero-background);
   color: white;
 }
 
@@ -20,15 +20,16 @@
 
 .mijn-plato-intro p {
   margin-top: .75rem;
-  color: #b7eee5;
+  color: var(--plato-green);
   font-size: clamp(1rem, 2.4vw, 1.4rem);
   font-weight: 650;
 }
 
 .mijn-plato-privacy {
   padding: .9rem 1rem;
-  border-inline-start: 3px solid #42c6b5;
-  background: #e7f6f2;
+  border-inline-start: 3px solid var(--plato-turquoise);
+  color: var(--plato-muted);
+  background: var(--plato-panel);
   border-radius: .5rem;
 }
 
@@ -41,9 +42,9 @@
 .mijn-plato-panel {
   min-width: 0;
   padding: clamp(18px, 3vw, 30px);
-  border: 1px solid #172b4d24;
+  border: 1px solid var(--plato-edge);
   border-radius: 1.25rem;
-  background: white;
+  background: var(--plato-panel);
   overflow-wrap: anywhere;
 }
 
@@ -83,9 +84,9 @@
   max-width: 100%;
   align-items: center;
   padding: .5rem .85rem;
-  border: 1px solid #172b4d48;
+  border: 1px solid var(--plato-control-edge);
   border-radius: .75rem;
-  background: white;
+  background: var(--plato-panel);
   font-size: .9rem;
   font-weight: 750;
   text-align: left;
@@ -108,15 +109,14 @@
 
 .mijn-plato-saved li {
   padding: .9rem;
-  border: 1px solid #172b4d20;
+  border: 1px solid var(--plato-edge);
   border-radius: .9rem;
-  background: #faf9f6;
+  background: var(--plato-canvas);
 }
 
 .mijn-plato-saved p { font-size: .875rem; }
 .mijn-plato-saved h3 { margin-top: .2rem; font-weight: 800; }
 .mijn-plato-panel [role="status"]:not(:empty) { margin-top: .75rem; }
-.mijn-plato-coin { background: #f0eef9; }
 
 @media (min-width: 768px) {
   .mijn-plato-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }

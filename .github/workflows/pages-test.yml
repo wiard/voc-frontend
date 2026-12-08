@@ -30,8 +30,8 @@ jobs:
       APPROVED_KNOWLEDGE_STYLESHEET: assets/kenniskaarten-Bdt5bYvI.css
       APPROVED_KNOWLEDGE_SCRIPT: assets/kenniskaarten-CFAgezxu.js
       APPROVED_MATRIX_STYLESHEET: assets/matrix-CtszgkOO.css
-      APPROVED_PLATO_STYLESHEET: assets/plato-pixels-BRW_a_OL.css
-      APPROVED_STUDIO_STYLESHEET: assets/platoStudio-DFyj6hXh.css
+      APPROVED_PLATO_STYLESHEET: assets/plato-pixels-DG5dxMVK.css
+      APPROVED_STUDIO_STYLESHEET: assets/platoStudio-cwT9ZD-C.css
       APPROVED_PLAN_B_SCRIPT: assets/planB-C6w6D2J8.js
     steps:
       - name: Checkout approved website source
