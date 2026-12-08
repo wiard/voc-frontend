@@ -38,6 +38,7 @@ export function renderPermanentCard(card: KnowledgeCard, number: string, base: s
         <link rel="icon" href={`${base}favicon.png`} />
         <link rel="stylesheet" href={`${base}plato/card.css`} />
         <link rel="stylesheet" href={`${base}plato/plan-b-card.css`} />
+        <link rel="stylesheet" href={`${base}plato/research-theme.css`} />
         <meta property="og:title" content={card.title} />
         <meta property="og:description" content={description} />
         <meta property="og:image" content={image} />
@@ -52,7 +53,7 @@ export function renderPermanentCard(card: KnowledgeCard, number: string, base: s
         <meta name="twitter:image" content={image} />
         <meta name="twitter:image:alt" content={imageAlt} />
       </head>
-      <body>
+      <body className="plato-card-page">
         <header className="plato-top">
           <div className="plato-shell plato-masthead">
             <a className="plato-voc" href={base} aria-label="VOC, naar de homepage">VOC</a>

@@ -1,0 +1,65 @@
+.plan-b-card {
+  --plan-b-card-accent: #8af6b0;
+  padding: clamp(16px, 3.5vw, 26px);
+  border: 1px solid #2c463d;
+  border-radius: 17px;
+  color: #eff8f2;
+  background: #111b19;
+}
+
+article > details.plan-b-card {
+  margin: 0 clamp(16px, 3vw, 24px) clamp(16px, 3vw, 24px);
+}
+
+.plan-b-card > :is(h2, summary) {
+  color: var(--plan-b-card-accent);
+  font-weight: 850;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.plan-b-card > summary {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.plan-b-card > summary::-webkit-details-marker { display: none; }
+.plan-b-card > summary::after { content: "+" / ""; }
+.plan-b-card[open] > summary::after { content: "−" / ""; }
+
+.plan-b-card-content { margin-top: 12px; }
+.plan-b-card dl, .plan-b-card dd { margin: 0; }
+.plan-b-card dt { font-weight: 750; }
+.plan-b-card dd { margin-top: 3px; color: #becfc4; }
+.plan-b-card-evidence > dt:not(:first-child) { margin-top: 12px; }
+
+.plan-b-card .plan-b-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #2c463d;
+}
+
+.plan-b-card-actions > div { flex: 1 1 14rem; min-width: 0; }
+
+.plan-b-card a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--plan-b-card-accent);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.plan-b-card :is(a, summary):focus-visible {
+  outline: 2px solid var(--plan-b-card-accent);
+  outline-offset: 3px;
+  box-shadow: none;
+}

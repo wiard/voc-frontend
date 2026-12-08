@@ -1,0 +1,1 @@
+import{t as e}from"./src-D9_Ky03s.js";var t=e(),n=`Vrijheid, Onafhankelijkheid en Creativiteit`;function r(){return(0,t.jsxs)(`span`,{className:`voc-brand-name`,children:[`VRIJHEID`,(0,t.jsx)(`br`,{}),`ONAFHANKELIJKHEID`,(0,t.jsx)(`br`,{}),`CREATIVITEIT`]})}export{n,r as t};
