@@ -1,9 +1,10 @@
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { archetypes, avatarImage, collection, type Avatar } from "./plato-avatars";
-import { originalTraits, pixelSize } from "./plato-layers";
-import { avatarOptions, avatarPng, isAvatarTraits, traitFields, type TraitField } from "./plato-renderer";
-import { readAvatarSelection, saveAvatarSelection } from "./plato-avatar-storage";
+import { allAvatars, archetypes, avatarImage, type Avatar } from "./plato-avatars";
+import { pixelSize } from "./plato-layers";
+import { avatarOptions, isAvatarTraits, traitFields, type TraitField } from "./plato-renderer";
+import { isPunkEdits, readAvatarSelection, saveAvatarSelection } from "./plato-avatar-storage";
+import { usePunkPortrait } from "./punk-portrait";
 import "./index.css";
 import "./plato-pixels.css";
 import "./plato-avatar-studio.css";
@@ -27,10 +28,9 @@ function Studio() {
   const galleryHeading = useRef<HTMLHeadingElement>(null);
   const profileHeading = useRef<HTMLHeadingElement>(null);
 
-  const preset = selection ? originalTraits[selection.avatar.id] : null;
-  const traits = selection?.traits ?? preset;
-  const customized = selection?.traits;
-  const customizedPng = useMemo(() => customized ? avatarPng(customized) : null, [customized]);
+  const traits = selection?.traits;
+  const customized = Boolean(traits || selection?.edits);
+  const customizedPng = usePunkPortrait(selection);
   const image = selection ? avatarImage(selection.avatar.id) : null;
   const downloadImage = customized ? customizedPng : image;
 
@@ -51,11 +51,17 @@ function Studio() {
   }
 
   function updateTrait(field: TraitField, option: string) {
-    if (!selection || !traits || !preset) return;
-    const next = { ...traits, [field]: option };
-    if (!isAvatarTraits(next)) return;
-    const sameAsPreset = traitFields.every((name) => next[name] === preset[name]);
-    setSelection({ avatar: selection.avatar, traits: sameAsPreset ? undefined : next });
+    if (!selection) return;
+    if (traits) {
+      const next = { ...traits, [field]: option };
+      if (!isAvatarTraits(next)) return;
+      setSelection({ avatar: selection.avatar, traits: next });
+    } else {
+      const next = { ...selection.edits, [field]: option };
+      if (option === "origineel") delete next[field];
+      if (!isPunkEdits(next)) return;
+      setSelection({ avatar: selection.avatar, edits: Object.keys(next).length ? next : undefined });
+    }
     setMessage("");
   }
 
@@ -104,23 +110,23 @@ function Studio() {
             <h2 id="avatar-kiezen-title" ref={galleryHeading} tabIndex={-1}>Kies je Punk</h2>
             <p>Klik op een portret om het te vergroten. Bevestig je keuze om het aan te passen.</p>
             <div className="studio-collection-switch" role="group" aria-label="Collectie kiezen">
-              <button type="button" aria-pressed={!showArchetypes} onClick={() => setShowArchetypes(false)}>48 Punks</button>
+              <button type="button" aria-pressed={!showArchetypes} onClick={() => setShowArchetypes(false)}>56 Punks</button>
               <button type="button" aria-pressed={showArchetypes} onClick={() => setShowArchetypes(true)}>8 archetypen</button>
             </div>
-            <ul className="studio-gallery" aria-label={showArchetypes ? "Archetypen" : "48 Punks"}>
-              {(showArchetypes ? archetypes : collection).map((avatar) => (
+            <ul className="studio-gallery" aria-label={showArchetypes ? "Archetypen" : "56 Punks"}>
+              {(showArchetypes ? archetypes : allAvatars).map((avatar) => (
                 <li key={avatar.id}>
                   <button
                     type="button"
                     className="plato-avatar"
                     data-color={avatar.color}
-                    aria-label={`Bekijk ${avatar.name}`}
+                    aria-label={`Bekijk ${avatar.name}${avatar.archetypeName ? `, ${avatar.archetypeName}` : ""}`}
                     aria-haspopup="dialog"
                     aria-current={selection?.avatar.id === avatar.id ? "true" : undefined}
                     onClick={() => setPreview(avatar)}
                   >
                     <img className="plato-pixel-image" src={avatarImage(avatar.id)} width={pixelSize} height={pixelSize} loading="lazy" alt="" />
-                    <span className="plato-avatar-caption"><strong>{avatar.name}</strong><span aria-hidden="true">↗</span></span>
+                    <span className="plato-avatar-caption"><strong>{avatar.name}{avatar.archetypeName && <small>{avatar.archetypeName}</small>}</strong><span aria-hidden="true">↗</span></span>
                   </button>
                 </li>
               ))}
@@ -129,29 +135,30 @@ function Studio() {
 
           <section id="mijn-plato" className="studio-profile" aria-labelledby="studio-profile-title">
             <h2 id="studio-profile-title" ref={profileHeading} tabIndex={-1}>Mijn PLATO</h2>
-            {selection && traits ? (
+            {selection ? (
               <>
                 <figure className="studio-profile-avatar" data-color={selection.avatar.color}>
                   <img className="plato-pixel-image" src={customizedPng ?? avatarImage(selection.avatar.id)} width={pixelSize} height={pixelSize} alt={`Pixelportret – ${selection.avatar.name}`} />
-                  <figcaption>{selection.avatar.name}</figcaption>
+                  <figcaption>{selection.avatar.name}{selection.avatar.archetypeName && ` · ${selection.avatar.archetypeName}`}</figcaption>
                 </figure>
                 <fieldset className="studio-layers">
                   <legend>Personaliseer je Punk</legend>
                   {traitFields.map((field) => (
                     <div className="studio-layer-field" key={field}>
                       <label htmlFor={`studio-layer-${field}`}>{fieldLabels[field]}</label>
-                      <select id={`studio-layer-${field}`} value={traits[field]} onChange={(event) => updateTrait(field, event.target.value)}>
-                        {avatarOptions[field].map((option) => (
+                      <select id={`studio-layer-${field}`} value={traits?.[field] ?? selection.edits?.[field] ?? "origineel"} onChange={(event) => updateTrait(field, event.target.value)}>
+                        {!traits && <option value="origineel">Origineel</option>}
+                        {avatarOptions[field].filter((option) => traits || option !== "geen").map((option) => (
                           <option key={option} value={option} disabled={
-                            (field === "bril" && option === "vizier" && traits.hoofddeksel === "werkbril")
-                            || (field === "hoofddeksel" && option === "werkbril" && traits.bril === "vizier")
+                            (field === "bril" && option === "vizier" && (traits ?? selection.edits)?.hoofddeksel === "werkbril")
+                            || (field === "hoofddeksel" && option === "werkbril" && (traits ?? selection.edits)?.bril === "vizier")
                           }>{option[0].toUpperCase() + option.slice(1)}</option>
                         ))}
                       </select>
                     </div>
                   ))}
                 </fieldset>
-                {customized && !customizedPng && <p role="status">Je browser kan de bewerkte PNG niet maken.</p>}
+                {traits && !customizedPng && <p role="status">Je browser kan de bewerkte PNG niet maken.</p>}
                 <div className="studio-profile-actions">
                   <button className="studio-button studio-primary" type="button" onClick={save}>Bewaar mijn Punk</button>
                   {downloadImage && (
@@ -186,6 +193,7 @@ function Studio() {
             <div className="plato-dialog-header">
               <div>
                 <h2 id="studio-dialog-title">{preview.name}</h2>
+                {preview.archetypeName && <p>{preview.archetypeName}</p>}
                 {preview.originalName && <p lang="en">{preview.originalName}</p>}
               </div>
               <button type="button" className="plato-dialog-close" aria-label="Sluit vergroting" onClick={closePreview}>×</button>

@@ -210,10 +210,6 @@ body.plato-page :where(a, button, select):focus-visible {
   min-width: 0;
 }
 
-.plato-archetypes {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
 .plato-collection {
   grid-template-columns: repeat(8, minmax(0, 1fr));
 }
@@ -279,6 +275,14 @@ body.plato-page :where(a, button, select):focus-visible {
 
 .plato-avatar-caption strong {
   font-weight: 800;
+}
+
+.plato-avatar-caption small {
+  display: block;
+  margin-top: .25rem;
+  color: var(--plato-muted);
+  font: inherit;
+  overflow-wrap: anywhere;
 }
 
 .plato-dialog {
@@ -357,7 +361,6 @@ body.plato-page :where(a, button, select):focus-visible {
     width: 100%;
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  .plato-archetypes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (width <= 440px) {

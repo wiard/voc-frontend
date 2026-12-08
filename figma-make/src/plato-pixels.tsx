@@ -7,15 +7,13 @@ import "./plato-pixels.css";
 const base = import.meta.env.BASE_URL;
 
 function AvatarCard({ avatar, onOpen }: { avatar: Avatar; onOpen: (avatar: Avatar) => void }) {
-  const number = /^avatar-(\d+)$/u.exec(avatar.id)?.[1];
-
   return (
     <li>
       <button
         type="button"
         className="plato-avatar"
         data-color={avatar.color}
-        aria-label={`Vergroot ${avatar.name}`}
+        aria-label={`Vergroot ${avatar.name}${avatar.archetypeName ? `, ${avatar.archetypeName}` : ""}`}
         aria-haspopup="dialog"
         onClick={() => onOpen(avatar)}
       >
@@ -23,7 +21,9 @@ function AvatarCard({ avatar, onOpen }: { avatar: Avatar; onOpen: (avatar: Avata
           <img className="plato-pixel-image" src={avatarImage(avatar.id)} width={24} height={24} loading="lazy" alt="" />
         </span>
         <span className="plato-avatar-caption">
-          <strong className={number ? "plato-portrait-number" : undefined}>{avatar.name}</strong>
+          <strong className="plato-portrait-number">
+            {avatar.name}{avatar.archetypeName && <small>{avatar.archetypeName}</small>}
+          </strong>
           <span aria-hidden="true">↗</span>
         </span>
       </button>
@@ -55,12 +55,12 @@ function PlatoPixelsPage() {
             <p className="plato-explainer">Een collectie onafhankelijke digitale karakters binnen het PLATO-platform.</p>
             <div className="plato-jumps">
               <a className="plato-studio-link" href={`${base}plato-avatar-studio.html`}>Ontwerp je eigen PLATO PUNK <span aria-hidden="true">↗</span></a>
+              <a href="#collectie">56 Punks <span aria-hidden="true">↓</span></a>
               <a href="#archetypen">Acht archetypen <span aria-hidden="true">↓</span></a>
-              <a href="#collectie">Volledige collectie <span aria-hidden="true">↓</span></a>
             </div>
           </div>
           <div className="plato-mosaic" aria-hidden="true">
-            {[archetypes[0], archetypes[5], archetypes[2], archetypes[7]].map((avatar) => (
+            {[collection[0], collection[4], collection[8], archetypes[7]].map((avatar) => (
               <div key={avatar.id} data-color={avatar.color}>
                 <img className="plato-pixel-image" src={avatarImage(avatar.id)} width={24} height={24} alt="" />
               </div>
@@ -70,19 +70,17 @@ function PlatoPixelsPage() {
 
         <p className="plato-notice">De PLATO PUNKS-conceptcollectie is gemaakt met de PLATO PIXELS-techniek. Toekomstige toepassingen op Solana zijn nog in ontwikkeling.</p>
 
-        <section id="archetypen" className="plato-section" aria-labelledby="archetypes-title">
-          <h2 id="archetypes-title">Acht archetypen</h2>
-          <p>Open een portret om de naam en het pixelwerk van dichtbij te zien.</p>
-          <ul className="plato-grid plato-archetypes">
-            {archetypes.map((avatar) => <AvatarCard key={avatar.id} avatar={avatar} onOpen={setSelected} />)}
-          </ul>
-        </section>
-
         <section id="collectie" className="plato-section" aria-labelledby="collection-title">
           <h2 id="collection-title">Volledige collectie</h2>
-          <p>Bekijk de 48 Punks, met variaties in onder meer huid, haar, baard, hoofddeksel en bril.</p>
+          <p>Bekijk alle 56 Punks. De acht archetypen sluiten de collectie af.</p>
           <ul className="plato-grid plato-collection">
             {collection.map((avatar) => <AvatarCard key={avatar.id} avatar={avatar} onOpen={setSelected} />)}
+          </ul>
+        </section>
+        <section id="archetypen" className="plato-section" aria-labelledby="archetypes-title">
+          <h2 id="archetypes-title">Acht archetypen</h2>
+          <ul className="plato-grid plato-collection">
+            {archetypes.map((avatar) => <AvatarCard key={avatar.id} avatar={avatar} onOpen={setSelected} />)}
           </ul>
         </section>
       </main>
@@ -100,6 +98,7 @@ function PlatoPixelsPage() {
             <div className="plato-dialog-header">
               <div>
                 <h2 id="plato-dialog-title">{selected.name}</h2>
+                {selected.archetypeName && <p>{selected.archetypeName}</p>}
                 {selected.originalName && <p lang="en">{selected.originalName}</p>}
               </div>
               <button type="button" className="plato-dialog-close" aria-label="Sluit vergroting" onClick={() => dialog.current?.close()}>×</button>

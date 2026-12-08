@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { contributionTypes } from "./compagnons-content";
 import type { Contribution, Province } from "./compagnon-storage";
 import { avatarStorageKey, readAvatarSelection } from "./plato-avatar-storage";
 import { avatarImage } from "./plato-avatars";
-import { avatarPng } from "./plato-renderer";
+import { usePunkPortrait } from "./punk-portrait";
 import "./compagnon-card.css";
 
 export const companionTitle = "COMPAGNON VAN VOC";
@@ -24,15 +24,8 @@ export function useCompanionAvatar() {
     };
   }, []);
 
-  return useMemo(() => {
-    if (!selection) return fallbackAvatar;
-    const preset = avatarImage(selection.avatar.id);
-    try {
-      return selection.traits ? avatarPng(selection.traits) ?? preset : preset;
-    } catch {
-      return preset;
-    }
-  }, [selection]);
+  const portrait = usePunkPortrait(selection);
+  return portrait ?? (selection ? avatarImage(selection.avatar.id) : fallbackAvatar);
 }
 
 export function CompanionCardPreview({ avatar, province, contributions }: {

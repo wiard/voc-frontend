@@ -1,6 +1,6 @@
 import { CompanionCardPreview, useCompanionAvatar } from "./CompanionCardPreview";
 import { companionStorageKey, readCompanionCard } from "./compagnon-storage";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import approvedPosts from "./knowledge-cards/data/stephan-approved.json";
 import { permanentCardFor, permanentCardPath } from "./knowledge-cards/permanent-cards";
@@ -9,7 +9,7 @@ import { approvedStephanCard } from "./knowledge-cards/stephan-import";
 import { avatarStorageKey, readAvatarSelection } from "./plato-avatar-storage";
 import { avatarImage } from "./plato-avatars";
 import { pixelSize } from "./plato-layers";
-import { avatarPng } from "./plato-renderer";
+import { usePunkPortrait } from "./punk-portrait";
 import "./index.css";
 import "./plato-pixels.css";
 import "./mijn-plato.css";
@@ -30,8 +30,8 @@ const publishedCards = approvedPosts.flatMap((record) => {
 
 function MyAvatar() {
   const [selection, setSelection] = useState(readAvatarSelection);
-  const traits = selection?.traits;
-  const customImage = useMemo(() => traits ? avatarPng(traits) : null, [traits]);
+  const customized = Boolean(selection?.traits || selection?.edits);
+  const customImage = usePunkPortrait(selection);
 
   useEffect(() => {
     const refresh = () => setSelection(readAvatarSelection());
@@ -53,15 +53,15 @@ function MyAvatar() {
         <>
           <figure className="mijn-plato-avatar">
             <img className="plato-pixel-image" src={customImage ?? avatarImage(selection.avatar.id)} width={pixelSize} height={pixelSize} alt={`Pixelportret – ${selection.avatar.name}`} />
-            <figcaption>{selection.avatar.name}</figcaption>
+            <figcaption>{selection.avatar.name}{selection.avatar.archetypeName && ` · ${selection.avatar.archetypeName}`}</figcaption>
           </figure>
           <div className="mijn-plato-actions">
             <a className="mijn-plato-primary" href={`${studioUrl}#mijn-plato`}>Punk aanpassen</a>
-            {(!traits || customImage) && (
-              <a href={customImage ?? avatarImage(selection.avatar.id)} download={`plato-${selection.avatar.id}${traits ? "-bewerkt" : ""}.png`}>Download Punk</a>
+            {(!customized || customImage) && (
+              <a href={customImage ?? avatarImage(selection.avatar.id)} download={`plato-${selection.avatar.id}${customized ? "-bewerkt" : ""}.png`}>Download Punk</a>
             )}
           </div>
-          {traits && !customImage && <p role="status">Je browser kan de bewerkte PNG niet maken.</p>}
+          {selection.traits && !customImage && <p role="status">Je browser kan de bewerkte PNG niet maken.</p>}
         </>
       ) : (
         <div className="mijn-plato-actions">

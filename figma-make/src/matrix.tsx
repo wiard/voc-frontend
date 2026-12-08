@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { MatrixHero } from "./MatrixHero";
+import { avatarImage } from "./plato-avatars";
 import "./index.css";
 import "./matrix.css";
 
@@ -37,7 +38,7 @@ const cards: readonly MatrixCard[] = [
   {
     id: "plato-cards",
     title: "PLATO PUNKS",
-    subtitle: "Ontdek de originele pixelavatarcollectie.",
+    subtitle: "Ontdek 56 originele pixelpersonages.",
     status: "In ontwikkeling",
     href: `${home}plato-pixels.html`,
     sections: [],
@@ -82,7 +83,7 @@ function Artwork({ topic }: { topic: Topic }) {
   return (
     <span className={`matrix-art matrix-art--${topic}`} aria-hidden="true">
       {topic === "bitcoin" && <span>₿</span>}
-      {topic === "plato-cards" && <span className="matrix-avatar" />}
+      {topic === "plato-cards" && <span className="matrix-avatar"><img src={avatarImage("avatar-0001")} alt="" width={24} height={24} /></span>}
       {topic === "plato-coin" && <span className="matrix-coin-stripes" />}
       {topic === "netwerken" && <span className="matrix-network-nodes" />}
       {topic === "plan-b" && <span className="matrix-alarm-cap" />}

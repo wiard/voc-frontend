@@ -130,7 +130,7 @@ function PublicQuestions() {
 }
 
 function Plato() {
-  const images = ["rebel", "ontdekker", "denker", "vrijdenker"];
+  const images = ["avatar-0001", "avatar-0005", "denker", "vrijdenker"];
   return (
     <section className="concept-plato" id="plato" aria-labelledby="ontdek-plato">
       <div className="concept-plato-inner concept-width">
