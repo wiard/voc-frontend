@@ -134,15 +134,16 @@ body.matrix-page {
   justify-content: space-between;
   gap: 16px;
   padding: clamp(16px, 2.2vw, 24px);
-  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  --card-accent: color-mix(in srgb, var(--tint) 44%, var(--paper));
+  --card-edge: color-mix(in srgb, var(--card-accent) 32%, #28343c);
+  border: 1px solid var(--card-edge);
   border-radius: 24px;
-  color: var(--ink);
-  background:
-    radial-gradient(ellipse at 88% 2%, color-mix(in srgb, var(--tint) 42%, transparent), transparent 58%),
-    var(--paper);
+  color: #f3f7f9;
+  background: var(--voc-page-background, #080b10);
+  box-shadow: 0 4px 13px #05091338;
   text-align: left;
   cursor: pointer;
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
 
 .matrix-card-top,
@@ -177,6 +178,12 @@ body.matrix-page {
   line-height: 1.2;
 }
 
+.matrix-card .matrix-status {
+  border-color: var(--card-edge);
+  color: var(--card-accent);
+  background: color-mix(in srgb, var(--card-accent) 11%, var(--voc-page-background, #080b10));
+}
+
 .matrix-card-title,
 .matrix-card-subtitle {
   display: block;
@@ -191,6 +198,7 @@ body.matrix-page {
 
 .matrix-card-subtitle {
   margin-top: 6px;
+  color: #bdc9d2;
   font-size: .92rem;
   font-weight: 550;
   line-height: 1.4;
@@ -209,15 +217,30 @@ body.matrix-page {
 .matrix-card-arrow {
   width: 38px;
   height: 38px;
+  color: var(--card-accent);
+  background: color-mix(in srgb, var(--card-accent) 13%, var(--voc-page-background, #080b10));
   font-size: 1.16rem;
   font-weight: 750;
   transition: transform 180ms ease;
 }
 
+.matrix-card:focus-visible {
+  border-color: var(--card-accent);
+  outline: 2px solid color-mix(in srgb, var(--card-accent) 55%, #080b10);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .matrix-card:hover {
+    border-color: color-mix(in srgb, var(--card-accent) 68%, #28343c);
+    background-color: color-mix(in srgb, var(--card-accent) 9%, var(--voc-page-background, #080b10));
+    box-shadow: 0 8px 18px #05091336, 0 0 22px color-mix(in srgb, var(--card-accent) 26%, transparent);
+  }
+}
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .matrix-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 11px 22px #17241c19;
   }
 
   .matrix-card:hover .matrix-card-arrow {
