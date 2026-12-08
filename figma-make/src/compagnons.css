@@ -1,0 +1,16 @@
+.compagnons h3 {
+  margin-bottom: .65rem;
+  color: #fff;
+  font-size: clamp(1.25rem, 2.7vw, 1.65rem);
+  font-weight: 850;
+  line-height: 1.2;
+}
+
+.compagnons p + p { margin-top: .55rem; }
+.compagnons [id] { scroll-margin-block-start: 24px; }
+.compagnons .compagnons-lead { margin-bottom: 1rem; color: var(--plan-b-green); font-weight: 700; }
+.compagnons .compagnons-note { margin-top: .8rem; color: var(--plan-b-muted); }
+.compagnons .plan-b-network-evidence + h4 { margin: 1rem 0 .6rem; }
+.compagnons .compagnons-tiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); }
+.compagnons-tiles dt { display: flex; align-items: center; gap: .55rem; }
+.compagnons-tiles svg { flex: 0 0 auto; }

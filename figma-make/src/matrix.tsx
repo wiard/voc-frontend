@@ -61,7 +61,10 @@ const cards: readonly MatrixCard[] = [
       { title: "Kennis en toepassingen uitwisselen", text: "Het idee is een netwerk waarin deelnemers kennis, ideeën en toepassingen kunnen delen. Je zou er anderen kunnen vinden die aan dezelfde vraag werken of een eigen initiatief willen toetsen." },
       { title: "Zelf bepalen hoe je meedoet", text: "Een uitgangspunt is dat deelnemers zelf kiezen wat ze delen, met wie ze samenwerken en aan welke projecten ze bijdragen." },
     ],
-    links: [{ label: "Denk mee met VOC", href: `${home}#meedenken` }],
+    links: [
+      { label: "Denk mee met VOC", href: `${home}#meedenken` },
+      { label: "Het netwerk van Compagnons.", href: `${home}plan-b/#compagnons-netwerken` },
+    ],
   },
   {
     id: "plan-b",

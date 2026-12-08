@@ -365,10 +365,10 @@
   pointer-events: none;
 }
 
-.plan-b-network-header h3 {
+.plan-b-network-header h2 {
   max-width: 22ch;
   color: #fff;
-  font-size: clamp(1.65rem, 4.3vw, 3.4rem);
+  font-size: clamp(1.82rem, 5vw, 3.4rem);
   font-weight: 900;
   line-height: .99;
   letter-spacing: -.05em;

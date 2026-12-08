@@ -73,6 +73,9 @@ function HelpEachOther() {
       <p className="eyebrow voc-addition-label">Help elkaar</p>
       <h2 id="voc-community-title" className="voc-addition-title">DICHTBIJ BEGINT HET.</h2>
       <p className="voc-community-intro">Kies wat je nodig hebt of wat je kunt bijdragen. Elke kaart helpt je met een eerste stap in je buurt.</p>
+      <p className="voc-community-intro">
+        Mensen die elkaar vrijwillig ondersteunen noemen we <a href={`${import.meta.env.BASE_URL}plan-b/#compagnons-netwerken`} className="underline underline-offset-4">Compagnons</a>.
+      </p>
       <ul className="voc-community-grid">
         {communityCards.map((card) => (
           <li key={card.title}>

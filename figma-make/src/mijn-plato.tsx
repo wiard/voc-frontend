@@ -1,3 +1,5 @@
+import { CompanionCardPreview, useCompanionAvatar } from "./CompanionCardPreview";
+import { companionStorageKey, readCompanionCard } from "./compagnon-storage";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import approvedPosts from "./knowledge-cards/data/stephan-approved.json";
@@ -113,6 +115,40 @@ function MyCards() {
   );
 }
 
+function MyCompanionCard() {
+  const [stored, setStored] = useState(readCompanionCard);
+  const avatar = useCompanionAvatar();
+
+  useEffect(() => {
+    const refresh = () => setStored(readCompanionCard());
+    const onStorage = ({ key }: StorageEvent) => {
+      if (key === companionStorageKey || key === null) refresh();
+    };
+    window.addEventListener("storage", onStorage);
+    window.addEventListener("pageshow", refresh);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener("pageshow", refresh);
+    };
+  }, []);
+
+  return (
+    <section className="mijn-plato-panel" aria-labelledby="mijn-opgeslagen-compagnonskaart">
+      <h2 id="mijn-opgeslagen-compagnonskaart">Mijn Compagnonskaart</h2>
+      {stored.status === "saved" ? (
+        <CompanionCardPreview avatar={avatar} province={stored.card.province} contributions={stored.card.contributions} />
+      ) : (
+        <p>{stored.status === "empty" ? "Je hebt nog geen Compagnonskaart opgeslagen." : "De lokaal opgeslagen kaart is niet leesbaar."}</p>
+      )}
+      <div className="mijn-plato-actions">
+        <a className="mijn-plato-primary" href={`${base}plan-b/#mijn-compagnonskaart`}>
+          {stored.status === "saved" ? "Bewerk je Compagnonskaart" : "Naar de Compagnonskaart"}
+        </a>
+      </div>
+    </section>
+  );
+}
+
 function MyPlato() {
   return (
     <>
@@ -139,6 +175,7 @@ function MyPlato() {
           <p>Een toekomstig concept. We onderzoeken welke digitale toepassingen een PLATO Coin zou kunnen ondersteunen.</p>
           <a className="plato-back" href={`${base}uit-de-matrix.html`}>Kom uit de Matrix <span aria-hidden="true">→</span></a>
         </section>
+        <MyCompanionCard />
       </main>
     </>
   );

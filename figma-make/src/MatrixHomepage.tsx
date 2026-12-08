@@ -53,7 +53,7 @@ function FilmHero() {
         <p className="concept-questions">Wie stelt de vragen?<br />Wie controleert de antwoorden?<br />En wat kun je zelf vaststellen?</p>
         <div className="concept-actions">
           <a className="concept-button concept-button--open" href={`${base}uit-de-matrix.html`}>Open de Matrix <span aria-hidden="true">↗</span></a>
-          <a className="concept-button concept-button--outline" href={`${base}plan-b/#sayanim-netwerken`}>SAYANIM <span aria-hidden="true">↗</span></a>
+          <a className="concept-button concept-button--outline" href={`${base}plan-b/#compagnons-netwerken`} aria-label="Compagnons — mensen die elkaar vrijwillig helpen">COMPAGNONS <span aria-hidden="true">↗</span></a>
         </div>
         <p className="concept-slogan">Denk vrij en bepaal zelf</p>
       </div>

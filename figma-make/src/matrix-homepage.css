@@ -255,6 +255,14 @@ body.voc-home.concept-page {
 .concept-button--outline { border-color: #72ffa789; color: #fff; background: #081b14a6; }
 .concept-button--outline:hover { border-color: var(--concept-green); background: #163828; }
 
+@media (width > 680px) {
+  .concept-button--outline {
+    inline-size: 8.75rem;
+    column-gap: .3rem;
+    padding-inline: .5rem;
+  }
+}
+
 .concept-slogan {
   margin-top: 21px;
   color: #afc8bb;
