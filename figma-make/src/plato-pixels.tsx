@@ -7,6 +7,8 @@ import "./plato-pixels.css";
 const base = import.meta.env.BASE_URL;
 
 function AvatarCard({ avatar, onOpen }: { avatar: Avatar; onOpen: (avatar: Avatar) => void }) {
+  const number = /^avatar-(\d+)$/u.exec(avatar.id)?.[1];
+
   return (
     <li>
       <button
@@ -17,9 +19,11 @@ function AvatarCard({ avatar, onOpen }: { avatar: Avatar; onOpen: (avatar: Avata
         aria-haspopup="dialog"
         onClick={() => onOpen(avatar)}
       >
-        <img className="plato-pixel-image" src={avatarImage(avatar.id)} width={24} height={24} loading="lazy" alt="" />
+        <span className="plato-portrait">
+          <img className="plato-pixel-image" src={avatarImage(avatar.id)} width={24} height={24} loading="lazy" alt="" />
+        </span>
         <span className="plato-avatar-caption">
-          <strong>{avatar.name}</strong>
+          {number ? <strong className="plato-portrait-number">#{number}</strong> : <strong>{avatar.name}</strong>}
           <span aria-hidden="true">↗</span>
         </span>
       </button>
@@ -43,12 +47,12 @@ function PlatoPixelsPage() {
           <a href={`${base}uit-de-matrix.html`} className="plato-back"><span aria-hidden="true">←</span> Uit de Matrix</a>
         </div>
       </header>
-      <main className="plato-container plato-main">
+      <main className="plato-container plato-main plato-gallery">
         <section className="plato-hero" aria-labelledby="plato-title">
           <div className="plato-hero-copy">
-            <h1 id="plato-title">PLATO <span>PIXELS</span></h1>
-            <p className="plato-subtitle">Denk vrij. Kies zelf.</p>
-            <p className="plato-explainer">PLATO Avatars zijn digitale personages. Ontdek 48 originele pixelportretten en acht benoemde archetypen, allemaal opgebouwd uit 24 bij 24 pixels.</p>
+            <h1 id="plato-title">PLATO <span>PUNKS</span></h1>
+            <p className="plato-subtitle">Niemand hetzelfde. Iedereen zichzelf.</p>
+            <p className="plato-explainer">Een collectie onafhankelijke digitale karakters binnen het PLATO-platform.</p>
             <div className="plato-jumps">
               <a className="plato-studio-link" href={`${base}plato-avatar-studio.html`}>Maak jouw PLATO Avatar <span aria-hidden="true">↗</span></a>
               <a href="#archetypen">Acht archetypen <span aria-hidden="true">↓</span></a>
@@ -64,7 +68,7 @@ function PlatoPixelsPage() {
           </div>
         </section>
 
-        <p className="plato-notice">PLATO PIXELS is een conceptcollectie. Toekomstige toepassingen op Solana zijn nog in ontwikkeling.</p>
+        <p className="plato-notice">De PLATO PUNKS-conceptcollectie is gemaakt met de PLATO PIXELS-techniek. Toekomstige toepassingen op Solana zijn nog in ontwikkeling.</p>
 
         <section id="archetypen" className="plato-section" aria-labelledby="archetypes-title">
           <h2 id="archetypes-title">Acht archetypen</h2>

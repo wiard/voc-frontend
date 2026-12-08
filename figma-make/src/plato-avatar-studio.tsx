@@ -75,7 +75,7 @@ function Studio() {
         <div className="plato-container plato-header-inner">
           <a href={base} aria-label="VOC, naar de homepage" className="brand-badge grid size-14 shrink-0 place-items-center rounded-full text-xl font-black tracking-[-.08em] text-white">VOC</a>
           <nav className="studio-header-links" aria-label="PLATO">
-            <a href={`${base}plato-pixels.html`} className="plato-back"><span aria-hidden="true">←</span> PLATO PIXELS</a>
+            <a href={`${base}plato-pixels.html`} className="plato-back"><span aria-hidden="true">←</span> PLATO PUNKS</a>
             <a href={`${base}mijn-plato/`} className="plato-back">Mijn PLATO</a>
           </nav>
         </div>
@@ -84,7 +84,7 @@ function Studio() {
       <main className="plato-container studio-main">
         <section className="studio-hero" aria-labelledby="studio-title">
           <div>
-            <p className="studio-name">PLATO Avatar Studio</p>
+            <p className="studio-name">PLATO PIXELS Avatar Studio</p>
             <h1 id="studio-title">Kies wie jij wilt zijn.</h1>
             <p className="studio-subtitle">Jouw identiteit. Jouw keuze.<br />Ontdek de wereld van PLATO.</p>
             <div className="studio-hero-links">

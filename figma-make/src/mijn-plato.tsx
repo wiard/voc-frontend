@@ -48,7 +48,7 @@ function MyAvatar() {
 
   return (
     <section className="mijn-plato-panel" aria-labelledby="mijn-avatar">
-      <h2 id="mijn-avatar">Mijn avatar</h2>
+      <h2 id="mijn-avatar">Mijn PLATO PUNKS-avatar</h2>
       {selection ? (
         <>
           <figure className="mijn-plato-avatar">

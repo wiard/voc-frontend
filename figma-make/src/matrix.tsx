@@ -36,8 +36,8 @@ const cards: readonly MatrixCard[] = [
   },
   {
     id: "plato-cards",
-    title: "PLATO Avatars",
-    subtitle: "Jouw digitale identiteit.",
+    title: "PLATO PUNKS",
+    subtitle: "Ontdek de originele pixelavatarcollectie.",
     status: "In ontwikkeling",
     href: `${home}plato-pixels.html`,
     sections: [],

@@ -167,7 +167,7 @@ body.plato-page :where(a, button, select):focus-visible {
 }
 
 .plato-mosaic img {
-  border-radius: 10%;
+  border: 1px solid var(--plato-edge);
 }
 
 .plato-notice {
@@ -243,6 +243,22 @@ body.plato-page :where(a, button, select):focus-visible {
 
 .plato-avatar img {
   border-radius: inherit;
+}
+
+.plato-gallery .plato-avatar {
+  border-radius: .75rem;
+}
+
+.plato-portrait {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--plato-edge);
+  background: var(--plato-tint, var(--plato-panel));
+}
+
+.plato-portrait-number {
+  color: var(--plato-green);
+  font-family: ui-monospace, monospace;
 }
 
 .plato-avatar-caption {
@@ -328,7 +344,7 @@ body.plato-page :where(a, button, select):focus-visible {
 .plato-dialog img {
   width: min(100%, 336px);
   margin-inline: auto;
-  border-radius: 13px;
+  border: 1px solid var(--plato-edge);
 }
 
 @media (width <= 760px) {
