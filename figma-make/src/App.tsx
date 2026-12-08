@@ -74,6 +74,13 @@ const topics = [
   { name: "Mobiliteit", score: 64, delta: "+7%" },
 ];
 
+const matrixStreams = [
+  "0101100110001011010010", "1100101001011000101011", "0010110111001010100100",
+  "1010100010110011001010", "0111001010100100101101", "1001011000101001110010",
+  "0101001100111000100101", "1011010001110010101001", "0011010101001101100100",
+  "1100010110100110001011", "0110101100110100100011", "1001101001010110100101",
+];
+
 function LinkCard({ title, text, icon, href, red, featured }: { title: string; text: string; icon: string; href: string; red: boolean; featured?: "gold" | "mint" }) {
   return (
     <a href={href} data-accent={featured} className={`link-card group flex items-center gap-4 rounded-[1.4rem] border p-4 transition sm:p-5 ${red ? "card-coral" : "card-blue"} ${featured ? "card-featured" : ""}`}>
@@ -187,12 +194,20 @@ export default function App() {
       <main>
         <div className="hero-wash">
         <div className="mx-auto max-w-[1200px] px-5 pt-7 pb-14 sm:px-8 sm:pt-11">
-          <a href={`${import.meta.env.BASE_URL}uit-de-matrix.html`} className="home-matrix-link relative isolate flex min-h-14 items-center gap-3 overflow-hidden rounded-full border border-[#D9E0E8] bg-white px-4 py-3 shadow-[0_4px_16px_#172b5010] sm:gap-4 sm:px-7">
-            <Spark className="home-matrix-icon size-5 shrink-0" />
-            <span className="font-black tracking-[.09em] uppercase">Kom uit de Matrix</span>
-            <span aria-hidden="true" className="matrix-digits ml-auto h-8 w-10 shrink-0 overflow-hidden rounded font-mono text-xs leading-none tracking-widest min-[360px]:w-14 sm:absolute sm:inset-y-0 sm:right-0 sm:-z-10 sm:h-auto sm:w-[36%] sm:rounded-none sm:pr-5 sm:text-right sm:text-sm sm:tracking-[.38em]">
-              010 101 001 01<br />101 010 110 00<br />001 101 011 01<br />110 001 010 11
+          <a href={`${import.meta.env.BASE_URL}uit-de-matrix.html`} className="home-matrix-link">
+            <span className="home-matrix-rain" aria-hidden="true">
+              {[...matrixStreams, ...matrixStreams].map((digits, index) => (
+                <span className="home-matrix-stream" key={index}>
+                  <span>{digits}</span>
+                  <span>{digits}</span>
+                </span>
+              ))}
             </span>
+            <span className="home-matrix-door" aria-hidden="true">
+              <span className="home-matrix-doorway" />
+              <span className="home-matrix-panel" />
+            </span>
+            <span className="home-matrix-title">Kom uit de <span>Matrix</span></span>
           </a>
           <section className="mt-7 flex items-center justify-between gap-5">
             <div>
