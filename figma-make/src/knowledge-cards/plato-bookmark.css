@@ -1,0 +1,30 @@
+.plato-bookmark {
+  margin-top: .75rem;
+}
+
+.plato-bookmark button,
+.plato-bookmark-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: .5rem .85rem;
+  border: 1px solid #172b4d48;
+  border-radius: .75rem;
+  color: #172b4d;
+  background: white;
+  font-size: .875rem;
+  font-weight: 750;
+}
+
+.plato-bookmark button:enabled { cursor: pointer; }
+.plato-bookmark button:disabled { opacity: .65; }
+.plato-bookmark button[aria-pressed="true"] { background: #e2f5ef; }
+.plato-bookmark button:hover:enabled,
+.plato-bookmark-link:hover { border-color: #172b4d; }
+
+.plato-bookmark small {
+  display: block;
+  margin-top: .35rem;
+}
+
+.plato-bookmark-link { margin-top: .85rem; }

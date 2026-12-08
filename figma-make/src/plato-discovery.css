@@ -1,0 +1,60 @@
+.voc-home .plato-discovery {
+  width: min(1200px, calc(100% - 2 * clamp(16px, 4vw, 40px)));
+  margin-inline: auto;
+  padding-block: clamp(32px, 6vw, 72px);
+  color: #172b4d;
+}
+
+.plato-discovery h2 {
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  font-weight: 900;
+  letter-spacing: -.06em;
+  line-height: 1.05;
+}
+
+.plato-discovery > p { margin-top: .55rem; }
+
+.plato-discovery-grid {
+  display: grid;
+  gap: clamp(12px, 2vw, 20px);
+  margin-top: clamp(16px, 3vw, 28px);
+}
+
+.plato-discovery article {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .55rem;
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid #172b4d20;
+  border-radius: 1.25rem;
+  background: #e8f4fd;
+  overflow-wrap: anywhere;
+}
+
+.plato-discovery article:nth-child(2) { background: #f0eef9; }
+.plato-discovery article:nth-child(3) { background: #e2f5ef; }
+.plato-discovery h3 { font-weight: 850; }
+.plato-discovery article p { flex: 1; }
+
+.plato-discovery article a {
+  display: inline-flex;
+  min-height: 44px;
+  max-width: 100%;
+  align-items: center;
+  gap: .55rem;
+  margin-top: .45rem;
+  padding: .5rem .85rem;
+  border-radius: .75rem;
+  background: #172b4d;
+  color: white;
+  font-size: .9rem;
+  font-weight: 750;
+}
+
+.plato-discovery article a:hover { background: #174c9b; }
+
+@media (min-width: 768px) {
+  .plato-discovery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

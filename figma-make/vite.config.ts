@@ -26,6 +26,7 @@ export default defineConfig(({ mode }) => {
           matrix: path.resolve(__dirname, "uit-de-matrix.html"),
           platoPixels: path.resolve(__dirname, "plato-pixels.html"),
           platoStudio: path.resolve(__dirname, "plato-avatar-studio.html"),
+          mijnPlato: path.resolve(__dirname, "mijn-plato/index.html"),
         },
       },
     },
@@ -162,6 +163,7 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
       order: "pre",
       handler(html, { filename }) {
         if (["kenniskaarten.html", "uit-de-matrix.html", "plato-pixels.html", "plato-avatar-studio.html"].includes(path.basename(filename))) return html;
+        if (path.resolve(filename) === path.resolve(__dirname, "mijn-plato/index.html")) return html;
 
         let result = html;
         result = replaceHtmlCommentSlot(result, "figma:lang", language);

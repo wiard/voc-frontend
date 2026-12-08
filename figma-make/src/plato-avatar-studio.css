@@ -283,3 +283,9 @@
   .studio-page { scroll-behavior: auto; }
   .studio-button { transition: none; }
 }
+.studio-header-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  column-gap: clamp(12px, 3vw, 24px);
+}

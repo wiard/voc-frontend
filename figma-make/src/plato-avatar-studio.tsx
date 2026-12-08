@@ -1,14 +1,14 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { archetypes, avatarImage, collection, type Avatar } from "./plato-avatars";
-import { originalTraits, pixelSize, type AvatarTraits } from "./plato-layers";
+import { originalTraits, pixelSize } from "./plato-layers";
 import { avatarOptions, avatarPng, isAvatarTraits, traitFields, type TraitField } from "./plato-renderer";
+import { readAvatarSelection, saveAvatarSelection } from "./plato-avatar-storage";
 import "./index.css";
 import "./plato-pixels.css";
 import "./plato-avatar-studio.css";
 
 const base = import.meta.env.BASE_URL;
-const storageKey = "voc.plato-studio.avatar.v1";
 const fieldLabels: Record<TraitField, string> = {
   achtergrond: "Achtergrond",
   huid: "Huid",
@@ -18,23 +18,8 @@ const fieldLabels: Record<TraitField, string> = {
   baard: "Baard",
 };
 
-type Selection = { avatar: Avatar; traits?: AvatarTraits };
-
-function readSelection(): Selection | null {
-  try {
-    const raw = localStorage.getItem(storageKey);
-    if (!raw) return null;
-    const { id, traits } = JSON.parse(raw);
-    const avatar = [...collection, ...archetypes].find((item) => item.id === id);
-    if (!avatar || (traits !== undefined && !isAvatarTraits(traits))) return null;
-    return { avatar, traits };
-  } catch {
-    return null;
-  }
-}
-
 function Studio() {
-  const [selection, setSelection] = useState(readSelection);
+  const [selection, setSelection] = useState(readAvatarSelection);
   const [preview, setPreview] = useState<Avatar | null>(null);
   const [showArchetypes, setShowArchetypes] = useState(false);
   const [message, setMessage] = useState("");
@@ -77,7 +62,7 @@ function Studio() {
   function save() {
     if (!selection) return;
     try {
-      localStorage.setItem(storageKey, JSON.stringify({ id: selection.avatar.id, traits: selection.traits }));
+      saveAvatarSelection(selection);
       setMessage("Je avatar is bewaard in deze browser.");
     } catch {
       setMessage("Je browser kon de avatar niet bewaren. Je kunt je avatar downloaden.");
@@ -89,7 +74,10 @@ function Studio() {
       <header className="plato-header">
         <div className="plato-container plato-header-inner">
           <a href={base} aria-label="VOC, naar de homepage" className="brand-badge grid size-14 shrink-0 place-items-center rounded-full text-xl font-black tracking-[-.08em] text-white">VOC</a>
-          <a href={`${base}plato-pixels.html`} className="plato-back"><span aria-hidden="true">←</span> PLATO PIXELS</a>
+          <nav className="studio-header-links" aria-label="PLATO">
+            <a href={`${base}plato-pixels.html`} className="plato-back"><span aria-hidden="true">←</span> PLATO PIXELS</a>
+            <a href={`${base}mijn-plato/`} className="plato-back">Mijn PLATO</a>
+          </nav>
         </div>
       </header>
 

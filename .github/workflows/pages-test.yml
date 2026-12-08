@@ -26,11 +26,11 @@ jobs:
     env:
       VOC_BASE_PATH: /
       APPROVED_SOURCE: 4ab8e46493b438d2db42335f266db987f28708a6
-      APPROVED_LANDING_STYLESHEET: assets/home-1gg__-wn.css
+      APPROVED_LANDING_STYLESHEET: assets/home-Dob4Ciqk.css
       APPROVED_KNOWLEDGE_STYLESHEET: assets/src-Blb7_vb0.css
       APPROVED_MATRIX_STYLESHEET: assets/matrix-HcFGoJZl.css
       APPROVED_PLATO_STYLESHEET: assets/plato-pixels-BRW_a_OL.css
-      APPROVED_STUDIO_STYLESHEET: assets/platoStudio-CY4bL-zu.css
+      APPROVED_STUDIO_STYLESHEET: assets/platoStudio-DFyj6hXh.css
     steps:
       - name: Checkout approved website source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -106,6 +106,7 @@ jobs:
           test ! -e dist/uit-de-matrix.html
           test ! -e dist/plato-pixels.html
           test ! -e dist/plato-avatar-studio.html
+          test ! -e dist/mijn-plato
           test ! -e dist/plato
           cp dist/index.html dist/vorige-homepage.html
           for asset in "$release"/assets/*; do
@@ -118,6 +119,7 @@ jobs:
           cp "$release/uit-de-matrix.html" dist/uit-de-matrix.html
           cp "$release/plato-pixels.html" dist/plato-pixels.html
           cp "$release/plato-avatar-studio.html" dist/plato-avatar-studio.html
+          cp -R "$release/mijn-plato" dist/mijn-plato
           cp -R "$release/plato" dist/plato
           node "$release/apply-legacy-logo.mjs" dist
           (cd dist && sha256sum --strict --check "$release/SHA256SUMS")

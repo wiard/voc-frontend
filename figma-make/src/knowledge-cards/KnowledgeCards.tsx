@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { VocBrandName } from "../VocBrandName";
 import { themes, type Theme } from "../themes";
 import CardShareButton from "./CardShareButton";
+import PlatoBookmarkButton from "./PlatoBookmarkButton";
 import { filterKnowledgeCards, matchesSource, type KnowledgeCard, type SourceFilter } from "./model";
 import { permanentCardFor, permanentCardPath, permanentCardUrl } from "./permanent-cards";
+import { platoCardId } from "./plato-bookmarks";
 import { stephanProfile } from "./stephan-profile";
 
 const themeNames = themes.map(([name]) => name);
@@ -72,6 +74,7 @@ function Card({ card }: { card: KnowledgeCard }) {
       </div>
       <div className="px-5 pb-5 sm:px-6 sm:pb-6">
         <CardShareButton cardId={card.id} title={card.title} permanentUrl={permanent && permanentCardUrl(permanent.nummer)} />
+        {permanent && <PlatoBookmarkButton id={platoCardId(permanent.nummer)} />}
       </div>
       <details className="group border-t border-[#dedede] grayscale">
         <summary
@@ -179,6 +182,7 @@ export default function KnowledgeCards({ cards }: { cards: readonly KnowledgeCar
                 ? `PLATO Kaarten bij X-berichten van Stephan (${stephanProfile.handle}). Beweringen uit de berichten kunnen onbevestigd zijn.`
                 : "Deel ideeën en kennis. Kaarten met het label Fictief zijn verzonnen voorbeelden."}
             </p>
+            <a href={`${import.meta.env.BASE_URL}mijn-plato/`} className="plato-bookmark-link">Mijn PLATO</a>
           </div>
         </section>
 

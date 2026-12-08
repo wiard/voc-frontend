@@ -1,5 +1,6 @@
 import { FormEvent, useState } from "react";
 import { HomepageAdditions } from "./HomepageAdditions";
+import { PlatoDiscovery } from "./PlatoDiscovery";
 import { VocBrandName, vocMeaning } from "./VocBrandName";
 import { stephanProfile } from "./knowledge-cards/stephan-profile";
 import { themes } from "./themes";
@@ -243,6 +244,7 @@ export default function App() {
         </div>
         </div>
         <HomepageAdditions />
+        <PlatoDiscovery />
         <section id="effectverkenner" className="relative bg-[#172B50]">
           <div className="mx-auto grid max-w-[1100px] lg:grid-cols-[.95fr_1.05fr]">
             <div className="relative flex flex-col justify-center px-5 py-12 text-white sm:px-10 lg:py-16">
