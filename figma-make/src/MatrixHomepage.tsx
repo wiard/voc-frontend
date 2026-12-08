@@ -53,7 +53,13 @@ function FilmHero() {
         <p className="concept-questions">Wie stelt de vragen?<br />Wie controleert de antwoorden?<br />En wat kun je zelf vaststellen?</p>
         <div className="concept-actions">
           <a className="concept-button concept-button--open" href={`${base}uit-de-matrix.html`}>Open de Matrix <span aria-hidden="true">↗</span></a>
-          <a className="concept-button concept-button--outline" href={`${base}feiten.html`}>Onderzoek een bewering <span aria-hidden="true">↗</span></a>
+          <a className="concept-button concept-button--outline concept-button--research" href={`${base}plan-b/#sayanim-netwerken`}>
+            <span className="concept-research-copy">
+              <strong>Sayanim — de kracht van informele netwerken</strong>
+              <small>Hoe organiseren mensen zich buiten formele organisaties om?</small>
+            </span>
+            <span aria-hidden="true">↗</span>
+          </a>
         </div>
         <p className="concept-slogan">Denk vrij en bepaal zelf</p>
       </div>
@@ -168,7 +174,6 @@ function MatrixHomepage() {
       <footer className="concept-footer concept-width">
         <a className="concept-logo" href="#opening" aria-label="VOC, naar het begin">VOC<span aria-hidden="true">.</span></a>
         <span>Vrijheid, Onafhankelijkheid en Creativiteit</span>
-        <a href={`${base}over-voc.html`}>Over VOC <span aria-hidden="true">↗</span></a>
       </footer>
     </div>
   );

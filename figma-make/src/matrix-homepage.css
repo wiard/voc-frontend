@@ -198,7 +198,7 @@ body.voc-home.concept-page {
 }
 
 .concept-nav a { display: grid; min-height: 44px; align-items: center; }
-.concept-nav a:hover, .concept-footer > a:last-child:hover { color: var(--concept-green); }
+.concept-nav a:hover { color: var(--concept-green); }
 
 .concept-opening {
   align-self: center;
@@ -254,6 +254,25 @@ body.voc-home.concept-page {
 .concept-button--open:hover { background: #a8ffc7; }
 .concept-button--outline { border-color: #72ffa789; color: #fff; background: #081b14a6; }
 .concept-button--outline:hover { border-color: var(--concept-green); background: #163828; }
+
+.concept-button--research { max-width: min(100%, 30rem); }
+
+.concept-button .concept-research-copy {
+  display: grid;
+  min-width: 0;
+  gap: .32rem;
+  font-size: inherit;
+  line-height: 1.28;
+}
+
+.concept-research-copy small {
+  color: #d7eee0;
+  font-size: .85rem;
+  font-weight: 750;
+  line-height: 1.32;
+  letter-spacing: normal;
+  text-transform: none;
+}
 
 .concept-slogan {
   margin-top: 21px;
@@ -416,7 +435,6 @@ body.voc-home.concept-page {
   font-weight: 600;
 }
 .voc-home .concept-footer { background: transparent; }
-.concept-footer > a:last-child { margin-inline-start: auto; padding-block: 12px; color: #dce8df; }
 
 @media (width <= 920px) {
   .concept-scene { --portal-right: 10%; --portal-width: 25vw; }
@@ -453,7 +471,6 @@ body.voc-home.concept-page {
   .concept-panel p { margin-top: 13px; font-size: .91rem; }
   .concept-footer { gap: 12px; }
   .concept-footer > span { flex-basis: calc(100% - 90px); }
-  .concept-footer > a:last-child { margin-inline-start: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
