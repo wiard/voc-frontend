@@ -19,7 +19,8 @@ test("PLATO Studio behoudt de oorspronkelijke collectie en ondersteunt uitbreidi
     appType: "custom",
   });
   t.after(() => vite.close());
-  const { createStudioCatalog, numberFromQuery, studioCatalog, studioPortraitImage } =
+  const { createStudioCatalog, filterStudioPortraits, numberFromQuery, studioCatalog, studioExamples,
+    studioFacetOptions, studioImage, studioStyles } =
     await vite.ssrLoadModule("/src/plato-studio-catalog.ts");
 
   await t.test("1.500 PNG's, nummers, paden en metadata blijven gelijk aan de inventaris", async () => {
@@ -36,7 +37,7 @@ test("PLATO Studio behoudt de oorspronkelijke collectie en ondersteunt uitbreidi
       assert.equal(Number(number), index + 1);
       assert.deepEqual([punk.number, punk.id, punk.name, punk.archetypeName ?? "", punk.originalName ?? "", punk.color ?? ""],
         [Number(number), id, label, archetype, english, color]);
-      assert.equal(studioPortraitImage(id), url);
+      assert.deepEqual(studioImage(id), { src: url, resolution: 64 });
       assert.equal(published.get(url), hash);
       assert.equal(checksum(await readFile(join(root, "public", url))), hash);
       assert.equal(checksum(await readFile(join(root, "dist", url))), hash);
@@ -45,27 +46,66 @@ test("PLATO Studio behoudt de oorspronkelijke collectie en ondersteunt uitbreidi
   });
 
   await t.test("genummerde stijlmetadata kan de catalogus uitbreiden tot 10.000", () => {
-    const metadata = Array.from({ length: 8500 }, (_, index) => ({ number: index + 1501, style: "anime" }));
+    const metadata = Array.from({ length: 8500 }, (_, index) => ({
+      number: index + 1501, style: index === 8499 ? "animation-3d" : "modern-anime",
+    }));
     const catalog = createStudioCatalog(metadata);
     assert.equal(catalog.all.length, 10000);
-    assert.equal(catalog.byStyle.get("original").length, 1500);
-    assert.equal(catalog.byStyle.get("anime").length, 8500);
-    assert.equal(catalog.byNumber.get(numberFromQuery("Punk #10000")).asset, "assets/plato-studio/punk-10000.png");
+    assert.equal(catalog.byFilter.get("original").length, 1500);
+    assert.equal(catalog.byFilter.get("modern-anime").length, 8499);
+    const [highResolution] = filterStudioPortraits(catalog, "animation-3d", "Punk #10000", {});
+    assert.equal(highResolution.asset, "assets/plato-studio/punk-10000.png");
+    assert.equal(highResolution.resolution, 256);
     assert.equal(catalog.byNumber.get(numberFromQuery("Punk #00049")).id, "denker");
     assert.equal(catalog.byNumber.get(numberFromQuery("#04177")).name, "Punk #4177");
     assert.equal(numberFromQuery("Punk 49a"), 0);
-    assert.throws(() => createStudioCatalog([{ number: 1500, style: "anime" }]), /Ongeldig of dubbel/u);
+    assert.throws(() => createStudioCatalog([{ number: 1500, style: "modern-anime" }]), /Ongeldig of dubbel/u);
     assert.throws(() => createStudioCatalog([{ number: 1501, style: "onbekend" }]), /Ongeldig of dubbel/u);
-    assert.throws(() => createStudioCatalog(Array(2).fill({ number: 1501, style: "anime" })), /Ongeldig of dubbel/u);
+    assert.throws(() => createStudioCatalog(Array(2).fill({ number: 1501, style: "modern-anime" })), /Ongeldig of dubbel/u);
+    assert.throws(() => createStudioCatalog([{ number: 1501, style: "original", edition: "sixties-film" }]), /Ongeldige subcollectie/u);
+    assert.throws(() => createStudioCatalog([{ number: 1501, style: "original", facets: { colour: "" } }]), /Ongeldige filtermetadata/u);
   });
 
-  await t.test("alle toegevoegde stijlportretten hebben eigen PNG-paden in de build", async () => {
-    const sample = studioCatalog.all.filter(punk => punk.asset);
-    assert.ok(sample.length);
-    for (const punk of sample) {
-      const png = await readFile(join(root, "public", punk.asset));
-      assert.equal(png.subarray(0, 24).toString("hex"), "89504e470d0a1a0a0000000d494844520000004000000040");
-      assert.deepEqual(await readFile(join(root, "dist", punk.asset)), png);
+  await t.test("zeven collecties, Sixties-edities en optionele kenmerken combineren met zoeken op nummer", () => {
+    assert.equal(studioStyles.length, 7);
+    assert.equal(studioCatalog.byFilter.get("swinging-sixties").length, 6);
+    assert.equal(studioCatalog.byFilter.get("sixties-film").length, 3);
+    assert.equal(studioCatalog.byFilter.get("sixties-music").length, 3);
+    assert.deepEqual(studioFacetOptions(studioCatalog.byFilter.get("original")), []);
+    assert.deepEqual(studioFacetOptions(studioCatalog.byFilter.get("modern-anime")), [
+      { id: "expression", label: "Gezichtsuitdrukking", values: ["ontspannen blik"] },
+    ]);
+    assert.deepEqual(filterStudioPortraits(studioCatalog, "swinging-sixties", "", { expression: "lichte glimlach" }).map(p => p.number), [4302]);
+    assert.equal(filterStudioPortraits(studioCatalog, "sixties-film", "#04302", {}).length, 0);
+    assert.equal(filterStudioPortraits(studioCatalog, "all", "#04302", { expression: "rustige mond" }).length, 0);
+    assert.equal(filterStudioPortraits(studioCatalog, "archetypes", "00049", {})[0].id, "denker");
+    const future = createStudioCatalog([
+      { number: 1501, style: "animation-3d", facets: { ageAppearance: "Volwassen", clothingStyle: "Formeel", colour: "Blauw" } },
+      { number: 1502, style: "animation-3d", facets: { colour: "Blauw" } },
+    ]);
+    assert.deepEqual(studioFacetOptions(future.byFilter.get("animation-3d")).map(facet => facet.id),
+      ["ageAppearance", "clothingStyle", "colour"]);
+    assert.deepEqual(filterStudioPortraits(future, "animation-3d", "", { clothingStyle: "Formeel", colour: "Blauw" }).map(p => p.number), [1501]);
+  });
+
+  await t.test("64px-Punks en goedgekeurde 256px-voorbeelden worden op hun eigen formaat geladen", async () => {
+    const artwork = [...studioCatalog.all.filter(punk => punk.asset), ...studioExamples.values()];
+    const approvedExamples = new Map([
+      ["HC-0001", "e39fcc395a492ae9acb89d6c1aba3dd7f900a1dcfc4b4f45c6f7e245ece3724c"],
+      ["3DA-0001", "d822230d13da933565324fdce8a873ab4e809a10e5c3e99200203efd0cb32458"],
+    ]);
+    for (const picture of artwork) {
+      const { src, resolution } = studioImage(picture.id);
+      const png = await readFile(join(root, "public", src));
+      assert.equal(png.subarray(0, 16).toString("hex"), "89504e470d0a1a0a0000000d49484452");
+      assert.equal(png.readUInt32BE(16), resolution);
+      assert.equal(png.readUInt32BE(20), resolution);
+      assert.deepEqual(await readFile(join(root, "dist", src)), png);
+      if (approvedExamples.has(picture.id)) {
+        assert.equal(resolution, 256);
+        assert.equal(checksum(png), approvedExamples.get(picture.id));
+        assert.equal(studioCatalog.byId.has(picture.id), false);
+      }
     }
   });
 });
