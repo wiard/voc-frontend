@@ -20,7 +20,7 @@ const sections = [
 const demoOptions = [
   ["Ik heb hulp nodig", "Bedenk wie je nu kunt bereiken en zeg welke hulp je nodig hebt. Bij direct gevaar bel je 112."],
   ["Ik kan helpen", "Bedenk welke hulp je veilig kunt bieden en op welke momenten je bereikbaar bent. Maak vooraf afspraken met de mensen die je wilt helpen."],
-  ["PLAN B-netwerk", "PLAN B is een voorstel voor een vrijwillig hulp- en waarschuwingsnetwerk. Deelnemers spreken af wie ze kunnen bereiken als extra hulp nodig is."],
+  ["PLAN B-netwerk", "PLAN B is een voorstel voor een vrijwillig hulp- en waarschuwingsnetwerk. In het voorstel spreken deelnemers vooraf af wie ze kunnen bereiken als extra hulp nodig is."],
 ] as const;
 
 function PlatoOverview() {
@@ -98,9 +98,12 @@ function PlanBPage() {
             <h1 id="plan-b-title">PLAN B</h1>
             <p className="plan-b-subtitle">Wat als morgen alles anders is?</p>
             <p>Veel mensen voelen dat de wereld verandert, maar weten niet wat ze daarmee moeten.</p>
-            <p>PLAN B brengt mensen samen die zelfstandig willen nadenken, zich willen voorbereiden en elkaar willen helpen.</p>
+            <p>PLAN B is een voorstel voor mensen die zich willen voorbereiden en elkaar vrijwillig willen helpen.</p>
             <p>Onafhankelijk en zonder winstbejag.</p>
-            <a className="plan-b-hero-link" href="#demonstratie">Bekijk de demonstratie <span aria-hidden="true">↓</span></a>
+            <div className="compagnons-plan-b-links">
+              <a className="plan-b-hero-link" href="#compagnons-netwerken">Ontdek Compagnons <span aria-hidden="true">↓</span></a>
+              <a className="plan-b-hero-link" href="#demonstratie">Bekijk de PLAN B-demonstratie <span aria-hidden="true">↓</span></a>
+            </div>
           </div>
         </div>
       </section>

@@ -1,4 +1,5 @@
 import { CompanionCardBuilder } from "./CompanionCardBuilder";
+import { CompagnonsGroupDemo, CompagnonsPrinciples } from "./CompagnonsPlanB";
 import { contributionTypes } from "./compagnons-content";
 import "./compagnons.css";
 
@@ -37,7 +38,7 @@ const networkExamples = [
 ];
 
 const agreements = [
-  ["Open", "Iedereen mag weten dat Compagnons bestaat. De organisatie werkt transparant."],
+  ["Open", "Iedereen mag weten wat Compagnons inhoudt. Samenwerking en afspraken zijn transparant."],
   ["Vrijwillig", "Je helpt wanneer je dat zelf wilt. Deelname schept geen verplichting om opdrachten uit te voeren."],
   ["Gelijkwaardig", "Iedere deelnemer wordt gelijkwaardig behandeld. Er zijn geen rangen."],
   ["Zelfstandig", "Je blijft verantwoordelijk voor je eigen handelen en respecteert de wet."],
@@ -75,17 +76,53 @@ export function CompagnonsSection() {
   return (
     <section id="compagnons-netwerken" className="plan-b-network compagnons" aria-labelledby="compagnons-title">
       <header className="plan-b-network-header">
-        <div className="plan-b-network-digits" aria-hidden="true">
-          010 101 001 01 010 001 10<br />
-          101 010 110 00 101 110 01<br />
-          001 101 011 01 110 101 00<br />
-          110 001 010 11 001 010 11
-        </div>
-        <h2 id="compagnons-title">COMPAGNONS</h2>
-        <p>Iedereen kan iets. Samen kunnen we meer.</p>
+        <h2 id="compagnons-title">COMPAGNONS <span>— SAMEN VOORBEREID</span></h2>
+        <p>Zelfstandig waar het kan. Samen waar het nodig is.</p>
       </header>
 
       <div className="plan-b-network-body">
+        <p className="compagnons-concept">
+          <strong>PLAN B bevindt zich in de conceptfase.</strong>{" "}
+          Er bestaat nog geen operationeel hulpnetwerk of gegarandeerde noodvoorziening.
+        </p>
+        <div className="compagnons-overview">
+          <div className="compagnons-intro">
+            <p>Wat gebeurt er wanneer elektriciteit, communicatie, vervoer of voedselvoorziening langdurig uitvallen?</p>
+            <p>Wie helpt jou en je gezin wanneer de gebruikelijke voorzieningen tijdelijk niet beschikbaar zijn?</p>
+            <p>PLAN B onderzoekt hoe zelfstandige mensen elkaar kunnen ondersteunen wanneer de omstandigheden daarom vragen.</p>
+            <p>Niet vanuit angst, maar vanuit verantwoordelijkheid.</p>
+            <p>Niet vanuit afhankelijkheid, maar vanuit samenwerking.</p>
+            <p>Een Compagnon staat op eigen benen, maar laat anderen niet alleen.</p>
+          </div>
+          <figure className="compagnons-network-figure">
+            <div className="compagnons-network-diagram" aria-hidden="true">
+              <span className="compagnons-network-group" />
+              <span className="compagnons-network-link" />
+              <span className="compagnons-network-group" />
+              <span className="compagnons-network-link" />
+              <span className="compagnons-network-group" />
+            </div>
+            <figcaption>Voorbeeld van drie zelfstandige groepen die elkaar kunnen ondersteunen.</figcaption>
+          </figure>
+        </div>
+
+        <CompagnonsPrinciples />
+        <CompagnonsGroupDemo />
+
+        <section className="plan-b-network-connection">
+          <h3>Compagnons en PLAN B</h3>
+          <p>De Compagnons vormen de menselijke basis van PLAN B.</p>
+          <dl className="compagnons-tiles plan-b-network-evidence">
+            <div><dt>VOC</dt><dd>Uitgangspunten en maatschappelijke verantwoordelijkheid.</dd></div>
+            <div><dt>PLATO</dt><dd>Kennis, onderzoek en bewustwording.</dd></div>
+            <div><dt>COMPAGNONS</dt><dd>Vrijwillige onderlinge hulp.</dd></div>
+            <div><dt>PLAN B</dt><dd>Voorbereiding op mogelijke noodsituaties.</dd></div>
+          </dl>
+          <p>Deelnemen aan een Compagnons-activiteit houdt geen VOC-lidmaatschap in.</p>
+          <p>De politieke ledenadministratie van VOC staat los van PLATO PUNKS, Mijn PLATO en eventuele toekomstige Compagnons-functies.</p>
+          <p className="plan-b-network-rule">SAMENWERKEN ZONDER WINSTBEJAG</p>
+        </section>
+
         <p>Compagnons zijn mensen die vrijwillig hun kennis, tijd, gereedschap of netwerk inzetten om anderen te helpen. Iedereen bepaalt zelf wat hij kan bijdragen. Er zijn geen rangen, geen opdrachten en geen verplichtingen. Het doel is eenvoudige, praktische samenwerking tussen zelfstandige mensen, zonder persoonlijk winstbejag.</p>
         <section>
           <h3>Wat is een compagnon?</h3>
@@ -119,15 +156,6 @@ export function CompagnonsSection() {
 
         <InformalNetworks />
         <CompanionCardBuilder />
-
-        <section className="plan-b-network-connection">
-          <h3>Compagnons en PLAN B</h3>
-          <p>PLAN B helpt mensen zich voor te bereiden op onverwachte situaties. Compagnons geeft vorm aan de gedachte dat zelfstandige burgers elkaar daarbij vrijwillig kunnen ondersteunen.</p>
-          <p>De één beschikt over kennis, de ander over tijd, gereedschap of praktische ervaring.</p>
-          <p>Door open samen te werken kunnen mensen elkaar versterken, zonder verborgen aansturing en zonder persoonlijk winstbejag.</p>
-          <p>Compagnons is momenteel een concept en demonstratie. Er bestaat nog geen actieve hulporganisatie of gegarandeerde dienstverlening.</p>
-          <p className="plan-b-network-rule">SAMENWERKEN ZONDER WINSTBEJAG</p>
-        </section>
       </div>
     </section>
   );
