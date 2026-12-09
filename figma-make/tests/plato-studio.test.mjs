@@ -69,10 +69,10 @@ test("PLATO Studio behoudt de oorspronkelijke collectie en ondersteunt uitbreidi
     assert.throws(() => createStudioCatalog([publishedPunk(1501, "van-gogh", { resolution: 128 })]), /Ongeldige resolutie/u);
   });
 
-  await t.test("tien collecties, Sixties-edities en optionele kenmerken combineren met zoeken op nummer", () => {
+  await t.test("elf collecties, Sixties-edities en optionele kenmerken combineren met zoeken op nummer", () => {
     assert.deepEqual(studioStyles.map(({ id }) => id), [
       "original", "modern-anime", "silent-cinema", "hollywood-1930s-pixel", "swinging-sixties",
-      "hollywood-classics", "3d-animation", "emerald-fantasy", "cubist-dora-maar", "van-gogh",
+      "hollywood-classics", "3d-animation", "emerald-fantasy", "cubist-dora-maar", "van-gogh", "fabelwereld-punks",
     ]);
     assert.equal(studioCatalog.byFilter.get("swinging-sixties").length, 6);
     assert.equal(studioCatalog.byFilter.get("sixties-film").length, 3);
@@ -85,6 +85,8 @@ test("PLATO Studio behoudt de oorspronkelijke collectie en ondersteunt uitbreidi
     assert.equal(filterStudioPortraits(studioCatalog, "sixties-film", "#04302", {}).length, 0);
     assert.equal(filterStudioPortraits(studioCatalog, "all", "#04302", { expression: "rustige mond" }).length, 0);
     assert.equal(filterStudioPortraits(studioCatalog, "archetypes", "00049", {})[0].id, "denker");
+    assert.deepEqual(studioCatalog.byFilter.get("fabelwereld-punks"), []);
+    assert.equal(studioExamples.has("fabelwereld-punks"), false);
     const future = createStudioCatalog([
       publishedPunk(1501, "3d-animation", { facets: { ageAppearance: "Volwassen", clothingStyle: "Formeel", colour: "Blauw" } }),
       publishedPunk(1502, "3d-animation", { facets: { colour: "Blauw" } }),
@@ -98,6 +100,7 @@ test("PLATO Studio behoudt de oorspronkelijke collectie en ondersteunt uitbreidi
     const future = createStudioCatalog([
       { status: "approved-trial", style: "emerald-fantasy", number: 9997 },
       { status: "draft", style: "cubist-dora-maar", number: 9998 },
+      { status: "approved-trial", style: "fabelwereld-punks", number: 9999 },
       publishedPunk(9997, "van-gogh", { resolution: 64 }),
       publishedPunk(10000, "emerald-fantasy"),
     ]);
@@ -105,6 +108,7 @@ test("PLATO Studio behoudt de oorspronkelijke collectie en ondersteunt uitbreidi
     assert.deepEqual(future.byFilter.get("emerald-fantasy").map(p => p.number), [10000]);
     assert.deepEqual(future.byFilter.get("cubist-dora-maar"), []);
     assert.equal(future.byNumber.has(9998), false);
+    assert.equal(future.byNumber.has(9999), false);
     assert.deepEqual([future.byNumber.get(9997).resolution, future.byNumber.get(9997).rendering], [64, "smooth"]);
     assert.throws(() => saveStudioSelection({ avatar: studioExamples.get("hollywood-classics") }), /nog niet kiesbaar/u);
     assert.throws(() => createStudioCatalog([publishedPunk(null, "van-gogh")]), /Ongeldig of dubbel/u);

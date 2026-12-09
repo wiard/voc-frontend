@@ -190,7 +190,7 @@ function Studio() {
         <section className="studio-hero" aria-labelledby="studio-title">
           <div>
             <h1 id="studio-title">PLATO PUNK STUDIO</h1>
-            <p className="studio-subtitle">10.000 gezichten.<br />10 kunstwerelden.<br /><strong>Kies wie jij wilt zijn.</strong></p>
+            <p className="studio-subtitle">10.000 gezichten.<br />{studioStyles.length} kunstwerelden.<br /><strong>Kies wie jij wilt zijn.</strong></p>
             <nav className="studio-hero-links" aria-label="Studio">
               <a className="studio-button studio-primary" href="#avatar-kiezen" onClick={() => changeFilter("all")}>Alle Punks <span aria-hidden="true">↓</span></a>
               <a className="studio-button studio-secondary" href="#studio-styles-title">Ontdek een stijl</a>

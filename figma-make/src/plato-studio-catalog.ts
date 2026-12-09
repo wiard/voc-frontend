@@ -16,6 +16,7 @@ export const studioStyles = [
   { id: "emerald-fantasy", title: "Emerald Fantasy — Wizard of Oz", description: "Betreed een wereld van smaragdgroene steden, fantastische kostuums en magische kleuren.", resolution: 256, target: 500 },
   { id: "cubist-dora-maar", title: "Cubist Art — Picasso / Dora Maar", description: "Ontdek gezichten vanuit meerdere perspectieven, met geometrische vormen en expressieve kleuren.", resolution: 256, target: 1000 },
   { id: "van-gogh", title: "Impressionist Masters — Van Gogh", description: "Portretten vol kleur, beweging en expressieve penseelstreken.", resolution: 256, target: vanGoghLimit },
+  { id: "fabelwereld-punks", title: "Fabelwereld Punks", description: "Originele sprookjesfiguren met expressieve gezichten, warme kleuren en een klassieke animatiestijl.", resolution: 256 },
 ] as const;
 
 export const sixtiesEditions = [

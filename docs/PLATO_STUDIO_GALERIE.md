@@ -22,7 +22,7 @@ dezelfde browser bewaard. Daardoor blijft de klassieke keuze met eventuele
 bewerkingen beschikbaar in Mijn PLATO. De bestaande link **Punk aanpassen**
 opent die klassieke keuze in de Studio.
 
-## Tien kunstwerelden
+## Elf kunstwerelden
 
 | Collectie | Stabiel ID | Omslag | Kiesbare Punks |
 |---|---|---|---:|
@@ -36,6 +36,7 @@ opent die klassieke keuze in de Studio.
 | Emerald Fantasy — Wizard of Oz | `emerald-fantasy` | Gepland | 0 |
 | Cubist Art — Picasso / Dora Maar | `cubist-dora-maar` | Gepland | 0 |
 | Impressionist Masters — Van Gogh | `van-gogh` | Gepland | 0 |
+| Fabelwereld Punks | `fabelwereld-punks` | Gepland | 0 |
 
 De negen gepubliceerde, genummerde kopieën zijn afkomstig uit goedgekeurde batches in
 commit `52676d176547581918f33d03fbdbd47d3765401d`. Hun hashes komen overeen
@@ -99,6 +100,8 @@ tegenover de oorspronkelijke bovengrens van 924. De nog openstaande
 conceptbatches kunnen dit verder verlagen. De Studio toont deze voorlopige
 bovengrens en leest definitieve nummers uit de metadata. De toekenning van
 nummers en de productieplanning blijven bij het productieregister.
+Fabelwereld Punks is een geplande collectie met eigen sprookjesfiguren.
+Een eventueel productieaantal valt binnen hetzelfde maximum van 10.000.
 
 ## Lokaal controleren
 

@@ -158,6 +158,7 @@
 .studio-style[data-style="emerald-fantasy"] { --style-accent: #77f0b3; }
 .studio-style[data-style="cubist-dora-maar"] { --style-accent: #f5a1c9; }
 .studio-style[data-style="van-gogh"] { --style-accent: #ffcf77; }
+.studio-style[data-style="fabelwereld-punks"] { --style-accent: #c4b8ff; }
 
 .studio-style-cover {
   display: block;
