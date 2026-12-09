@@ -23,11 +23,11 @@
 }
 
 .studio-hero h1 {
-  max-width: 13ch;
+  max-width: 14ch;
   margin-top: 9px;
-  font-size: clamp(2.5rem, 7vw, 5.6rem);
+  font-size: clamp(2rem, 6vw, 5.1rem);
   font-weight: 900;
-  letter-spacing: -.075em;
+  letter-spacing: -.06em;
   line-height: .96;
   text-wrap: balance;
 }
@@ -68,6 +68,8 @@
 }
 
 .studio-hero-art img:nth-child(3) { border-color: #ffd1c9; }
+
+.studio-page .plato-pixel-image[data-resolution="256"] { image-rendering: auto; }
 
 .studio-button {
   display: inline-flex;
@@ -154,11 +156,12 @@
 }
 
 .studio-style:is(:hover, [aria-pressed="true"]) { border-color: var(--style-accent); }
-.studio-style[data-style="anime"] { --style-accent: #e2baff; }
+.studio-style[data-style="modern-anime"] { --style-accent: #e2baff; }
 .studio-style[data-style="silent-cinema"] { --style-accent: #c7d3de; }
-.studio-style[data-style="hollywood-1930s"] { --style-accent: #f1ce96; }
-.studio-style[data-style="sixties-film"] { --style-accent: #ffa9a2; }
-.studio-style[data-style="sixties-music"] { --style-accent: #a9d8fc; }
+.studio-style[data-style="hollywood-1930s-pixel"] { --style-accent: #f1ce96; }
+.studio-style[data-style="swinging-sixties"] { --style-accent: #ffa9a2; }
+.studio-style[data-style="hollywood-classics"] { --style-accent: #dfd7bf; }
+.studio-style[data-style="animation-3d"] { --style-accent: #a9d8fc; }
 
 .studio-style-cover {
   display: block;
@@ -175,6 +178,16 @@
 .studio-style-copy strong { font-size: 1.05rem; line-height: 1.15; }
 .studio-style-copy > span { color: var(--plato-muted); font-size: .86rem; line-height: 1.38; }
 .studio-style-copy small { color: var(--style-accent); font-size: .78rem; font-weight: 750; }
+.studio-style-copy > .studio-collection-action {
+  width: fit-content;
+  margin-top: 2px;
+  color: var(--plato-paper);
+  font-size: .8rem;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.studio-collection-action > span { color: var(--style-accent); }
 
 .studio-gallery-toolbar {
   display: grid;
@@ -203,6 +216,41 @@
 .studio-surprise { justify-self: start; margin-top: calc(1.5em + .35rem); }
 .studio-surprise:disabled { opacity: .48; cursor: default; }
 .studio-choices > .studio-count { color: var(--plato-green); font-size: .91rem; font-weight: 760; }
+
+#studio-nummer { scroll-margin-block-start: 24px; }
+
+.studio-extra-filters {
+  min-width: 0;
+  margin-top: 16px;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--plato-edge);
+  border-radius: 12px;
+}
+
+.studio-extra-filters legend { padding-inline: 5px; color: var(--plato-muted); font-size: .88rem; }
+.studio-extra-filters > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 10px; }
+.studio-extra-filters label { font-size: .91rem; }
+
+.studio-reference {
+  display: inline-grid;
+  max-width: 100%;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 9px 13px 9px 9px;
+  border: 1px solid var(--plato-control-edge);
+  border-radius: 12px;
+  color: var(--plato-paper);
+  background: var(--plato-panel);
+  font-weight: 750;
+  text-align: left;
+  cursor: pointer;
+}
+
+.studio-reference:hover { background: var(--plato-hover); }
+.studio-reference img { border-radius: 7px; }
+.studio-reference small { display: block; margin-top: 2px; color: var(--plato-muted); font-weight: 400; }
 
 .studio-gallery {
   display: grid;

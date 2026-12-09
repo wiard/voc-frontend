@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import type { Avatar } from "./plato-avatars";
 import { pixelSize } from "./plato-layers";
@@ -6,7 +6,11 @@ import { avatarOptions, isAvatarTraits, traitFields, type TraitField } from "./p
 import { isPunkEdits, readAvatarSelection, type AvatarSelection } from "./plato-avatar-storage";
 import { usePunkPortrait } from "./punk-portrait";
 import { PunkNumberSearch, PunkPagination, usePunkPages } from "./PlatoCollectionControls";
-import { numberFromQuery, readStudioSelection, saveStudioSelection, studioCatalog, studioPortraitImage, studioStyles, type StudioFilter, type StudioStyle } from "./plato-studio-catalog";
+import {
+  filterStudioPortraits, readStudioSelection, saveStudioSelection, sixtiesEditions,
+  studioCatalog, studioExamples, studioFacetOptions, studioImage, studioStyles,
+  type StudioFacet, type StudioFacetValues, type StudioFilter, type StudioStyle,
+} from "./plato-studio-catalog";
 import "./index.css";
 import "./plato-pixels.css";
 import "./plato-avatar-studio.css";
@@ -22,29 +26,45 @@ const fieldLabels: Record<TraitField, string> = {
   baard: "Baard",
 };
 
+function countLabel(count: number) {
+  return `${numberFormat.format(count)} ${count === 1 ? "Punk" : "Punks"}`;
+}
+
+function StudioImage({ avatar, alt = "", lazy = false, customSrc }: { avatar: Avatar; alt?: string; lazy?: boolean; customSrc?: string | null }) {
+  const { src, resolution } = studioImage(avatar.id);
+  const size = customSrc ? pixelSize : resolution;
+  return (
+    <img className="plato-pixel-image" data-resolution={resolution} src={customSrc ?? src}
+      width={size} height={size} loading={lazy ? "lazy" : undefined} alt={alt} />
+  );
+}
+
 function StyleCollections({ filter, onSelect }: { filter: StudioFilter; onSelect: (style: StudioStyle) => void }) {
   return (
     <section className="studio-styles" aria-labelledby="studio-styles-title">
-      <h2 id="studio-styles-title">Ontdek de stijlen</h2>
+      <h2 id="studio-styles-title">Ontdek een stijl</h2>
       <ul className="studio-style-list">
         {studioStyles.map(style => {
-          const collection = studioCatalog.byStyle.get(style.id)!;
+          const collection = studioCatalog.byFilter.get(style.id)!;
           const preferred = "cover" in style ? studioCatalog.byNumber.get(style.cover) : undefined;
-          const cover = preferred?.style === style.id ? preferred : collection[0];
+          const reference = studioExamples.get(style.id);
+          const cover = preferred?.style === style.id ? preferred : collection[0] ?? reference;
+          const id = `studio-style-${style.id}`;
           return (
             <li key={style.id}>
               <button type="button" className="studio-style" data-style={style.id}
                 aria-pressed={filter === style.id} aria-controls="avatar-kiezen"
-                aria-labelledby={`studio-style-${style.id}`}
-                aria-describedby={`studio-style-${style.id}-description`}
+                aria-labelledby={`${id}-action ${id}-title`}
+                aria-describedby={`${id}-description ${id}-count`}
                 onClick={() => onSelect(style.id)}>
                 <span className="studio-style-cover">
-                  {cover && <img className="plato-pixel-image" src={studioPortraitImage(cover.id)} width={pixelSize} height={pixelSize} loading="lazy" alt={`Voorbeeldportret ${cover.name}`} />}
+                  {cover && <StudioImage avatar={cover} lazy alt={`Voorbeeldportret ${cover.name}`} />}
                 </span>
                 <span className="studio-style-copy">
-                  <strong id={`studio-style-${style.id}`}>{style.title}</strong>
-                  <span id={`studio-style-${style.id}-description`}>{style.description}</span>
-                  <small>{collection.length ? `${numberFormat.format(collection.length)} Punks` : "Nog geen portretten"} <span aria-hidden="true">↗</span></small>
+                  <strong id={`${id}-title`}>{style.title}</strong>
+                  <span id={`${id}-description`}>{style.description}</span>
+                  <small id={`${id}-count`}>{countLabel(collection.length)} beschikbaar{reference && !collection.length && " · 1 voorbeeld"}</small>
+                  <span id={`${id}-action`} className="studio-collection-action">Ontdek deze collectie <span aria-hidden="true">↗</span></span>
                 </span>
               </button>
             </li>
@@ -60,24 +80,25 @@ function Studio() {
   const [preview, setPreview] = useState<Avatar | null>(null);
   const [filter, setFilter] = useState<StudioFilter>("all");
   const [query, setQuery] = useState("");
+  const [facets, setFacets] = useState<StudioFacetValues>({});
   const [message, setMessage] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
   const galleryHeading = useRef<HTMLHeadingElement>(null);
   const profileHeading = useRef<HTMLHeadingElement>(null);
 
-  const collection = filter === "all" ? studioCatalog.all
-    : filter === "archetypes" ? studioCatalog.archetypes
-    : studioCatalog.byStyle.get(filter)!;
-  const match = studioCatalog.byNumber.get(numberFromQuery(query));
-  const filtered = query.trim() ? (match && collection.includes(match) ? [match] : []) : collection;
+  const collection = studioCatalog.byFilter.get(filter)!;
+  const availableFacets = useMemo(() => studioFacetOptions(collection), [collection]);
+  const filtered = useMemo(() => filterStudioPortraits(studioCatalog, filter, query, facets), [filter, query, facets]);
   const results = usePunkPages(filtered);
   const collectionName = filter === "all" ? "Alle Punks" : filter === "archetypes" ? "8 archetypen"
-    : studioStyles.find(style => style.id === filter)!.title;
+    : [...studioStyles, ...sixtiesEditions].find(style => style.id === filter)!.title;
+  const reference = studioExamples.get(filter);
+  const isExample = preview && !studioCatalog.byId.has(preview.id);
 
   const traits = selection?.traits;
   const customized = Boolean(traits || selection?.edits);
   const customizedPng = usePunkPortrait(selection);
-  const image = selection ? studioPortraitImage(selection.avatar.id) : null;
+  const image = selection ? studioImage(selection.avatar.id).src : null;
   const downloadImage = customized ? customizedPng : image;
   const isStylePunk = selection && Boolean(studioCatalog.byId.get(selection.avatar.id)?.asset);
 
@@ -106,11 +127,17 @@ function Studio() {
 
   function changeFilter(value: StudioFilter) {
     setFilter(value);
+    setFacets({});
     changeQuery("");
   }
 
-  function surprise() {
-    const portrait = filtered[Math.floor(Math.random() * filtered.length)];
+  function changeFacet(id: StudioFacet, value: string) {
+    setFacets(previous => ({ ...previous, [id]: value || undefined }));
+    results.setPage(1);
+  }
+
+  function surprise(pool: readonly Avatar[]) {
+    const portrait = pool[Math.floor(Math.random() * pool.length)];
     if (portrait) setPreview(portrait);
   }
 
@@ -154,18 +181,19 @@ function Studio() {
         <section className="studio-hero" aria-labelledby="studio-title">
           <div>
             <p className="studio-name">PLATO PUNK STUDIO</p>
-            <h1 id="studio-title">Kies wie jij wilt zijn.</h1>
-            <p className="studio-subtitle">Ontdek de stijlen, vergroot je favoriete portret en kies jouw Punk.</p>
-            <div className="studio-hero-links">
-              <a className="studio-button studio-primary" href="#avatar-kiezen" onClick={() => changeFilter("all")}>Ontdek alle Punks <span aria-hidden="true">↓</span></a>
-              <a className="studio-button studio-secondary" href="#studio-styles-title">Bekijk de stijlen</a>
-              <a className="studio-button studio-secondary" href="#mijn-plato">Mijn PLATO</a>
-            </div>
+            <h1 id="studio-title">ONTDEK JOUW PLATO PUNK</h1>
+            <p className="studio-subtitle">10.000 gezichten. Verschillende werelden. Eén vrije keuze.</p>
+            <nav className="studio-hero-links" aria-label="Studio">
+              <a className="studio-button studio-primary" href="#avatar-kiezen" onClick={() => changeFilter("all")}>Alle Punks <span aria-hidden="true">↓</span></a>
+              <a className="studio-button studio-secondary" href="#studio-styles-title">Ontdek een stijl</a>
+              <a className="studio-button studio-secondary" href="#studio-nummer" onClick={() => changeFilter("all")}>Zoek op nummer</a>
+              <button className="studio-button studio-secondary" type="button" aria-haspopup="dialog" onClick={() => surprise(studioCatalog.all)}>Verras me</button>
+              <a className="studio-button studio-secondary" href="#mijn-plato">Mijn gekozen Punk</a>
+            </nav>
           </div>
           <div className="studio-hero-art" aria-hidden="true">
-            {[49, 4108, 4302].map(number => studioCatalog.byNumber.get(number)).filter(avatar => avatar !== undefined).map(avatar => (
-              <img key={avatar.id} className="plato-pixel-image" src={studioPortraitImage(avatar.id)} width={pixelSize} height={pixelSize} alt="" />
-            ))}
+            {[studioCatalog.byNumber.get(49), studioExamples.get("hollywood-classics"), studioExamples.get("animation-3d")]
+              .filter(avatar => avatar !== undefined).map(avatar => <StudioImage key={avatar.id} avatar={avatar} />)}
           </div>
         </section>
 
@@ -185,14 +213,41 @@ function Studio() {
                   <option value="all">Alle Punks</option>
                   <option value="archetypes">8 archetypen</option>
                   {studioStyles.map(style => <option key={style.id} value={style.id}>{style.title}</option>)}
+                  <optgroup label="Swinging Sixties-edities">
+                    {sixtiesEditions.map(edition => <option key={edition.id} value={edition.id}>{edition.title}</option>)}
+                  </optgroup>
                 </select>
               </div>
               <PunkNumberSearch results={{ ...results, query, changeQuery }} id="studio-nummer" />
               <button className="studio-button studio-secondary studio-surprise" type="button" disabled={!filtered.length}
-                aria-haspopup="dialog" onClick={surprise}>Verras me</button>
+                aria-haspopup="dialog" onClick={() => surprise(filtered)}>Verras me</button>
             </div>
-            {!query.trim() && <p className="studio-count" role="status">{numberFormat.format(collection.length)} Punks · {collectionName}</p>}
-            {!query.trim() && !collection.length && <p>Voor deze stijl zijn nog geen goedgekeurde portretten aan de Studio toegevoegd.</p>}
+            {availableFacets.length > 0 && (
+              <fieldset className="studio-extra-filters">
+                <legend>Verfijn op kenmerken</legend>
+                <div>
+                  {availableFacets.map(({ id, label, values }) => (
+                    <div className="studio-filter" key={id}>
+                      <label htmlFor={`studio-filter-${id}`}>{label}</label>
+                      <select id={`studio-filter-${id}`} value={facets[id] ?? ""} onChange={event => changeFacet(id, event.target.value)}>
+                        <option value="">Alle waarden</option>
+                        {values.map(value => <option key={value} value={value}>{value}</option>)}
+                      </select>
+                    </div>
+                  ))}
+                </div>
+              </fieldset>
+            )}
+            {!query.trim() && <p className="studio-count" role="status">{countLabel(filtered.length)} · {collectionName}</p>}
+            {!query.trim() && !filtered.length && (
+              <p>{collection.length ? "Er zijn geen Punks met deze combinatie." : "Voor deze stijl zijn nog geen genummerde Punks in de Studio beschikbaar."}</p>
+            )}
+            {!query.trim() && reference && !collection.length && (
+              <button className="studio-reference" type="button" aria-haspopup="dialog" onClick={() => setPreview(reference)}>
+                <StudioImage avatar={reference} lazy />
+                <span>Bekijk het goedgekeurde voorbeeld <small>{reference.id} · 256 × 256</small></span>
+              </button>
+            )}
             <ul className="studio-gallery" aria-label={collectionName}>
               {results.visible.map((avatar) => (
                 <li key={avatar.id}>
@@ -205,7 +260,7 @@ function Studio() {
                     aria-current={selection?.avatar.id === avatar.id ? "true" : undefined}
                     onClick={() => setPreview(avatar)}
                   >
-                    <img className="plato-pixel-image" src={studioPortraitImage(avatar.id)} width={pixelSize} height={pixelSize} loading="lazy" alt="" />
+                    <StudioImage avatar={avatar} lazy />
                     <span className="plato-avatar-caption"><strong>{avatar.name}{avatar.archetypeName && <small>{avatar.archetypeName}</small>}</strong><span aria-hidden="true">↗</span></span>
                   </button>
                 </li>
@@ -215,11 +270,11 @@ function Studio() {
           </section>
 
           <section id="mijn-plato" className="studio-profile" aria-labelledby="studio-profile-title">
-            <h2 id="studio-profile-title" ref={profileHeading} tabIndex={-1}>Mijn PLATO</h2>
+            <h2 id="studio-profile-title" ref={profileHeading} tabIndex={-1}>Mijn gekozen Punk</h2>
             {selection ? (
               <>
                 <figure className="studio-profile-avatar" data-color={selection.avatar.color}>
-                  <img className="plato-pixel-image" src={customizedPng ?? studioPortraitImage(selection.avatar.id)} width={pixelSize} height={pixelSize} alt={`Pixelportret – ${selection.avatar.name}`} />
+                  <StudioImage avatar={selection.avatar} customSrc={customizedPng} alt={`Portret van ${selection.avatar.name}`} />
                   <figcaption>{selection.avatar.name}{selection.avatar.archetypeName && ` · ${selection.avatar.archetypeName}`}</figcaption>
                 </figure>
                 {!isStylePunk && <fieldset className="studio-layers">
@@ -255,7 +310,7 @@ function Studio() {
                 <p className="studio-feedback" role="status">{message}</p>
               </>
             ) : (
-              <p>Kies een Punk om te personaliseren, te bewaren of als PNG te downloaden.</p>
+              <p>Kies gratis een Punk. Je keuze blijft in deze browser.</p>
             )}
           </section>
         </div>
@@ -280,13 +335,14 @@ function Studio() {
                 <h2 id="studio-dialog-title">{preview.name}</h2>
                 {preview.archetypeName && <p>{preview.archetypeName}</p>}
                 {preview.originalName && <p lang="en">{preview.originalName}</p>}
+                {isExample && <p>Goedgekeurd voorbeeld zonder definitief Punk-nummer.</p>}
               </div>
               <button type="button" className="plato-dialog-close" aria-label="Sluit vergroting" onClick={closePreview}>×</button>
             </div>
-            <img className="plato-pixel-image" src={studioPortraitImage(preview.id)} width={pixelSize} height={pixelSize} alt={`Pixelportret – ${preview.name}`} />
+            <StudioImage avatar={preview} alt={`Portret van ${preview.name}`} />
             <div className="studio-dialog-actions">
-              <button className="studio-button studio-primary" type="button" onClick={() => chooseAvatar(preview)}>Kies deze Punk</button>
-              <button className="studio-button studio-secondary" type="button" onClick={closePreview}>Kies een andere</button>
+              {!isExample && <button className="studio-button studio-primary" type="button" onClick={() => chooseAvatar(preview)}>Kies deze Punk</button>}
+              <button className="studio-button studio-secondary" type="button" onClick={closePreview}>{isExample ? "Terug naar de collectie" : "Kies een andere"}</button>
             </div>
           </div>
         )}
