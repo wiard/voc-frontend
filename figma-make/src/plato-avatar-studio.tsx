@@ -31,10 +31,10 @@ function countLabel(count: number) {
 }
 
 function StudioImage({ avatar, alt = "", lazy = false, customSrc }: { avatar: Avatar; alt?: string; lazy?: boolean; customSrc?: string | null }) {
-  const { src, resolution } = studioImage(avatar.id);
+  const { src, resolution, rendering } = studioImage(avatar.id);
   const size = customSrc ? pixelSize : resolution;
   return (
-    <img className="plato-pixel-image" data-resolution={resolution} src={customSrc ?? src}
+    <img className="plato-pixel-image" data-rendering={rendering} data-resolution={resolution} src={customSrc ?? src}
       width={size} height={size} loading={lazy ? "lazy" : undefined} alt={alt} />
   );
 }
@@ -49,6 +49,7 @@ function StyleCollections({ filter, onSelect }: { filter: StudioFilter; onSelect
           const preferred = "cover" in style ? studioCatalog.byNumber.get(style.cover) : undefined;
           const reference = studioExamples.get(style.id);
           const cover = preferred?.style === style.id ? preferred : collection[0] ?? reference;
+          const availability = collection.length ? "" : reference ? "Binnenkort beschikbaar" : "Gepland";
           const id = `studio-style-${style.id}`;
           return (
             <li key={style.id}>
@@ -63,7 +64,15 @@ function StyleCollections({ filter, onSelect }: { filter: StudioFilter; onSelect
                 <span className="studio-style-copy">
                   <strong id={`${id}-title`}>{style.title}</strong>
                   <span id={`${id}-description`}>{style.description}</span>
-                  <small id={`${id}-count`}>{countLabel(collection.length)} beschikbaar{reference && !collection.length && " · 1 voorbeeld"}</small>
+                  <small id={`${id}-count`}>
+                    {availability && <span>{availability}</span>}
+                    {countLabel(collection.length)} kiesbaar
+                  </small>
+                  {"target" in style && (
+                    <span className="studio-collection-target">
+                      {style.id === "van-gogh" ? "Voorlopig maximaal " : "Voorlopig doel "}{countLabel(style.target)}
+                    </span>
+                  )}
                   <span id={`${id}-action`} className="studio-collection-action">Ontdek deze collectie <span aria-hidden="true">↗</span></span>
                 </span>
               </button>
@@ -180,9 +189,8 @@ function Studio() {
       <main className="plato-container studio-main">
         <section className="studio-hero" aria-labelledby="studio-title">
           <div>
-            <p className="studio-name">PLATO PUNK STUDIO</p>
-            <h1 id="studio-title">ONTDEK JOUW PLATO PUNK</h1>
-            <p className="studio-subtitle">10.000 gezichten. Verschillende werelden. Eén vrije keuze.</p>
+            <h1 id="studio-title">PLATO PUNK STUDIO</h1>
+            <p className="studio-subtitle">10.000 gezichten.<br />10 kunstwerelden.<br /><strong>Kies wie jij wilt zijn.</strong></p>
             <nav className="studio-hero-links" aria-label="Studio">
               <a className="studio-button studio-primary" href="#avatar-kiezen" onClick={() => changeFilter("all")}>Alle Punks <span aria-hidden="true">↓</span></a>
               <a className="studio-button studio-secondary" href="#studio-styles-title">Ontdek een stijl</a>
@@ -192,7 +200,7 @@ function Studio() {
             </nav>
           </div>
           <div className="studio-hero-art" aria-hidden="true">
-            {[studioCatalog.byNumber.get(49), studioExamples.get("hollywood-classics"), studioExamples.get("animation-3d")]
+            {[studioCatalog.byNumber.get(49), studioExamples.get("hollywood-classics"), studioExamples.get("3d-animation")]
               .filter(avatar => avatar !== undefined).map(avatar => <StudioImage key={avatar.id} avatar={avatar} />)}
           </div>
         </section>
@@ -204,7 +212,7 @@ function Studio() {
 
         <div className="studio-workspace">
           <section id="avatar-kiezen" className="studio-choices" aria-labelledby="avatar-kiezen-title">
-            <h2 id="avatar-kiezen-title" ref={galleryHeading} tabIndex={-1}>Kies je Punk</h2>
+            <h2 id="avatar-kiezen-title" ref={galleryHeading} tabIndex={-1}>{filter === "all" ? "Kies je Punk" : collectionName}</h2>
             <p>Open een portret om het te vergroten. Je keuze wordt in deze browser bewaard.</p>
             <div className="studio-gallery-toolbar">
               <div className="studio-filter">
@@ -238,9 +246,11 @@ function Studio() {
                 </div>
               </fieldset>
             )}
-            {!query.trim() && <p className="studio-count" role="status">{countLabel(filtered.length)} · {collectionName}</p>}
+            {!query.trim() && <p className="studio-count" role="status">{countLabel(filtered.length)} kiesbaar</p>}
             {!query.trim() && !filtered.length && (
-              <p>{collection.length ? "Er zijn geen Punks met deze combinatie." : "Voor deze stijl zijn nog geen genummerde Punks in de Studio beschikbaar."}</p>
+              <p>{collection.length ? "Er zijn geen Punks met deze combinatie."
+                : reference ? "Binnenkort beschikbaar. Je kunt alvast het goedgekeurde voorbeeld bekijken."
+                : "Deze collectie is gepland."}</p>
             )}
             {!query.trim() && reference && !collection.length && (
               <button className="studio-reference" type="button" aria-haspopup="dialog" onClick={() => setPreview(reference)}>

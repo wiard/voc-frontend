@@ -1,11 +1,11 @@
 [
-  {"number": 4077, "style": "modern-anime"},
-  {"number": 4108, "style": "modern-anime", "facets": {"expression": "ontspannen blik"}},
-  {"number": 4158, "style": "modern-anime"},
-  {"number": 4177, "style": "swinging-sixties", "edition": "sixties-film"},
-  {"number": 4190, "style": "swinging-sixties", "edition": "sixties-film"},
-  {"number": 4221, "style": "swinging-sixties", "edition": "sixties-film", "facets": {"expression": "rustige mond"}},
-  {"number": 4277, "style": "swinging-sixties", "edition": "sixties-music"},
-  {"number": 4302, "style": "swinging-sixties", "edition": "sixties-music", "facets": {"expression": "lichte glimlach"}},
-  {"number": 4374, "style": "swinging-sixties", "edition": "sixties-music", "facets": {"expression": "ontspannen lippen"}}
+  {"status": "published", "number": 4077, "style": "modern-anime"},
+  {"status": "published", "number": 4108, "style": "modern-anime", "facets": {"expression": "ontspannen blik"}},
+  {"status": "published", "number": 4158, "style": "modern-anime"},
+  {"status": "published", "number": 4177, "style": "swinging-sixties", "edition": "sixties-film"},
+  {"status": "published", "number": 4190, "style": "swinging-sixties", "edition": "sixties-film"},
+  {"status": "published", "number": 4221, "style": "swinging-sixties", "edition": "sixties-film", "facets": {"expression": "rustige mond"}},
+  {"status": "published", "number": 4277, "style": "swinging-sixties", "edition": "sixties-music"},
+  {"status": "published", "number": 4302, "style": "swinging-sixties", "edition": "sixties-music", "facets": {"expression": "lichte glimlach"}},
+  {"status": "published", "number": 4374, "style": "swinging-sixties", "edition": "sixties-music", "facets": {"expression": "ontspannen lippen"}}
 ]
