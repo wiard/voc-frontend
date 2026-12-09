@@ -26,7 +26,7 @@ jobs:
       actions: read
     env:
       VOC_BASE_PATH: /
-      REUSE_TESTED_PAGES: ${{ github.event.before == '08511fdd7118c5212c19df7f662cadb75c5d1f06' }}
+      REUSE_TESTED_PAGES: ${{ github.event.before == '2d2430f37aa14e94a64838f54032479d31952c37' }}
       APPROVED_SOURCE: 4ab8e46493b438d2db42335f266db987f28708a6
       APPROVED_LANDING_STYLESHEET: assets/home-CNGRYolu.css
       APPROVED_KNOWLEDGE_STYLESHEET: assets/kenniskaarten-Bdt5bYvI.css
@@ -162,7 +162,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run download 48267723724 --repo "$GITHUB_REPOSITORY" --name github-pages --dir "$RUNNER_TEMP/voc-tested-pages"
+          gh run download 48308332797 --repo "$GITHUB_REPOSITORY" --name github-pages --dir "$RUNNER_TEMP/voc-tested-pages"
           mkdir dist
           tar -xf "$RUNNER_TEMP/voc-tested-pages/artifact.tar" -C dist
       - name: Install the approved PLATO PUNKS pages, bundles and portraits
@@ -171,12 +171,17 @@ jobs:
           portraits="$GITHUB_WORKSPACE/figma-release/figma-make/public/assets"
           (cd "$overlay" && sha256sum --strict --check SHA256SUMS)
           (cd "$portraits" && sha256sum --strict --check "$overlay/PORTRAITS-SHA256SUMS")
+          (cd "$portraits" && sha256sum --strict --check "$overlay/STUDIO-PORTRAITS-SHA256SUMS")
           while read -r hash file; do
             cp "$overlay/$file" "dist/$file"
           done < "$overlay/SHA256SUMS"
           while read -r hash file; do
             cp "$portraits/$file" "dist/assets/$file"
           done < "$overlay/PORTRAITS-SHA256SUMS"
+          mkdir -p dist/assets/plato-studio
+          while read -r hash file; do
+            cp "$portraits/$file" "dist/assets/$file"
+          done < "$overlay/STUDIO-PORTRAITS-SHA256SUMS"
       - name: Upload only the tested static artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
