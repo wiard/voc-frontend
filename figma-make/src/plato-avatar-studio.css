@@ -112,7 +112,8 @@
 .studio-choices,
 .studio-profile { scroll-margin-top: 24px; }
 
-.studio-workspace h2 {
+.studio-workspace h2,
+.studio-styles h2 {
   width: fit-content;
   font-size: clamp(1.7rem, 4vw, 2.8rem);
   font-weight: 900;
@@ -126,33 +127,82 @@
   line-height: 1.5;
 }
 
-.studio-collection-switch {
-  display: inline-flex;
-  max-width: 100%;
-  flex-wrap: wrap;
-  gap: 4px;
+.studio-styles { margin-top: clamp(32px, 5vw, 58px); }
+.studio-styles h2 { scroll-margin-block-start: 24px; }
+
+.studio-style-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
   margin-top: 16px;
-  padding: 4px;
-  border: 1px solid var(--plato-edge);
-  border-radius: 18px;
-  background: var(--plato-panel);
 }
 
-.studio-collection-switch button {
-  min-height: 44px;
-  padding: 6px 12px;
-  border-radius: 13px;
-  font-size: .875rem;
-  font-weight: 800;
+.studio-style {
+  --style-accent: #a4e8bf;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  grid-template-columns: clamp(68px, 8vw, 106px) minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--plato-edge);
+  border-radius: 16px;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--style-accent) 9%, var(--plato-panel)), var(--plato-panel) 65%);
+  text-align: left;
   cursor: pointer;
 }
 
-.studio-collection-switch button[aria-pressed="true"] {
-  color: var(--plato-canvas);
-  background: var(--plato-green);
+.studio-style:is(:hover, [aria-pressed="true"]) { border-color: var(--style-accent); }
+.studio-style[data-style="anime"] { --style-accent: #e2baff; }
+.studio-style[data-style="silent-cinema"] { --style-accent: #c7d3de; }
+.studio-style[data-style="hollywood-1930s"] { --style-accent: #f1ce96; }
+.studio-style[data-style="sixties-film"] { --style-accent: #ffa9a2; }
+.studio-style[data-style="sixties-music"] { --style-accent: #a9d8fc; }
+
+.studio-style-cover {
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--style-accent) 48%, var(--plato-edge));
+  border-radius: 10px;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 9px, #ffffff10 9px 10px),
+    color-mix(in srgb, var(--style-accent) 16%, var(--plato-canvas));
 }
 
-.studio-collection-switch button[aria-pressed="false"]:hover { background: var(--plato-hover); }
+.studio-style-copy { display: grid; gap: 6px; min-width: 0; }
+.studio-style-copy strong { font-size: 1.05rem; line-height: 1.15; }
+.studio-style-copy > span { color: var(--plato-muted); font-size: .86rem; line-height: 1.38; }
+.studio-style-copy small { color: var(--style-accent); font-size: .78rem; font-weight: 750; }
+
+.studio-gallery-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.studio-filter { min-width: 0; font-weight: 750; }
+.studio-filter select {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: .35rem;
+  padding: .5rem .85rem;
+  border: 1px solid var(--plato-control-edge);
+  border-radius: .65rem;
+  color: var(--plato-paper);
+  background: var(--plato-panel);
+  font-weight: 400;
+}
+
+.studio-gallery-toolbar .plato-number-search { min-width: 0; margin: 0; }
+.studio-gallery-toolbar .plato-number-search input { width: 100%; }
+.studio-surprise { justify-self: start; margin-top: calc(1.5em + .35rem); }
+.studio-surprise:disabled { opacity: .48; cursor: default; }
+.studio-choices > .studio-count { color: var(--plato-green); font-size: .91rem; font-weight: 760; }
 
 .studio-gallery {
   display: grid;
@@ -265,6 +315,9 @@
 .studio-dialog-actions > * { flex: 1 1 132px; }
 
 @media (width <= 1000px) {
+  .studio-style-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .studio-gallery-toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .studio-surprise { margin-top: 0; }
   .studio-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
@@ -276,6 +329,8 @@
 }
 
 @media (width <= 460px) {
+  .studio-style-list,
+  .studio-gallery-toolbar { grid-template-columns: minmax(0, 1fr); }
   .studio-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
