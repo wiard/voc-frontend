@@ -76,7 +76,7 @@ function StephanSpotlight() {
           </div>
         </div>
         <a href={`${import.meta.env.BASE_URL}kenniskaarten.html?bron=stephan`} className="button-primary home-stephan-cta max-w-full justify-center">
-          <span>Dossier kaarten van Stephan</span> <Arrow className="size-4 shrink-0" />
+          <span>De dossierkaarten</span> <Arrow className="size-4 shrink-0" />
         </a>
       </section>
     </div>
