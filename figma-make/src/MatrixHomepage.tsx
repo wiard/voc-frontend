@@ -72,11 +72,11 @@ function StephanSpotlight() {
           <div className="min-w-0">
             <p className="text-sm font-extrabold">{stephanProfile.name}</p>
             <a href={stephanProfile.url} className="text-sm font-medium text-[#40516B] underline underline-offset-2 [overflow-wrap:anywhere]">{stephanProfile.handle}</a>
-            <h2 id="stephan-title" className="mt-1 text-[clamp(1.3rem,4vw,2rem)] leading-tight font-black tracking-[-.035em]">De ideeën van Stephan</h2>
+            <h2 id="stephan-title" className="mt-1 text-[clamp(1.3rem,4vw,2rem)] leading-tight font-black tracking-[-.035em]">Het onderzoek van Stephan</h2>
           </div>
         </div>
         <a href={`${import.meta.env.BASE_URL}kenniskaarten.html?bron=stephan`} className="button-primary home-stephan-cta max-w-full justify-center">
-          <span>Ontdek Stephans PLATO Kaarten</span> <Arrow className="size-4 shrink-0" />
+          <span>Dossier kaarten van Stephan</span> <Arrow className="size-4 shrink-0" />
         </a>
       </section>
     </div>
